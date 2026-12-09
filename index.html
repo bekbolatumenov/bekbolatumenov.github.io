@@ -1338,8 +1338,8 @@
               allowlisting, quoted file-path blocking, 500-row cap, and SHA-256 CSV exports.
             </p>
             <div class="repo-meta">
-              <div><span class="pos">PASS</span> &middot; 29/29 SQL injection &amp; bypass payloads blocked</div>
-              <div><span class="pos">PASS</span> &middot; 16/16 catalog, e2e &amp; read-only tests (45/45 pytest)</div>
+              <div><span class="pos">PASS</span> &middot; 43/43 SQL injection &amp; bypass payloads blocked</div>
+              <div><span class="pos">PASS</span> &middot; 22/22 catalog, e2e, parser-layer &amp; read-only tests (65/65 pytest)</div>
             </div>
           </div>
           <div class="repo-links">
@@ -1885,7 +1885,7 @@
         "INSERT","UPDATE","DELETE","MERGE","DROP","ALTER","CREATE","TRUNCATE","REPLACE",
         "GRANT","REVOKE","COPY","ATTACH","DETACH","EXPORT","IMPORT","PRAGMA","CALL",
         "LOAD","INSTALL","INTO","VACUUM","SET","RESET","USE","EXECUTE","PREPARE",
-        "PIVOT","UNPIVOT","SHOW","DESCRIBE","SUMMARIZE","CHECKPOINT","MACRO"
+        "PIVOT","UNPIVOT","SHOW","DESCRIBE","SUMMARIZE","CHECKPOINT","MACRO","TABLE"
       ]);
 
       var FORBIDDEN_FN = new Set([
@@ -1992,6 +1992,9 @@
         if (stripped.indexOf(";") !== -1) {
           throw new Error("Multiple SQL statements detected (semicolon `;` outside string literals is forbidden).");
         }
+        if (/\$[A-Za-z_0-9]*\$/.test(stripped)) {
+          throw new Error("Dollar-quoted strings (`$$...$$`) are not allowed: they could hide SQL from the lexical scan.");
+        }
 
         var upper = stripped.toUpperCase();
         if (!/^(SELECT|WITH|EXPLAIN\s+(SELECT|WITH))\b/.test(upper)) {
@@ -2057,11 +2060,19 @@
           var depth = parenStack.length;
 
           if (tok.text === "(") {
-            if (inFromAtDepth[depth] && expectTableAtDepth[depth]) {
+            var inTablePosition = !!(inFromAtDepth[depth] && expectTableAtDepth[depth]);
+            if (inTablePosition) {
               expectTableAtDepth[depth] = false;
             }
             var prevTok = ti > 0 ? tokens[ti - 1] : null;
             parenStack.push(prevTok && prevTok.kind === "IDENT" ? prevTok.upper : "");
+            var afterParen = ti + 1 < tokens.length ? tokens[ti + 1].upper : "";
+            var startsQuery = afterParen === "SELECT" || afterParen === "WITH" || afterParen === "VALUES" || afterParen === "FROM";
+            if (inTablePosition && !startsQuery) {
+              // Parenthesized join group, e.g. FROM a, (b CROSS JOIN c): its first item is a table reference too
+              inFromAtDepth[depth + 1] = true;
+              expectTableAtDepth[depth + 1] = true;
+            }
             continue;
           }
 
