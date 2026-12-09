@@ -3,311 +3,967 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bekbolat Umenov — Product & Monetization Analyst | dbt & AI Self-Serve</title>
+  <title>Bekbolat Umenov — Product &amp; Monetization Analytics</title>
+  <meta name="description" content="Analytical monograph &amp; open-source engineering portfolio of Bekbolat Umenov: marketplace pricing experimentation, 0-to-1 dbt warehousing, and governed MCP analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --navy: #0f2a4a;
-      --navy-soft: #1e3a5f;
-      --text: #18181b;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent-bg: #eef4fb;
+      --paper: #faf8f4;
+      --paper-alt: #f2efe8;
+      --ink: #161614;
+      --ink-secondary: #3c3a35;
+      --muted: #5a5650;
+      --rule: #ddd8ce;
+      --rule-strong: #161614;
+      --pos: #166534;
+      --neg: #991b1b;
+      --link: #1d4ed8;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      font-size: 16px;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
-    .container {
-      max-width: 960px;
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: #b7b1a6;
+      text-underline-offset: 3px;
+      transition: color 0.12s ease, text-decoration-color 0.12s ease;
+    }
+
+    a:hover {
+      color: var(--link);
+      text-decoration-color: var(--link);
+    }
+
+    .page {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 0 28px 80px;
     }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px 32px;
-      margin-bottom: 28px;
-      box-shadow: 0 2px 10px rgba(15, 42, 74, 0.04);
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 20px 0 16px;
+      border-bottom: 1px solid var(--rule);
     }
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 700;
+
+    .brand-id {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: baseline;
+      font-size: 13.5px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .nav .nav-cv {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--ink);
+    }
+
+    .nav .nav-cv:hover {
+      color: var(--link);
+      text-decoration-color: var(--link);
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 48px;
+      padding: 44px 0 38px;
+      align-items: start;
+    }
+
+    .masthead > *,
+    .case > *,
+    .repo-row > *,
+    .timeline-row > *,
+    .ledger-cell {
+      min-width: 0;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
+
+    .dossier {
+      padding-top: 6px;
+    }
+
+    .dossier-row {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .dossier-row:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dossier-label {
+      font-family: var(--mono);
+      font-size: 11px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--navy-soft);
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 34px;
-      line-height: 1.15;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .subtitle {
-      font-size: 18px;
       color: var(--muted);
-      max-width: 740px;
-      margin-bottom: 22px;
+      padding-top: 2px;
     }
-    .cta-row {
+
+    .dossier-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      gap: 14px;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-    }
-    .btn-primary:hover { background: var(--navy-soft); }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--navy);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover {
-      background: var(--accent-bg);
-      border-color: #cbd5e1;
-    }
-    .kpi-grid {
+
+    /* Impact Ledger */
+    .ledger {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 32px;
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
     }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 18px;
+
+    .ledger-cell {
+      padding: 22px 20px 22px 0;
     }
-    .kpi-val {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.2;
+
+    .ledger-cell + .ledger-cell {
+      padding-left: 22px;
+      border-left: 1px solid var(--rule);
+    }
+
+    .ledger-num {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
-    .kpi-label {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    h2 {
-      font-size: 22px;
-      color: var(--navy);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .section { margin-bottom: 36px; }
-    .cards-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .card h3 {
-      font-size: 18px;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .tag {
-      font-size: 12px;
+
+    .pos { color: var(--pos); }
+    .neg { color: var(--neg); }
+
+    .ledger-title {
+      font-size: 13.5px;
       font-weight: 600;
-      background: var(--accent-bg);
-      color: var(--navy-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
+      color: var(--ink);
+      margin-bottom: 3px;
     }
-    .card p {
-      font-size: 14.5px;
-      color: #334155;
-      margin-bottom: 10px;
-    }
-    .card ul {
-      padding-left: 18px;
-      font-size: 14.5px;
-      color: #334155;
-    }
-    .card li { margin-bottom: 6px; }
-    .repo-link {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: none;
-    }
-    .repo-link:hover { text-decoration: underline; }
-    .footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
+
+    .ledger-note {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.45;
       color: var(--muted);
+    }
+
+    /* Section Header */
+    .section {
+      padding-top: 52px;
+    }
+
+    .sec-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      align-items: baseline;
+      gap: 6px 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--rule-strong);
+      margin-bottom: 0;
     }
-    .footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
-    @media (max-width: 780px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .cards-2 { grid-template-columns: 1fr; }
-      h1 { font-size: 28px; }
+
+    .sec-head h2 {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .sec-sub {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Case Notes */
+    .case {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 44px;
+      padding: 36px 0 42px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .case-rail {
+      font-size: 13px;
+    }
+
+    .case-index {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .case-domain {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .rail-fact {
+      padding: 8px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .rail-fact:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .rail-k {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .rail-v {
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .case-body h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .case-body p {
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      max-width: 68ch;
+    }
+
+    .memo-list {
+      list-style: none;
+      margin: 18px 0 26px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .memo-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+    }
+
+    .memo-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .stat {
+      font-family: var(--serif);
+      font-style: italic;
+    }
+
+    /* Figures */
+    .figure {
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      padding: 20px 22px 16px;
+    }
+
+    .figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figcaption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Open Source Index */
+    .repo-row {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 44px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .repo-name {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .repo-checks {
+      list-style: none;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .repo-checks .ok {
+      color: var(--pos);
+      font-weight: 500;
+    }
+
+    .repo-desc {
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      margin-bottom: 12px;
+      max-width: 66ch;
+    }
+
+    .code-excerpt {
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      border-left: 2px solid var(--ink);
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-x: auto;
+      margin: 12px 0 14px;
+      white-space: pre;
+    }
+
+    .repo-action {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* Experience & Education Ledger */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 185px 245px 1fr;
+      gap: 24px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+      align-items: baseline;
+    }
+
+    .t-period {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .t-role {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .t-scope {
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 2px solid var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .masthead {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 32px 0 28px;
+      }
+      .ledger {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ledger-cell:nth-child(3) {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+      .ledger-cell:nth-child(4) {
+        border-top: 1px solid var(--rule);
+      }
+      .case,
+      .repo-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 0 18px 56px;
+      }
+      .topbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .nav {
+        gap: 10px 14px;
+        font-size: 13px;
+      }
+      .kicker {
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+      }
+      .lead {
+        font-size: 18px;
+      }
+      .dossier-row {
+        grid-template-columns: 84px 1fr;
+        gap: 10px;
+      }
+      .ledger {
+        grid-template-columns: 1fr;
+      }
+      .ledger-cell + .ledger-cell {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+      .figure {
+        padding: 14px 12px;
+      }
+      .case-body h3 {
+        font-size: 24px;
+      }
+      .code-excerpt {
+        font-size: 11px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="eyebrow">Product Analytics · Monetization · Analytics Engineering · AI Self-Serve</div>
-      <h1>Bekbolat Umenov</h1>
-      <p class="subtitle">
-        Full-stack Product Analyst combining 5+ years across commercial revenue leadership and marketplace analytics.
-        I design rigorous pricing and subscription experiments, build 580+ table dbt warehouses from scratch, and ship
-        governed AI/MCP self-serve platforms.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-        <a class="btn btn-secondary" href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-secondary" href="mailto:bekbolat.umenov@gmail.com">bekbolat.umenov@gmail.com</a>
-      </div>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand-id" href="#top">BEKBOLAT UMENOV</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#cases">Case Notes</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#background">Background</a>
+        <a class="nav-cv" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) &#8599;</a>
+      </nav>
     </header>
 
-    <section class="kpi-grid" aria-label="Verified Impact Highlights">
-      <div class="kpi-card">
-        <div class="kpi-val">+45–67%</div>
-        <div class="kpi-label">ARPU lift identified in a 25K+ specialist pricing A/B test (Holm-adj. <em>p</em> = 0.0025)</div>
+    <section class="masthead" id="top">
+      <div>
+        <div class="kicker">Product Analytics &middot; Monetization &middot; dbt Engineering</div>
+        <h1>Bekbolat Umenov</h1>
+        <p class="lead">
+          Full-stack Product Analyst with 5+ years across commercial revenue leadership and two-sided marketplace
+          analytics. I evaluate pricing and subscription changes on 90-day LTV, reconcile billing tables against backend
+          logs, and build the dbt and MCP infrastructure behind those decisions.
+        </p>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-val">−6.6% LTV</div>
-        <div class="kpi-label">90-day ARPU loss prevented across 35.9K users by keeping default auto-renewal ON</div>
+
+      <aside class="dossier" aria-label="Profile details">
+        <div class="dossier-row">
+          <span class="dossier-label">Focus</span>
+          <span>Pricing A/B, LTV Retention, Billing Integrity, Self-Serve DWH</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">Core Stack</span>
+          <span>PostgreSQL, dbt, DuckDB, Python, Amplitude, GA4, MCP</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">Availability</span>
+          <span>Astana (UTC+5) &middot; Remote Worldwide (EU/UK/MENA/US)</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">Relocation</span>
+          <span>Open (Visa Sponsorship) &middot; Fluent English, Native Russian</span>
+        </div>
+        <div class="dossier-row">
+          <span class="dossier-label">Documents</span>
+          <span class="dossier-links">
+            <a href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">CV (PDF) &#8599;</a>
+            <a href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a href="mailto:bekbolat.umenov@gmail.com">Email</a>
+          </span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="ledger" aria-label="Key verified outcomes">
+      <div class="ledger-cell">
+        <div class="ledger-num pos">+45&ndash;67%</div>
+        <div class="ledger-title">ARPU lift in pricing A/B</div>
+        <div class="ledger-note">25K+ sample &middot; Holm <span class="stat">p</span> = 0.0025</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-val">−46% Build</div>
-        <div class="kpi-label">Nightly dbt model build cut (79 → 43 min) across 580+ tables with 0 row-hash diffs</div>
+      <div class="ledger-cell">
+        <div class="ledger-num neg">&minus;6.6%</div>
+        <div class="ledger-title">90-day LTV drop prevented</div>
+        <div class="ledger-note">Auto-renewal test &middot; <span class="stat">n</span> = 35.9K, <span class="stat">p</span> = 0.037</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-val">2× Revenue</div>
-        <div class="kpi-label">Doubled monthly branch revenue in 4 months leading a 10-person telecom sales team</div>
+      <div class="ledger-cell">
+        <div class="ledger-num">&minus;46%</div>
+        <div class="ledger-title">Nightly dbt build time</div>
+        <div class="ledger-note">79 &rarr; 43 min &middot; 580+ tables &middot; 0 hash diffs</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-num">2&times;</div>
+        <div class="ledger-title">Monthly branch revenue</div>
+        <div class="ledger-note">10-person telecom sales team &middot; sustained</div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Selected Case Studies</h2>
-      <div class="cards-2">
-        <article class="card">
-          <h3>Case 1: Pricing & Subscription A/B Framework</h3>
-          <div class="tag-row">
-            <span class="tag">Experimentation</span>
-            <span class="tag">Pricing Elasticity</span>
-            <span class="tag">90-Day LTV</span>
-          </div>
-          <p>
-            Evaluating monetization changes purely on short-term conversion often destroys long-term revenue. Across a
-            two-sided marketplace serving 34K+ annual paying specialists:
-          </p>
-          <ul>
-            <li><strong>Flat vs. Dynamic Pricing:</strong> Tested 5 fixed price points against dynamic pricing (25K+ sample), proving +45–67% ARPU lift and guiding marketplace-wide rollout of flat pricing.</li>
-            <li><strong>Auto-Renewal Default (<em>n</em> = 35.9K):</strong> Turning auto-renewal OFF lifted 30-day conversion (+1.42 pp) but cut 90-day tariff ARPU by −6.6% (<em>p</em> = 0.037). Retaining auto-renewal protected recurring LTV.</li>
-            <li><strong>Billing & Anti-Fraud Integrity:</strong> Reconciled 12 core billing tables with backend logs and isolated fraud rings inflating reported GMV growth (+29% reported vs. ~+1% true).</li>
-          </ul>
-        </article>
+    <section class="section" id="cases">
+      <div class="sec-head">
+        <h2>01 / Case Notes</h2>
+        <span class="sec-sub">Production Marketplace Work &middot; NDA-Redacted Relative Figures</span>
+      </div>
 
-        <article class="card">
-          <h3>Case 2: 0-to-1 dbt Warehouse & Governed MCP Self-Serve</h3>
-          <div class="tag-row">
-            <span class="tag">dbt / PostgreSQL</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">OAuth MCP</span>
+      <article class="case">
+        <aside class="case-rail">
+          <div class="case-index">Case 01</div>
+          <div class="case-domain">Monetization &amp; Causality</div>
+          <div class="rail-fact">
+            <span class="rail-k">Marketplace Scale</span>
+            <span class="rail-v">34K+ annual paying specialists</span>
           </div>
+          <div class="rail-fact">
+            <span class="rail-k">Scope</span>
+            <span class="rail-v">8+ monetization A/B experiments</span>
+          </div>
+          <div class="rail-fact">
+            <span class="rail-k">Statistical Controls</span>
+            <span class="rail-v">Holm-Bonferroni, Welch, SRM checks</span>
+          </div>
+          <div class="rail-fact">
+            <span class="rail-k">Data Integrity Audit</span>
+            <span class="rail-v">12 billing tables &middot; 50.6K dup pairs fixed</span>
+          </div>
+        </aside>
+
+        <div class="case-body">
+          <h3>Why Short-Term Conversion Wins Can Destroy 90-Day LTV</h3>
           <p>
-            In a lean 2-analyst function, scaling ad-hoc requests manually does not scale. I architected the underlying data
-            warehouse alongside a self-serve knowledge and MCP access layer:
+            Evaluating pricing or subscription changes on 7- to 30-day conversion systematically rewards changes that
+            trade away recurring revenue. Across a two-sided services marketplace, every monetization launch required
+            separating headline conversion lift from 90-day unit economics and billing noise.
           </p>
-          <ul>
-            <li><strong>Layered dbt Foundation:</strong> Scaled a 370 GB warehouse to 580+ materialized tables, 2,740+ DQ tests, and 1,450+ PK/FK constraints; refactored 88 models to cut heavy query runtimes by 50–88%.</li>
-            <li><strong>Production Knowledge & MCP Platform:</strong> Co-launched a Kubernetes platform hosting 1,380+ live pages of metric specs, DWH schemas, and versioned event taxonomy with Qdrant hybrid search.</li>
-            <li><strong>Governed Agent Access:</strong> Authentik OAuth/RBAC MCP gateway exposing 50+ tools (read-only SQL with guardrails, GA4, memory) so PMs and engineers self-serve via Claude/Codex.</li>
+          <ul class="memo-list">
+            <li>
+              <strong>Pricing Architecture (Flat vs. Dynamic, <span class="stat">n</span> = 25K+):</strong> Evaluated 5
+              fixed pricing tiers against dynamic pricing; measured conversion elasticity across price points and verified
+              a <strong>+45&ndash;67% ARPU lift</strong> (Holm-adjusted <span class="stat">p</span> = 0.0025), guiding
+              the marketplace-wide transition to flat pricing.
+            </li>
+            <li>
+              <strong>Default Auto-Renewal (<span class="stat">n</span> = 35.9K) &amp; Paywall Guardrails:</strong>
+              Disabling auto-renewal lifted 30-day purchase conversion by <strong>+1.42 pp</strong> but cut mature
+              <strong>90-day tariff ARPU by &minus;6.6%</strong> (<span class="stat">p</span> = 0.037), reversing the
+              rollout to preserve recurring LTV. Separately blocked unpaywalled bidding (<span class="stat">n</span> = 7K)
+              after proving <strong>&minus;12.4% ARPU</strong> cannibalization, and surfaced an early positive signal on
+              multi-card retry billing.
+            </li>
+            <li>
+              <strong>Funnel Triage, Billing Parity &amp; Anti-Fraud:</strong> Isolated <strong>7.1 pp of a 10.1 pp</strong>
+              specialist activation drop to the paywall screen during a <strong>&minus;20%</strong> purchase decline
+              (exonerating the pricing test), decomposed an <strong>&minus;11%</strong> revenue dip (61% pricing mix, 27%
+              duration, 12% bonuses), caught an AI-moderation misclassification driving <strong>99%</strong> of a false
+              vacancy surge, and reconciled 12 billing tables with backend logs &mdash; reducing reported GMV growth
+              from <strong>+29% to ~+1% true</strong> while fixing <strong>50.6K duplicate A/B cohort pairs</strong>.
+            </li>
           </ul>
-        </article>
+
+          <figure class="figure">
+            <svg viewBox="0 0 680 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified monetization deltas and billing audit comparison">
+              <!-- Axis Gridlines & Reference Lines -->
+              <line x1="255" y1="22" x2="255" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
+              <line x1="330" y1="18" x2="330" y2="208" stroke="#161614" stroke-width="1.2" />
+              <line x1="398" y1="22" x2="398" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
+              <line x1="465" y1="22" x2="465" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
+              <line x1="532" y1="22" x2="532" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
+
+              <!-- Row 1: Flat pricing ARPU (+45% to +67%) -->
+              <text x="4" y="44" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Flat vs. dynamic pricing (ARPU)</text>
+              <rect x="330" y="33" width="121" height="14" fill="#166534" />
+              <rect x="451" y="33" width="60" height="14" fill="#166534" fill-opacity="0.28" stroke="#166534" stroke-width="1" />
+              <text x="519" y="44" font-family="IBM Plex Mono, monospace" font-size="11" fill="#166534" font-weight="600">+45–67% (p=0.0025)</text>
+
+              <!-- Row 2: Auto-renewal OFF 30d CR (+1.42 pp) -->
+              <text x="4" y="80" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Auto-renewal OFF (30d CR)</text>
+              <rect x="330" y="69" width="5" height="14" fill="#166534" />
+              <text x="342" y="80" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5A5650">+1.42 pp short-term CR</text>
+
+              <!-- Row 3: Auto-renewal OFF 90d ARPU (-6.6%) -->
+              <text x="4" y="116" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Auto-renewal OFF (90d ARPU)</text>
+              <rect x="312" y="105" width="18" height="14" fill="#991B1B" />
+              <text x="338" y="116" font-family="IBM Plex Mono, monospace" font-size="11" fill="#991B1B" font-weight="600">−6.6% LTV (p=0.037, reverted)</text>
+
+              <!-- Row 4: Unpaywalled bidding (-12.4%) -->
+              <text x="4" y="152" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Unpaywalled bidding (ARPU)</text>
+              <rect x="296" y="141" width="34" height="14" fill="#991B1B" />
+              <text x="338" y="152" font-family="IBM Plex Mono, monospace" font-size="11" fill="#991B1B" font-weight="600">−12.4% cannibalization (blocked)</text>
+
+              <!-- Row 5: GMV fraud audit (+29% reported -> ~+1% true) -->
+              <text x="4" y="188" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">GMV growth (post fraud audit)</text>
+              <rect x="330" y="177" width="78" height="14" fill="none" stroke="#991B1B" stroke-width="1" stroke-dasharray="3,2" />
+              <rect x="330" y="177" width="3.5" height="14" fill="#161614" />
+              <line x1="406" y1="184" x2="338" y2="184" stroke="#991B1B" stroke-width="1.2" />
+              <polygon points="338,181 333.5,184 338,187" fill="#991B1B" />
+              <text x="415" y="188" font-family="IBM Plex Mono, monospace" font-size="11" fill="#161614" font-weight="500">+29% reported → ~+1% true</text>
+
+              <!-- Axis Labels -->
+              <text x="255" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">−28%</text>
+              <text x="330" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#161614" font-weight="600">0</text>
+              <text x="398" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">+25%</text>
+              <text x="465" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">+50%</text>
+              <text x="532" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">+75%</text>
+            </svg>
+            <figcaption class="figcaption">
+              FIG. 01 &mdash; Verified monetization experiment outcomes and billing anti-fraud adjustment (scale aligned at 0 baseline; Row 2 shown in percentage points).
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="case">
+        <aside class="case-rail">
+          <div class="case-index">Case 02</div>
+          <div class="case-domain">Data Architecture &amp; AI Self-Serve</div>
+          <div class="rail-fact">
+            <span class="rail-k">Warehouse Footprint</span>
+            <span class="rail-v">370 GB PostgreSQL</span>
+          </div>
+          <div class="rail-fact">
+            <span class="rail-k">dbt Scale</span>
+            <span class="rail-v">580+ tables (1,015 models) &middot; 2,740+ DQ tests</span>
+          </div>
+          <div class="rail-fact">
+            <span class="rail-k">Knowledge &amp; MCP</span>
+            <span class="rail-v">Kubernetes &middot; 1,380+ pages &middot; 50+ tools</span>
+          </div>
+          <div class="rail-fact">
+            <span class="rail-k">External Products</span>
+            <span class="rail-v">2 SuperApp partners &middot; 4 data marketplaces</span>
+          </div>
+        </aside>
+
+        <div class="case-body">
+          <h3>0-to-1 dbt Warehouse &amp; Governed MCP Self-Serve in a 2-Analyst Team</h3>
+          <p>
+            Running experimentation cleanly in a two-person analytics function fails if every request stalls on brittle SQL
+            or undocumented metrics. Alongside product experiments, I built the underlying warehouse and a governed AI
+            self-serve layer from the ground up.
+          </p>
+          <ul class="memo-list">
+            <li>
+              <strong>Layered PostgreSQL + dbt Warehouse:</strong> Built the production warehouse from zero to
+              <strong>580+ materialized tables</strong> across <span style="font-family:var(--mono);font-size:13px">src &rarr; dim/fct &rarr; bi</span>
+              (<strong>2,740+</strong> DQ tests, <strong>1,450+</strong> PK/FK constraints). Cut nightly model build time
+              by <strong>46% (79 &rarr; 43 min)</strong> and refactored <strong>88 models</strong> (50&ndash;88% faster
+              heavy queries) with <strong>0</strong> row-hash discrepancies against backend logs.
+            </li>
+            <li>
+              <strong>Production Knowledge &amp; OAuth MCP Platform:</strong> Initiated, architected, and co-launched a
+              <strong>Kubernetes</strong> platform hosting <strong>1,380+ live pages</strong> of metric specs, DWH
+              schemas, and versioned event taxonomy backed by Qdrant hybrid search (cutting portal response
+              <strong>7.4s &rarr; &lt;1s</strong>) and an <strong>Authentik OAuth/RBAC MCP gateway</strong> with
+              <strong>50+ governed tools</strong> (read-only DWH, GA4, shared agent memory) so PMs and engineers
+              self-serve safely via Claude/Codex.
+            </li>
+            <li>
+              <strong>Partner Ecosystems &amp; DataSell Monetization:</strong> Own cross-company reporting for both
+              Naimi.kz and partner teams across <strong>Freedom SuperApp</strong> and <strong>Beeline Janymda</strong>
+              mini-apps, and lead <strong>DataSell</strong> &mdash; publishing anonymized service-demand datasets on 4
+              global marketplaces (Datarade, Neudata, Opendatabay, Eagle Alpha) plus a robotics/service-complexity video
+              pilot for automated price guidance.
+            </li>
+          </ul>
+
+          <figure class="figure">
+            <svg viewBox="0 0 680 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production dbt warehouse and OAuth MCP architecture">
+              <!-- Box 1 -->
+              <rect x="8" y="18" width="134" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
+              <text x="18" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">01 / SOURCE</text>
+              <text x="18" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">Operational DB</text>
+              <text x="18" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">370 GB PostgreSQL</text>
+              <text x="18" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">12 billing tables</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="142" y1="59" x2="163" y2="59" stroke="#161614" stroke-width="1.2" />
+              <polygon points="159,55.5 166,59 159,62.5" fill="#161614" />
+
+              <!-- Box 2 -->
+              <rect x="166" y="18" width="166" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
+              <text x="176" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">02 / DBT WAREHOUSE</text>
+              <text x="176" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">580+ Tables (1,015)</text>
+              <text x="176" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">2,740+ DQ &middot; 1,450+ keys</text>
+              <text x="176" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#166534">Nightly: 79 &rarr; 43 min</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="332" y1="59" x2="353" y2="59" stroke="#161614" stroke-width="1.2" />
+              <polygon points="349,55.5 356,59 349,62.5" fill="#161614" />
+
+              <!-- Box 3 -->
+              <rect x="356" y="18" width="166" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
+              <text x="366" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">03 / K8S + MCP</text>
+              <text x="366" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">OAuth/RBAC Gateway</text>
+              <text x="366" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">1,380+ pages &middot; Qdrant</text>
+              <text x="366" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">50+ read-only tools</text>
+
+              <!-- Arrow 3->4 -->
+              <line x1="522" y1="59" x2="543" y2="59" stroke="#161614" stroke-width="1.2" />
+              <polygon points="539,55.5 546,59 539,62.5" fill="#161614" />
+
+              <!-- Box 4 -->
+              <rect x="546" y="18" width="126" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
+              <text x="556" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">04 / USE</text>
+              <text x="556" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">Self-Serve</text>
+              <text x="556" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">Claude / Codex</text>
+              <text x="556" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">BI &amp; Partners</text>
+
+              <!-- Verification Feedback Rail -->
+              <line x1="75" y1="100" x2="75" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="249" y1="100" x2="249" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="439" y1="100" x2="439" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="75" y1="128" x2="439" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
+              <rect x="8" y="138" width="664" height="26" fill="#FAF8F4" stroke="#DDD8CE" stroke-width="1" />
+              <text x="18" y="155" font-family="IBM Plex Mono, monospace" font-size="10" fill="#161614" font-weight="600">VERIFICATION RAIL:</text>
+              <text x="136" y="155" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">Row-hash parity (0 diffs) &middot; Versioned taxonomy &middot; Read-only SQL guardrails</text>
+            </svg>
+            <figcaption class="figcaption">
+              FIG. 02 &mdash; End-to-end warehouse and governed AI self-serve stack connecting operational billing logs to PM and agent queries.
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="open-source">
+      <div class="sec-head">
+        <h2>02 / Open-Source Work</h2>
+        <span class="sec-sub">Synthetic &amp; Public Implementations &middot; GitHub Actions Verified</span>
+      </div>
+
+      <div class="repo-row">
+        <div>
+          <div class="repo-name">marketplace-monetization-dbt</div>
+          <ul class="repo-checks">
+            <li><span class="ok">PASS</span> &middot; dbt build: 69/69 (14 models, 55 tests)</li>
+            <li><span class="ok">PASS</span> &middot; backend parity: 6/6 (0 row-hash diffs)</li>
+            <li><span class="ok">PASS</span> &middot; pytest suite: 7/7 &middot; CI green</li>
+            <li>Targets: DuckDB + BigQuery profile</li>
+          </ul>
+        </div>
+        <div>
+          <p class="repo-desc">
+            Synthetic two-sided marketplace warehouse (30K specialists, dual DuckDB and BigQuery SQL macros) modeling
+            cohort deduplication across conflicting A/B assignments, fraud-ring isolation in reported vs. clean GMV,
+            Holm-Bonferroni pricing evaluation, and 90-day subscription LTV vs. 30-day conversion tradeoffs.
+          </p>
+          <a class="repo-action" href="https://github.com/bekbolatumenov/marketplace-monetization-dbt" target="_blank" rel="noopener">
+            Inspect repository &#8599;
+          </a>
+        </div>
+      </div>
+
+      <div class="repo-row">
+        <div>
+          <div class="repo-name">mcp-semantic-analytics</div>
+          <ul class="repo-checks">
+            <li><span class="ok">PASS</span> &middot; MCP v2 SDK (<span style="font-family:var(--mono)">MCPServer</span>)</li>
+            <li><span class="ok">PASS</span> &middot; pytest suite: 34/34 (21 SQL attack blocks)</li>
+            <li><span class="ok">PASS</span> &middot; CI green on main</li>
+            <li>Exports: 500-row cap &middot; SHA-256 audit</li>
+          </ul>
+        </div>
+        <div>
+          <p class="repo-desc">
+            Open-source reference server binding YAML semantic metric contracts to a <span style="font-family:var(--mono);font-size:13px">read_only=True</span>
+            DuckDB engine with defense-in-depth SQL guardrails (lexical comment/string stripping, DML/DDL rejection, and
+            strict mart table allowlisting).
+          </p>
+          <pre class="code-excerpt">metric: tariff_arpu_90d
+grain: [cohort_id, experiment_arm]
+guardrails: { read_only: true, max_rows: 500, allowlist: [mart_arpu, mart_cohorts] }
+verification: sha256_csv_manifest</pre>
+          <a class="repo-action" href="https://github.com/bekbolatumenov/mcp-semantic-analytics" target="_blank" rel="noopener">
+            Inspect repository &#8599;
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Open-Source Portfolio Repositories</h2>
-      <div class="cards-2">
-        <article class="card">
-          <h3>marketplace-monetization-dbt</h3>
-          <div class="tag-row">
-            <span class="tag">dbt</span>
-            <span class="tag">DuckDB / BigQuery</span>
-            <span class="tag">SciPy</span>
-          </div>
-          <p>
-            End-to-end synthetic marketplace warehouse (30K specialists, dual DuckDB + BigQuery target) implementing cohort
-            deduplication, fraud ring detection, row-hash parity checks, Holm-Bonferroni pricing evaluation, and 90-day LTV analysis.
-          </p>
-          <a class="repo-link" href="https://github.com/bekbolatumenov/marketplace-monetization-dbt" target="_blank" rel="noopener">
-            View on GitHub →
-          </a>
-        </article>
+    <section class="section" id="background">
+      <div class="sec-head">
+        <h2>03 / Experience &amp; Education</h2>
+        <span class="sec-sub">Career &amp; Academic Record</span>
+      </div>
 
-        <article class="card">
-          <h3>mcp-semantic-analytics</h3>
-          <div class="tag-row">
-            <span class="tag">MCP v2 SDK</span>
-            <span class="tag">SQL Guardrails</span>
-            <span class="tag">YAML Contracts</span>
-          </div>
-          <p>
-            Open-source MCP server exposing YAML metric contracts and governed read-only DuckDB queries with lexical comment/string
-            stripping, DML/DDL blocking, strict table allowlisting, row caps, and SHA-256 CSV exports.
-          </p>
-          <a class="repo-link" href="https://github.com/bekbolatumenov/mcp-semantic-analytics" target="_blank" rel="noopener">
-            View on GitHub →
-          </a>
-        </article>
+      <div class="timeline-row">
+        <span class="t-period">Jul 2025 &ndash; Present</span>
+        <span class="t-role">Product Analyst &middot; Naimi.kz</span>
+        <span class="t-scope">Pricing &amp; subscription experimentation, billing integrity &amp; anti-fraud, 580+ table PostgreSQL/dbt DWH, Kubernetes Wiki + MCP self-serve, partner mini-apps (Freedom SuperApp, Beeline Janymda), DataSell.</span>
+      </div>
+      <div class="timeline-row">
+        <span class="t-period">Aug 2023 &ndash; Jul 2025</span>
+        <span class="t-role">Head of Sales &middot; Kcell</span>
+        <span class="t-scope">Led a 10-person B2C/B2B telecom sales team; doubled monthly branch revenue (2&times;) within 4 months and sustained it off-season; automated Power BI funnel and quota reporting.</span>
+      </div>
+      <div class="timeline-row">
+        <span class="t-period">Jul 2021 &ndash; Aug 2023</span>
+        <span class="t-role">Senior Sales Specialist &amp; Mentor &middot; Kcell</span>
+        <span class="t-scope">Hit 180%+ personal quota; Apple Champion+; ranked #1 nationwide in trade-in sales volume; mentored new hires.</span>
+      </div>
+      <div class="timeline-row">
+        <span class="t-period">2023 &ndash; 2027 (Exp.)</span>
+        <span class="t-role">B.A. Accounting &amp; Audit &middot; KAZADI</span>
+        <span class="t-scope">Kazakh Automobile and Road Institute (Astana).</span>
+      </div>
+      <div class="timeline-row">
+        <span class="t-period">2014 &ndash; 2017</span>
+        <span class="t-role">IB Diploma &middot; EF Academy New York</span>
+        <span class="t-scope">Chemistry &amp; Physics &middot; Fluent English (Full Professional Proficiency), Native Russian &middot; Outpeer.kz Data Analytics (Certificate of Honor, Top 10, 2025).</span>
       </div>
     </section>
 
     <footer class="footer">
-      <span>Astana, Kazakhstan (UTC+5) · Remote Worldwide & Open to Visa-Sponsored Relocation</span>
-      <span>
-        <a href="https://github.com/bekbolatumenov">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/bekbolat-umenov">LinkedIn</a> ·
-        <a href="mailto:bekbolat.umenov@gmail.com">Email</a>
-      </span>
+      <span>Astana, Kazakhstan (UTC+5) &middot; Open to Worldwide Remote &amp; Visa-Sponsored Relocation</span>
+      <div class="footer-links">
+        <a href="mailto:bekbolat.umenov@gmail.com">bekbolat.umenov@gmail.com</a>
+        <a href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
     </footer>
   </div>
 </body>
