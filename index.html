@@ -1090,8 +1090,7 @@
     <!-- SECTION 01: INTERACTIVE EXPERIMENTATION WORKBENCH -->
     <section class="section" id="experiments">
       <div class="sec-head">
-        <h2>01 / Interactive Experimentation Workbench</h2>
-        <span class="sec-note">Click studies and evaluation horizons to inspect causal tradeoffs &middot; NDA-redacted relative scales</span>
+        <h2>01 / Experimentation Workbench</h2>
       </div>
 
       <div class="workbench">
@@ -1127,8 +1126,7 @@
     <!-- SECTION 02: ARCHITECTURE & LIVE MCP SQL SANDBOX -->
     <section class="section" id="architecture">
       <div class="sec-head">
-        <h2>02 / Data Architecture &amp; Live MCP SQL Guardrail Sandbox</h2>
-        <span class="sec-note">0-to-1 PostgreSQL/dbt + Kubernetes OAuth MCP platform (left) &middot; Interactive SQL validator mirror (right)</span>
+        <h2>02 / Data Architecture &amp; MCP SQL Sandbox</h2>
       </div>
 
       <div class="wb-2col">
@@ -1145,8 +1143,8 @@
 
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">Live Sandbox &middot; sql_guard.py Mirror</span>
-            <span class="sec-note">ALLOWLIST: 4 MARTS &middot; CAP: 500 ROWS</span>
+            <span class="panel-title">SQL Guardrail Sandbox</span>
+            <span class="sec-note">Read-Only &middot; 4 Marts &middot; 500-Row Cap</span>
           </div>
           <div class="panel-body">
             <div class="preset-row" id="sqlPresets">
@@ -1159,7 +1157,7 @@
             <div class="sql-editor-wrap">
               <textarea id="sqlInput" class="sql-textarea" spellcheck="false" aria-label="SQL query guardrail sandbox"></textarea>
               <div class="sql-toolbar">
-                <span class="sql-hint">Lexical comment/string strip + allowlist &middot; Ctrl+Enter</span>
+                <span class="sql-hint">Edit SQL or choose a preset &middot; Ctrl+Enter</span>
                 <button type="button" class="run-btn" id="runGuardBtn">Run Guardrail</button>
               </div>
             </div>
@@ -1173,8 +1171,7 @@
     <!-- SECTION 03: OPEN SOURCE -->
     <section class="section" id="repositories">
       <div class="sec-head">
-        <h2>03 / Open-Source Portfolio Repositories</h2>
-        <span class="sec-note">Synthetic &amp; clean implementations &middot; GitHub Actions CI green</span>
+        <h2>03 / Open-Source Projects</h2>
       </div>
 
       <div class="repo-grid">
@@ -1182,7 +1179,7 @@
           <div>
             <div class="repo-top">
               <span class="repo-title">marketplace-monetization-dbt</span>
-              <span class="repo-ci">CI PASSING &middot; DUCKDB + BIGQUERY</span>
+              <span class="repo-ci">DuckDB + BigQuery</span>
             </div>
             <p class="repo-p">
               Synthetic two-sided marketplace warehouse (30K specialists, USD, dual DuckDB + BigQuery SQL macros)
@@ -1204,7 +1201,7 @@
           <div>
             <div class="repo-top">
               <span class="repo-title">mcp-semantic-analytics</span>
-              <span class="repo-ci">CI PASSING &middot; 34/34 PYTEST</span>
+              <span class="repo-ci">MCP v2 &middot; Python</span>
             </div>
             <p class="repo-p">
               Governed MCP v2 SDK server binding YAML semantic metric contracts to a <span style="font-family:var(--mono);font-size:12.5px">read_only=True</span>
@@ -1226,8 +1223,7 @@
     <!-- SECTION 04: TRACK RECORD -->
     <section class="section" id="background">
       <div class="sec-head">
-        <h2>04 / Track Record &amp; Education</h2>
-        <span class="sec-note">Full chronology in 1-page ATS CV</span>
+        <h2>04 / Experience &amp; Education</h2>
       </div>
 
       <div class="timeline">
@@ -1495,7 +1491,7 @@
             });
           });
           chartMount.innerHTML = renderSvgAutoRenewal();
-          chartFootnote.textContent = "Normalized trajectory anchored to Control Day 90 = 100 and measured production deltas (+1.42 pp 30d CR vs \u22126.6% 90d ARPU).";
+          chartFootnote.textContent = "Indexed tariff ARPU (Control Day 90 = 100) \u00b7 +1.42 pp 30d CR vs \u22126.6% 90d ARPU.";
           var h = HORIZONS[state.horizon];
           verdictBadge.className = "verdict-badge " + h.badgeClass;
           verdictBadge.textContent = h.badgeText;
@@ -1507,7 +1503,7 @@
           readoutKv.innerHTML = kvHtml;
           readoutExtra.innerHTML = "<strong>Companion guardrails:</strong> Blocked unpaywalled bidding (<span class='stat'>n</span> = 7K) after proving <strong>\u221212.4% ARPU</strong> cannibalization; surfaced early conversion lift on multi-card retry billing.";
         } else if (state.study === "pricing") {
-          chartKicker.textContent = "Dynamic vs. 5 Fixed Tiers (Indexed ARPU Scale, NDA-Redacted)";
+          chartKicker.textContent = "Dynamic vs. 5 Fixed Tiers (Indexed ARPU)";
           controlsEl.innerHTML = ["t1", "t2", "t3", "t4", "t5"].map(function (t) {
             return '<button type="button" class="seg-btn' + (state.tier === t ? " active" : "") + '" data-tier="' + t + '">' + t.toUpperCase() + '</button>';
           }).join("");
@@ -1518,7 +1514,7 @@
             });
           });
           chartMount.innerHTML = renderSvgPricing();
-          chartFootnote.textContent = "Visual bars represent the verified +45\u201367% ARPU lift range over dynamic pricing (Holm-adjusted p = 0.0025; exact tier price points withheld under NDA).";
+          chartFootnote.textContent = "Verified +45\u201367% ARPU lift over dynamic pricing across fixed tiers (Holm-adjusted p = 0.0025).";
           var td = TIERS[state.tier];
           verdictBadge.className = "verdict-badge badge-pos";
           verdictBadge.textContent = "ROLLED OUT \u00b7 FLAT PRICING ADOPTED";
@@ -1841,9 +1837,9 @@
             '<span class="verdict-badge badge-pos" style="margin:0">ALLOWED &middot; READ-ONLY VERIFIED</span>' +
             '<span class="sec-note">Tables: ' + escapeHtml(res.tables.join(", ")) + ' &middot; Cap: 500 rows</span>' +
             '</div>' +
-            '<div style="color:var(--muted);font-size:12px;margin-bottom:6px">Synthetic ServiceHub demo preview (USD, matching marketplace-monetization-dbt marts):</div>' +
+            '<div style="color:var(--muted);font-size:12px;margin-bottom:6px">Sample output (ServiceHub demo dataset, USD):</div>' +
             '<table class="res-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
-            '<div style="color:var(--muted);font-size:12px">export_audit: row_cap=500 &middot; sha256=e8b14c9d...37a2 (client-side guardrail mirror)</div>';
+            '<div style="color:var(--muted);font-size:12px">row_cap=500 &middot; sha256=e8b14c9d...37a2</div>';
         } catch (err) {
           var sanitized = "";
           try { sanitized = stripLiteralsAndComments(raw); } catch (e2) { sanitized = "[lexer error: " + e2.message + "]"; }
