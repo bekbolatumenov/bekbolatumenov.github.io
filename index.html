@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bekbolat Umenov — Product & Monetization Analyst | dbt & AI Self-Serve</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f2a4a;
+      --navy-soft: #1e3a5f;
+      --text: #18181b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent-bg: #eef4fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 10px rgba(15, 42, 74, 0.04);
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-soft);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 740px;
+      margin-bottom: 22px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--navy-soft); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-bg);
+      border-color: #cbd5e1;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 18px;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    h2 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section { margin-bottom: 36px; }
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-bg);
+      color: var(--navy-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    .card ul {
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .card li { margin-bottom: 6px; }
+    .repo-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .repo-link:hover { text-decoration: underline; }
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Product Analytics · Monetization · Analytics Engineering · AI Self-Serve</div>
+      <h1>Bekbolat Umenov</h1>
+      <p class="subtitle">
+        Full-stack Product Analyst combining 5+ years across commercial revenue leadership and marketplace analytics.
+        I design rigorous pricing and subscription experiments, build 580+ table dbt warehouses from scratch, and ship
+        governed AI/MCP self-serve platforms.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:bekbolat.umenov@gmail.com">bekbolat.umenov@gmail.com</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Verified Impact Highlights">
+      <div class="kpi-card">
+        <div class="kpi-val">+45–67%</div>
+        <div class="kpi-label">ARPU lift identified in a 25K+ specialist pricing A/B test (Holm-adj. <em>p</em> = 0.0025)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">−6.6% LTV</div>
+        <div class="kpi-label">90-day ARPU loss prevented across 35.9K users by keeping default auto-renewal ON</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">−46% Build</div>
+        <div class="kpi-label">Nightly dbt model build cut (79 → 43 min) across 580+ tables with 0 row-hash diffs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">2× Revenue</div>
+        <div class="kpi-label">Doubled monthly branch revenue in 4 months leading a 10-person telecom sales team</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Selected Case Studies</h2>
+      <div class="cards-2">
+        <article class="card">
+          <h3>Case 1: Pricing & Subscription A/B Framework</h3>
+          <div class="tag-row">
+            <span class="tag">Experimentation</span>
+            <span class="tag">Pricing Elasticity</span>
+            <span class="tag">90-Day LTV</span>
+          </div>
+          <p>
+            Evaluating monetization changes purely on short-term conversion often destroys long-term revenue. Across a
+            two-sided marketplace serving 34K+ annual paying specialists:
+          </p>
+          <ul>
+            <li><strong>Flat vs. Dynamic Pricing:</strong> Tested 5 fixed price points against dynamic pricing (25K+ sample), proving +45–67% ARPU lift and guiding marketplace-wide rollout of flat pricing.</li>
+            <li><strong>Auto-Renewal Default (<em>n</em> = 35.9K):</strong> Turning auto-renewal OFF lifted 30-day conversion (+1.42 pp) but cut 90-day tariff ARPU by −6.6% (<em>p</em> = 0.037). Retaining auto-renewal protected recurring LTV.</li>
+            <li><strong>Billing & Anti-Fraud Integrity:</strong> Reconciled 12 core billing tables with backend logs and isolated fraud rings inflating reported GMV growth (+29% reported vs. ~+1% true).</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Case 2: 0-to-1 dbt Warehouse & Governed MCP Self-Serve</h3>
+          <div class="tag-row">
+            <span class="tag">dbt / PostgreSQL</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">OAuth MCP</span>
+          </div>
+          <p>
+            In a lean 2-analyst function, scaling ad-hoc requests manually does not scale. I architected the underlying data
+            warehouse alongside a self-serve knowledge and MCP access layer:
+          </p>
+          <ul>
+            <li><strong>Layered dbt Foundation:</strong> Scaled a 370 GB warehouse to 580+ materialized tables, 2,740+ DQ tests, and 1,450+ PK/FK constraints; refactored 88 models to cut heavy query runtimes by 50–88%.</li>
+            <li><strong>Production Knowledge & MCP Platform:</strong> Co-launched a Kubernetes platform hosting 1,380+ live pages of metric specs, DWH schemas, and versioned event taxonomy with Qdrant hybrid search.</li>
+            <li><strong>Governed Agent Access:</strong> Authentik OAuth/RBAC MCP gateway exposing 50+ tools (read-only SQL with guardrails, GA4, memory) so PMs and engineers self-serve via Claude/Codex.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Open-Source Portfolio Repositories</h2>
+      <div class="cards-2">
+        <article class="card">
+          <h3>marketplace-monetization-dbt</h3>
+          <div class="tag-row">
+            <span class="tag">dbt</span>
+            <span class="tag">DuckDB / BigQuery</span>
+            <span class="tag">SciPy</span>
+          </div>
+          <p>
+            End-to-end synthetic marketplace warehouse (30K specialists, dual DuckDB + BigQuery target) implementing cohort
+            deduplication, fraud ring detection, row-hash parity checks, Holm-Bonferroni pricing evaluation, and 90-day LTV analysis.
+          </p>
+          <a class="repo-link" href="https://github.com/bekbolatumenov/marketplace-monetization-dbt" target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </article>
+
+        <article class="card">
+          <h3>mcp-semantic-analytics</h3>
+          <div class="tag-row">
+            <span class="tag">MCP v2 SDK</span>
+            <span class="tag">SQL Guardrails</span>
+            <span class="tag">YAML Contracts</span>
+          </div>
+          <p>
+            Open-source MCP server exposing YAML metric contracts and governed read-only DuckDB queries with lexical comment/string
+            stripping, DML/DDL blocking, strict table allowlisting, row caps, and SHA-256 CSV exports.
+          </p>
+          <a class="repo-link" href="https://github.com/bekbolatumenov/mcp-semantic-analytics" target="_blank" rel="noopener">
+            View on GitHub →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Astana, Kazakhstan (UTC+5) · Remote Worldwide & Open to Visa-Sponsored Relocation</span>
+      <span>
+        <a href="https://github.com/bekbolatumenov">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/bekbolat-umenov">LinkedIn</a> ·
+        <a href="mailto:bekbolat.umenov@gmail.com">Email</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
