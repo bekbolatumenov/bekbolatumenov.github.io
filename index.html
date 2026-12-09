@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bekbolat Umenov — Monetization Analytics, dbt &amp; Governed MCP</title>
-  <meta name="description" content="Interactive analytical workbench of Bekbolat Umenov: marketplace pricing and 90-day LTV experimentation, 0-to-1 dbt warehousing, and governed MCP SQL guardrails." />
+  <meta name="description" content="Interactive analytical workbench of Bekbolat Umenov: pricing and 90-day LTV experimentation, 0-to-1 dbt warehousing, and governed MCP SQL guardrails." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -843,6 +843,24 @@
       word-break: break-word;
     }
 
+    .preview-card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+    }
+
+    .preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
     /* Repositories */
     .repo-grid {
       display: grid;
@@ -1143,12 +1161,13 @@
     <section class="hero">
       <div class="kicker">Product &amp; Monetization Analyst &middot; Astana (UTC+5) &middot; Remote Worldwide &amp; Visa Relocation</div>
       <h1>
-        Monetization decisions,<br />
-        <span class="hero-muted">reconciled to the backend.</span>
+        I help product teams decide<br />
+        <span class="hero-muted">what to charge and what to ship.</span>
       </h1>
       <p class="lead">
-        5+ years across commercial revenue leadership and marketplace analytics. I judge pricing and subscription tests
-        on 90-day LTV, build 580+ table dbt warehouses from scratch, and ship OAuth/RBAC MCP self-serve platforms.
+        Product Analyst with 5+ years across commercial revenue leadership and monetization analytics. I evaluate pricing
+        and subscriptions on mature 90-day LTV, reconcile billing against backend logs, and built the 580+ table dbt
+        warehouse and OAuth/RBAC MCP platform behind those decisions.
       </p>
       <div class="actions">
         <a class="btn-solid" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) &#8599;</a>
@@ -1166,15 +1185,15 @@
         <div>
           <div class="ledger-val pos">+45&ndash;67%</div>
           <div class="ledger-title">Pricing A/B ARPU lift</div>
-          <div class="ledger-sub">25K+ sample &middot; Holm <span class="stat">p</span> = 0.0025</div>
+          <div class="ledger-sub">25K+ sample &middot; Holm <span class="stat">p</span> &le; 0.0025</div>
         </div>
         <span class="ledger-cue">Inspect study &#8600;</span>
       </button>
       <button type="button" class="ledger-cell" data-jump="autorenewal">
         <div>
           <div class="ledger-val neg">&minus;6.6%</div>
-          <div class="ledger-title">90d LTV loss avoided</div>
-          <div class="ledger-sub"><span class="stat">n</span> = 35.9K &middot; Welch <span class="stat">p</span> = 0.037</div>
+          <div class="ledger-title">90-day tariff ARPU with auto-renewal off</div>
+          <div class="ledger-sub"><span class="stat">n</span> = 35.9K &middot; <span class="stat">p</span> = 0.037 &middot; kept auto-renewal ON</div>
         </div>
         <span class="ledger-cue">Inspect curve &#8600;</span>
       </button>
@@ -1289,10 +1308,10 @@
           <div>
             <div class="repo-top">
               <span class="repo-title">marketplace-monetization-dbt</span>
-              <span class="repo-ci">DuckDB + BigQuery</span>
+              <span class="repo-ci">DuckDB &middot; BigQuery macros</span>
             </div>
             <p class="repo-p">
-              Synthetic two-sided marketplace warehouse (30K specialists, USD, dual DuckDB + BigQuery SQL macros)
+              Synthetic two-sided marketplace warehouse (30K specialists, USD; BigQuery-compatible SQL macros, CI tested on DuckDB)
               implementing A/B cohort deduplication, fraud-ring GMV reconciliation, bidirectional row-hash parity, and
               Holm/Welch/SRM experiment scripts.
             </p>
@@ -1315,12 +1334,12 @@
             </div>
             <p class="repo-p">
               Governed MCP v2 SDK server binding YAML semantic metric contracts to a <span style="font-family:var(--mono);font-size:12.5px">read_only=True</span>
-              DuckDB executor with lexical comment/string stripping, DML/DDL &amp; system-function rejection, strict mart
-              allowlisting, 500-row cap, and SHA-256 CSV exports.
+              DuckDB executor (<span style="font-family:var(--mono);font-size:12.5px">enable_external_access=False</span>) with lexical comment/string stripping, DML/DDL &amp; system-function rejection, strict <span style="font-family:var(--mono);font-size:12.5px">FROM</span>/<span style="font-family:var(--mono);font-size:12.5px">JOIN</span>/comma-join
+              allowlisting, quoted file-path blocking, 500-row cap, and SHA-256 CSV exports.
             </p>
             <div class="repo-meta">
-              <div><span class="pos">PASS</span> &middot; 21/21 SQL injection &amp; exfiltration attacks blocked</div>
-              <div><span class="pos">PASS</span> &middot; 7/7 read-only queries &amp; YAML schema contracts</div>
+              <div><span class="pos">PASS</span> &middot; 29/29 SQL injection &amp; bypass payloads blocked</div>
+              <div><span class="pos">PASS</span> &middot; 16/16 catalog, e2e &amp; read-only tests (45/45 pytest)</div>
             </div>
           </div>
           <div class="repo-links">
@@ -1344,7 +1363,7 @@
         </div>
         <div class="timeline-row" id="row-kcell">
           <span class="t-period">Aug 2023 &ndash; Jul 2025</span>
-          <span class="t-role">Head of Sales &middot; Kcell</span>
+          <span class="t-role">Branch Sales Supervisor &middot; Kcell</span>
           <span class="t-scope">Led a 10-person B2C/B2B telecom sales team; doubled monthly branch revenue (2&times;) within 4 months and sustained it off-season; automated Power BI reporting across sales funnels and quota pacing.</span>
         </div>
         <div class="timeline-row">
@@ -1360,7 +1379,7 @@
         <div class="timeline-row">
           <span class="t-period">2014 &ndash; 2017</span>
           <span class="t-role">IB Diploma &middot; EF Academy New York</span>
-          <span class="t-scope">Chemistry &amp; Physics &middot; Fluent English (Full Professional Proficiency), Native Russian &middot; Outpeer.kz Data Analytics (Certificate of Honor, Top 10, 2025) &middot; Academica Power BI &amp; SQL (2023).</span>
+          <span class="t-scope">Chemistry &amp; Physics &middot; Fluent English (Full Professional Proficiency), Native Russian &middot; Outpeer.kz Data Analytics (Certificate of Honor, Top 10 graduates, 2025) &middot; Academica Power BI &amp; SQL (2023).</span>
         </div>
       </div>
     </section>
@@ -1498,8 +1517,8 @@
           trtIdx: "93.4 (-6.6%)",
           badgeClass: "badge-neg",
           badgeText: "DAY 90 VERDICT \u00b7 REVERTED TO PROTECT LTV",
-          title: "Disabling Auto-Renewal Cut 90-Day ARPU by \u22126.6%",
-          desc: "Full 90-day cohort maturation proves the short-term +1.42 pp conversion gain eroded recurring revenue. Kept auto-renewal ON to protect LTV.",
+          title: "Disabling Auto-Renewal Cut 90-Day ARPU by 6.6%",
+          desc: "Full 90-day cohort maturation shows the short-term +1.42 pp conversion gain eroded recurring revenue, so auto-renewal stayed ON to protect LTV.",
           kv: [
             ["Cohort sample", "n = 35,887 (SRM p = 0.098)", ""],
             ["30d CR (OFF)", "+1.42 pp short-term gain", "pos"],
@@ -1510,11 +1529,11 @@
       };
 
       var TIERS = {
-        t1: { label: "Tier T1 (Lowest Fixed)", crIdx: "112", arpuLift: "+45% to +67% family lift", note: "Highest buyer liquidity across fixed tiers; maximizes active paying base." },
-        t2: { label: "Tier T2", crIdx: "96", arpuLift: "+45% to +67% family lift", note: "Balanced conversion and average ticket across mid-activity specialists." },
-        t3: { label: "Tier T3 (Mid Fixed)", crIdx: "82", arpuLift: "+45% to +67% family lift", note: "Conversion declines smoothly as price rises while ARPU remains strongly positive vs dynamic pricing." },
-        t4: { label: "Tier T4", crIdx: "68", arpuLift: "+45% to +67% family lift", note: "Higher price filters low-intent buyers; total revenue per exposed user holds near plateau." },
-        t5: { label: "Tier T5 (2\u00d7 Price Anchor)", crIdx: "56", arpuLift: "+45% to +67% family lift", note: "At ~2\u00d7 price, paying buyers roughly halve while spend per payer nearly doubles \u2014 isolating pure price elasticity." }
+        t1: { label: "Tier T1 (Lowest Fixed)", headline: "T1 (Entry Fixed): Highest Paying-User Conversion", crIdx: "112", arpuLift: "+45% to +67% family lift", note: "Highest buyer liquidity across fixed tiers; maximizes active paying base." },
+        t2: { label: "Tier T2", headline: "T2: High-Liquidity Balanced Tier", crIdx: "96", arpuLift: "+45% to +67% family lift", note: "Balanced conversion and average ticket across mid-activity specialists." },
+        t3: { label: "Tier T3 (Mid Fixed)", headline: "T3 (Mid Fixed): Broad Monetization Sweet Spot", crIdx: "82", arpuLift: "+45% to +67% family lift", note: "Conversion declines smoothly as price rises while ARPU remains strongly positive vs dynamic pricing." },
+        t4: { label: "Tier T4", headline: "T4: Higher Ticket Filters Low-Intent Buyers", crIdx: "68", arpuLift: "+45% to +67% family lift", note: "Higher price filters low-intent buyers; total revenue per exposed user holds near plateau." },
+        t5: { label: "Tier T5 (2\u00d7 Price Anchor)", headline: "T5 (2\u00d7 Price Anchor): Half the Payers, ~2\u00d7 Spend per Buyer", crIdx: "56", arpuLift: "+45% to +67% family lift", note: "At ~2\u00d7 price, paying buyers roughly halve while spend per payer nearly doubles \u2014 isolating pure price elasticity." }
       };
 
       function renderSvgAutoRenewal() {
@@ -1574,7 +1593,7 @@
           '<line x1="72" y1="48" x2="588" y2="48" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
           '<text x="66" y="113" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">100</text>' +
           '<text x="66" y="52" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--pos-text)">+45\u201367%</text>' +
-          '<text x="72" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">Flat tiers outperform dynamic baseline (Holm p = 0.0025)</text>' +
+          '<text x="72" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">Flat tiers outperform dynamic baseline (Holm p \u2264 0.0025)</text>' +
           svgBars +
           '</svg>'
         );
@@ -1629,7 +1648,7 @@
             d90: {
               cls: "memo-neg",
               line1: ["Trap:", "Removing auto-renewal won Day-30 conversion (+1.42 pp)."],
-              line2: ["Decision:", "Blocked rollout after 90-day cohort data proved \u22126.6% tariff ARPU (p = 0.037)."]
+              line2: ["Decision:", "Blocked rollout after 90-day cohort data showed a 6.6% tariff ARPU drop (p = 0.037)."]
             }
           }[state.horizon];
           studyMemo.className = "memo-banner " + arMemo.cls;
@@ -1658,12 +1677,12 @@
             return '<div class="kv-row"><span class="kv-k">' + r[0] + '</span><span class="kv-v ' + r[2] + '">' + r[1] + '</span></div>';
           }).join("");
           readoutKv.innerHTML = kvHtml;
-          readoutExtra.innerHTML = "<strong>Companion guardrails:</strong> Blocked unpaywalled bidding (<span class='stat'>n</span> = 7K) after proving <strong>\u221212.4% ARPU</strong> cannibalization; surfaced early conversion lift on multi-card retry billing.";
+          readoutExtra.innerHTML = "<strong>Companion guardrails:</strong> Blocked bidding without a paid plan (<span class='stat'>n</span> = 7K) after finding <strong>12.4% ARPU</strong> cannibalization; surfaced early conversion lift on multi-card retry billing.";
         } else if (state.study === "pricing") {
           studyMemo.className = "memo-banner memo-pos";
           studyMemo.innerHTML =
             '<div class="memo-line"><span class="memo-tag">Question:</span>Dynamic pricing vs. 5 fixed price tiers (25K+ specialists).</div>' +
-            '<div class="memo-line"><span class="memo-tag">Decision:</span>Shifted marketplace to flat pricing after proving +45\u201367% ARPU lift (Holm p = 0.0025).</div>';
+            '<div class="memo-line"><span class="memo-tag">Decision:</span>Shifted marketplace to flat pricing after showing +45\u201367% ARPU lift (Holm p \u2264 0.0025).</div>';
           chartKicker.textContent = "Dynamic vs. 5 Fixed Tiers (Indexed ARPU)";
           controlsEl.innerHTML = ["t1", "t2", "t3", "t4", "t5"].map(function (t) {
             return '<button type="button" class="seg-btn' + (state.tier === t ? " active" : "") + '" data-tier="' + t + '">' + t.toUpperCase() + '</button>';
@@ -1675,15 +1694,15 @@
             });
           });
           chartMount.innerHTML = renderSvgPricing();
-          chartFootnote.textContent = "Verified +45\u201367% ARPU lift over dynamic pricing across fixed tiers (Holm-adjusted p = 0.0025).";
+          chartFootnote.textContent = "Verified +45\u201367% ARPU lift over dynamic pricing across fixed tiers (Holm-adjusted p \u2264 0.0025).";
           var td = TIERS[state.tier];
           verdictBadge.className = "verdict-badge badge-pos";
           verdictBadge.textContent = "ROLLED OUT \u00b7 FLAT PRICING ADOPTED";
-          readoutTitle.textContent = td.label + ": +45\u201367% ARPU Lift";
+          readoutTitle.textContent = td.headline;
           readoutDesc.textContent = td.note;
           readoutKv.innerHTML =
             '<div class="kv-row"><span class="kv-k">Experiment sample</span><span class="kv-v">25K+ specialists</span></div>' +
-            '<div class="kv-row"><span class="kv-k">ARPU lift vs dynamic</span><span class="kv-v pos">+45\u201367% (Holm p = 0.0025)</span></div>' +
+            '<div class="kv-row"><span class="kv-k">ARPU lift vs dynamic</span><span class="kv-v pos">+45\u201367% (Holm p \u2264 0.0025)</span></div>' +
             '<div class="kv-row"><span class="kv-k">Elasticity pattern</span><span class="kv-v">2\u00d7 price \u2192 ~0.5\u00d7 payers</span></div>' +
             '<div class="kv-row"><span class="kv-k">Product outcome</span><span class="kv-v pos">Marketplace-wide flat pricing</span></div>';
           readoutExtra.innerHTML = "<strong>Why it mattered:</strong> Built the experiment dashboards and elasticity curves guiding executive consensus on flat tiers.";
@@ -1694,7 +1713,7 @@
             ? '<div class="memo-line"><span class="memo-tag">Trap:</span>Raw dashboards reported +29% GMV growth prior to backend parity checks.</div>' +
               '<div class="memo-line"><span class="memo-tag">Next:</span>Switch to Reconciled (~+1%) to inspect true organic growth after fraud filtering.</div>'
             : '<div class="memo-line"><span class="memo-tag">Trap:</span>Unreconciled dashboards reported +29% GMV growth.</div>' +
-              '<div class="memo-line"><span class="memo-tag">Decision:</span>Reconciled 12 billing tables &rarr; ~+1% true organic growth; deployed 10 fraud rules and fixed 50.6K duplicate cohort pairs.</div>';
+              '<div class="memo-line"><span class="memo-tag">Decision:</span>Reconciled 12 billing tables &rarr; ~+1% true organic growth; authored 10 fraud rules and fixed 50.6K duplicate cohort pairs.</div>';
           chartKicker.textContent = "Billing Integrity & Anti-Fraud Reconciliation";
           controlsEl.innerHTML =
             '<button type="button" class="seg-btn' + (state.audit === "reported" ? " active" : "") + '" data-audit="reported">Pre-Audit (+29%)</button>' +
@@ -1709,17 +1728,17 @@
           chartFootnote.textContent = "Reconciled 12 core billing tables against backend logs, isolated anomalous GMV inflation, and resolved 50.6K duplicate A/B cohort pairs.";
           var rep = state.audit === "reported";
           verdictBadge.className = "verdict-badge " + (rep ? "badge-warn" : "badge-pos");
-          verdictBadge.textContent = rep ? "PRE-AUDIT \u00b7 ILLUSORY GROWTH" : "POST-AUDIT \u00b7 10 FRAUD RULES DEPLOYED";
+          verdictBadge.textContent = rep ? "PRE-AUDIT \u00b7 ILLUSORY GROWTH" : "POST-AUDIT \u00b7 10 FRAUD RULES AUTHORED";
           readoutTitle.textContent = rep ? "Raw Dashboards Showed +29% GMV Growth" : "True Organic GMV Growth Was ~+1%";
           readoutDesc.textContent = rep
             ? "Prior to backend reconciliation, anomalous payment patterns inflated headline GMV growth while 50.6K duplicate cohort assignments distorted experiment splits."
-            : "Row-for-row reconciliation across 12 billing tables exposed anomalous GMV, fixed 50.6K duplicate cohort pairs, and shipped 10 automated fraud-monitoring rules.";
+            : "Row-for-row reconciliation across 12 billing tables exposed anomalous GMV, fixed 50.6K duplicate cohort pairs, and authored 10 fraud-monitoring rules.";
           readoutKv.innerHTML =
             '<div class="kv-row"><span class="kv-k">Reported vs true GMV</span><span class="kv-v ' + (rep ? "warn" : "pos") + '">+29% \u2192 ~+1% true</span></div>' +
-            '<div class="kv-row"><span class="kv-k">Billing tables parity</span><span class="kv-v">12 core tables (0 diffs)</span></div>' +
+            '<div class="kv-row"><span class="kv-k">Billing tables parity</span><span class="kv-v">12 core tables reconciled against backend</span></div>' +
             '<div class="kv-row"><span class="kv-k">A/B cohorts deduplicated</span><span class="kv-v">50.6K duplicate pairs fixed</span></div>' +
-            '<div class="kv-row"><span class="kv-k">Controls shipped</span><span class="kv-v pos">10 monitoring rules</span></div>';
-          readoutExtra.innerHTML = "<strong>Root-cause diagnostics:</strong> Isolated <strong>7.1 pp of a 10.1 pp</strong> activation drop to the paywall during a \u221220% purchase dip, and traced <strong>99%</strong> of a false vacancy spike to an AI-moderation bug.";
+            '<div class="kv-row"><span class="kv-k">Controls authored</span><span class="kv-v pos">10 monitoring rules</span></div>';
+          readoutExtra.innerHTML = "<strong>Root-cause diagnostics:</strong> Isolated <strong>7.1 pp of a 10.1 pp</strong> activation drop to the paywall during a 20% purchase dip, and traced <strong>99%</strong> of an apparent vacancy spike to AI-moderation reclassification rather than organic demand.";
         }
       }
 
@@ -1865,7 +1884,8 @@
       var FORBIDDEN_KW = new Set([
         "INSERT","UPDATE","DELETE","MERGE","DROP","ALTER","CREATE","TRUNCATE","REPLACE",
         "GRANT","REVOKE","COPY","ATTACH","DETACH","EXPORT","IMPORT","PRAGMA","CALL",
-        "LOAD","INSTALL","INTO","VACUUM","SET","RESET","USE","EXECUTE","PREPARE"
+        "LOAD","INSTALL","INTO","VACUUM","SET","RESET","USE","EXECUTE","PREPARE",
+        "PIVOT","UNPIVOT","SHOW","DESCRIBE","SUMMARIZE","CHECKPOINT","MACRO"
       ]);
 
       var FORBIDDEN_FN = new Set([
@@ -1928,6 +1948,42 @@
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
 
+      var SCALAR_FROM_FUNCS = new Set(["EXTRACT", "SUBSTRING", "TRIM", "OVERLAY"]);
+      var FROM_TERMINATORS = new Set([
+        "WHERE", "GROUP", "HAVING", "ORDER", "LIMIT", "OFFSET", "FETCH",
+        "UNION", "INTERSECT", "EXCEPT", "WINDOW", "QUALIFY", "SET", "VALUES", "RETURNING"
+      ]);
+
+      function tokenizeStrippedSql(stripped) {
+        var tokens = [];
+        var i = 0;
+        var n = stripped.length;
+        while (i < n) {
+          var ch = stripped[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (stripped.slice(i, i + 3) === "'_'") {
+            tokens.push({ kind: "LIT", text: "'_'", upper: "'_'" });
+            i += 3;
+            continue;
+          }
+          if (ch === "(" || ch === ")" || ch === ",") {
+            tokens.push({ kind: "PUNCT", text: ch, upper: ch });
+            i++;
+            continue;
+          }
+          if (/[A-Za-z_"]/.test(ch)) {
+            var start = i;
+            while (i < n && /[A-Za-z0-9_."$]/.test(stripped[i])) i++;
+            var word = stripped.slice(start, i);
+            tokens.push({ kind: "IDENT", text: word, upper: word.toUpperCase() });
+            continue;
+          }
+          tokens.push({ kind: "OP", text: ch, upper: ch });
+          i++;
+        }
+        return tokens;
+      }
+
       function validateSql(raw) {
         var trimmed = raw.trim();
         if (!trimmed) throw new Error("Empty SQL statement.");
@@ -1952,27 +2008,131 @@
           }
         }
 
-        // Extract CTE names to avoid false-positive table rejection
+        var tokens = tokenizeStrippedSql(stripped);
         var cteNames = new Set();
-        var cteMatches = stripped.match(/(?:WITH|,)\s*([A-Za-z_][A-Za-z0-9_]*)\s+AS\s*\(/gi) || [];
-        cteMatches.forEach(function (m) {
-          var mm = m.match(/(?:WITH|,)\s*([A-Za-z_][A-Za-z0-9_]*)\s+AS/i);
-          if (mm) cteNames.add(mm[1].toLowerCase());
-        });
 
-        var tableRegex = /\b(?:FROM|JOIN)\s+([A-Za-z_][A-Za-z0-9_.$]*)/gi;
-        var match;
-        var tables = [];
-        while ((match = tableRegex.exec(stripped)) !== null) {
-          var rawTbl = match[1].toLowerCase();
-          var base = rawTbl.indexOf(".") !== -1 ? rawTbl.split(".").pop() : rawTbl;
-          if (!cteNames.has(base)) {
-            if (!ALLOWLIST[base]) {
-              throw new Error("Table `" + rawTbl + "` is not in the semantic mart allowlist [mart_arpu, mart_cohorts, mart_orders_clean, mart_funnel].");
+        function skipBalancedParens(pos) {
+          var d = 0;
+          while (pos < tokens.length) {
+            if (tokens[pos].text === "(") d++;
+            else if (tokens[pos].text === ")") { d--; if (d === 0) return pos + 1; }
+            pos++;
+          }
+          throw new Error("Unbalanced parentheses in SQL statement.");
+        }
+
+        for (var w = 0; w < tokens.length; w++) {
+          if (tokens[w].kind === "IDENT" && tokens[w].upper === "WITH") {
+            var cj = w + 1;
+            if (cj < tokens.length && tokens[cj].upper === "RECURSIVE") cj++;
+            while (cj < tokens.length && tokens[cj].kind === "IDENT") {
+              var cteName = tokens[cj].text.toLowerCase();
+              var ck = cj + 1;
+              if (ck < tokens.length && tokens[ck].text === "(") ck = skipBalancedParens(ck);
+              if (ck < tokens.length && tokens[ck].upper === "AS") {
+                ck++;
+                if (ck < tokens.length && tokens[ck].upper === "NOT") ck++;
+                if (ck < tokens.length && tokens[ck].upper === "MATERIALIZED") ck++;
+                if (ck < tokens.length && tokens[ck].text === "(") {
+                  cteNames.add(cteName);
+                  ck = skipBalancedParens(ck);
+                  if (ck < tokens.length && tokens[ck].text === ",") {
+                    cj = ck + 1;
+                    continue;
+                  }
+                }
+              }
+              break;
             }
-            if (tables.indexOf(base) === -1) tables.push(base);
           }
         }
+
+        var parenStack = [];
+        var inFromAtDepth = {};
+        var expectTableAtDepth = {};
+        var tables = [];
+
+        for (var ti = 0; ti < tokens.length; ti++) {
+          var tok = tokens[ti];
+          var depth = parenStack.length;
+
+          if (tok.text === "(") {
+            if (inFromAtDepth[depth] && expectTableAtDepth[depth]) {
+              expectTableAtDepth[depth] = false;
+            }
+            var prevTok = ti > 0 ? tokens[ti - 1] : null;
+            parenStack.push(prevTok && prevTok.kind === "IDENT" ? prevTok.upper : "");
+            continue;
+          }
+
+          if (tok.text === ")") {
+            delete inFromAtDepth[depth];
+            delete expectTableAtDepth[depth];
+            if (parenStack.length > 0) parenStack.pop();
+            continue;
+          }
+
+          if (tok.kind === "IDENT" && tok.upper === "FROM") {
+            var enclosingFn = parenStack.length > 0 ? parenStack[parenStack.length - 1] : "";
+            if (SCALAR_FROM_FUNCS.has(enclosingFn)) continue;
+            inFromAtDepth[depth] = true;
+            expectTableAtDepth[depth] = true;
+            continue;
+          }
+
+          if (tok.kind === "IDENT" && tok.upper === "JOIN") {
+            inFromAtDepth[depth] = true;
+            expectTableAtDepth[depth] = true;
+            continue;
+          }
+
+          if (inFromAtDepth[depth]) {
+            if (tok.text === ",") {
+              expectTableAtDepth[depth] = true;
+              continue;
+            }
+            if (tok.kind === "IDENT" && (tok.upper === "ON" || tok.upper === "USING")) {
+              expectTableAtDepth[depth] = false;
+              continue;
+            }
+            if (tok.kind === "IDENT" && FROM_TERMINATORS.has(tok.upper)) {
+              inFromAtDepth[depth] = false;
+              expectTableAtDepth[depth] = false;
+              continue;
+            }
+            if (expectTableAtDepth[depth]) {
+              if (tok.kind === "IDENT" && (tok.upper === "LATERAL" || tok.upper === "ONLY")) {
+                continue;
+              }
+              if (tok.kind === "LIT") {
+                throw new Error("Quoted file-path or string literal table source is forbidden in FROM/JOIN/comma-join clauses.");
+              }
+              if (tok.kind === "IDENT") {
+                var nextTok = ti + 1 < tokens.length ? tokens[ti + 1] : null;
+                if (nextTok && nextTok.text === "(") {
+                  throw new Error("Table function `" + tok.text + "()` is not permitted in FROM/JOIN clauses; query allowlisted semantic marts directly.");
+                }
+                var rawTbl = tok.text.toLowerCase();
+                var base = rawTbl;
+                if (rawTbl.indexOf(".") !== -1) {
+                  var parts = rawTbl.split(".");
+                  if (parts.length !== 2 || parts[0] !== "marts") {
+                    throw new Error("Table `" + rawTbl + "` is not in the semantic mart allowlist [mart_arpu, mart_cohorts, mart_orders_clean, mart_funnel].");
+                  }
+                  base = parts[1];
+                }
+                if (!cteNames.has(base)) {
+                  if (!ALLOWLIST[base]) {
+                    throw new Error("Table `" + rawTbl + "` is not in the semantic mart allowlist [mart_arpu, mart_cohorts, mart_orders_clean, mart_funnel].");
+                  }
+                  if (tables.indexOf(base) === -1) tables.push(base);
+                }
+                expectTableAtDepth[depth] = false;
+              }
+            }
+          }
+        }
+
         if (tables.length === 0) {
           throw new Error("Query must explicitly read from at least one allowlisted mart table.");
         }
@@ -2034,12 +2194,20 @@
           }).join("");
           sqlOutput.innerHTML =
             '<div class="out-header">' +
-            '<span class="verdict-badge badge-pos" style="margin:0">ALLOWED &middot; READ-ONLY VERIFIED</span>' +
-            '<span class="sec-note">Tables: ' + escapeHtml(res.tables.join(", ")) + ' &middot; Cap: 500 rows</span>' +
+            '<span class="verdict-badge badge-pos" style="margin:0">Query Validation: ALLOWED &middot; READ-ONLY VERIFIED</span>' +
+            '<span class="sec-note">Validated: ' + escapeHtml(res.tables.join(", ")) + ' &middot; row_cap=500</span>' +
             '</div>' +
-            '<div style="color:var(--muted);font-size:12px;margin-bottom:6px">Sample output (ServiceHub demo dataset, USD):</div>' +
+            '<div class="trace-box" style="margin-top:0;border-left-color:var(--pos)">' +
+            'Guardrail passed: read-only query against allowlisted semantic mart [' + escapeHtml(res.tables.join(", ")) + '] (comma-joins, subqueries &amp; file scans verified).\n' +
+            '<span style="color:var(--muted)">Note: Browser sandbox runs lexical SQL validation only; it does not compute custom aggregations or queries live.</span>' +
+            '</div>' +
+            '<div class="preview-card">' +
+            '<div class="preview-head">' +
+            '<span><strong>Example dataset preview</strong> &mdash; ServiceHub demo (USD)</span>' +
+            '<span class="sec-note">Static snapshot &middot; sha256=e8b14c9d...37a2</span>' +
+            '</div>' +
             '<table class="res-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
-            '<div style="color:var(--muted);font-size:12px">row_cap=500 &middot; sha256=e8b14c9d...37a2</div>';
+            '</div>';
         } catch (err) {
           var sanitized = "";
           try { sanitized = stripLiteralsAndComments(raw); } catch (e2) { sanitized = "[lexer error: " + e2.message + "]"; }
@@ -2049,7 +2217,7 @@
             '<span class="sec-note">0 queries executed</span>' +
             '</div>' +
             '<div style="color:var(--neg);font-weight:600;margin-bottom:6px">' + escapeHtml(err.message) + '</div>' +
-            '<div class="trace-box">Sanitized AST token stream inspected:\n' + escapeHtml(sanitized.trim()) + '</div>';
+            '<div class="trace-box">Sanitized lexical token stream inspected:\n' + escapeHtml(sanitized.trim()) + '</div>';
         }
       }
 
