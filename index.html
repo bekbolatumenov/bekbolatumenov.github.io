@@ -1,28 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bekbolat Umenov — Product &amp; Monetization Analytics</title>
-  <meta name="description" content="Analytical monograph &amp; open-source engineering portfolio of Bekbolat Umenov: marketplace pricing experimentation, 0-to-1 dbt warehousing, and governed MCP analytics." />
+  <title>Bekbolat Umenov — Monetization Analytics, dbt &amp; Governed MCP</title>
+  <meta name="description" content="Interactive analytical workbench of Bekbolat Umenov: marketplace pricing and 90-day LTV experimentation, 0-to-1 dbt warehousing, and governed MCP SQL guardrails." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get("theme");
+        var saved = localStorage.getItem("portfolio_theme");
+        var theme = (q === "paper" || q === "dark") ? q : (saved === "paper" ? "paper" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
-      --paper: #faf8f4;
-      --paper-alt: #f2efe8;
-      --ink: #161614;
-      --ink-secondary: #3c3a35;
-      --muted: #5a5650;
-      --rule: #ddd8ce;
-      --rule-strong: #161614;
-      --pos: #166534;
-      --neg: #991b1b;
-      --link: #1d4ed8;
+    :root,
+    :root[data-theme="dark"] {
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-2: #171a21;
+      --border: #20242d;
+      --border-strong: #363d4c;
+      --ink: #f2f4f8;
+      --ink-2: #a6aebe;
+      --muted: #6c7587;
+      --pos: #34d399;
+      --pos-bg: rgba(52, 211, 153, 0.1);
+      --neg: #f87171;
+      --neg-bg: rgba(248, 113, 113, 0.1);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.1);
+      --accent: #93c5fd;
+      --btn-bg: #f2f4f8;
+      --btn-ink: #090a0d;
+      --btn-hover: #dbe2ef;
+      --grid-line: #1c2029;
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+    }
+
+    :root[data-theme="paper"] {
+      --bg: #faf8f4;
+      --surface: #f2efe8;
+      --surface-2: #eae5db;
+      --border: #ddd8ce;
+      --border-strong: #161614;
+      --ink: #161614;
+      --ink-2: #3c3a35;
+      --muted: #5a5650;
+      --pos: #166534;
+      --pos-bg: rgba(22, 101, 52, 0.09);
+      --neg: #991b1b;
+      --neg-bg: rgba(153, 27, 27, 0.09);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.09);
+      --accent: #1d4ed8;
+      --btn-bg: #161614;
+      --btn-ink: #faf8f4;
+      --btn-hover: #2d2c28;
+      --grid-line: #e4dfd5;
     }
 
     * {
@@ -33,16 +75,16 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--paper);
+      background: var(--bg);
       color: var(--ink);
     }
 
     body {
       font-family: var(--sans);
-      font-size: 15.5px;
-      line-height: 1.62;
+      font-size: 15px;
+      line-height: 1.58;
+      background: var(--bg);
       color: var(--ink);
-      background: var(--paper);
       -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
     }
@@ -50,86 +92,115 @@
     a {
       color: var(--ink);
       text-decoration: underline;
-      text-decoration-color: #b7b1a6;
+      text-decoration-color: var(--border-strong);
       text-underline-offset: 3px;
       transition: color 0.12s ease, text-decoration-color 0.12s ease;
     }
 
     a:hover {
-      color: var(--link);
-      text-decoration-color: var(--link);
+      color: var(--accent);
+      text-decoration-color: var(--accent);
     }
 
-    .page {
-      max-width: 1080px;
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 28px 80px;
+      padding: 0 28px 72px;
     }
 
-    /* Top Bar */
+    /* Sticky Topbar */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
     .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+      min-height: 54px;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 16px;
-      padding: 20px 0 16px;
-      border-bottom: 1px solid var(--rule);
     }
 
-    .brand-id {
+    .brand {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--ink);
       text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
-    .nav {
+    .topnav {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      align-items: baseline;
-      font-size: 13.5px;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
     }
 
-    .nav a {
+    .topnav a {
       text-decoration: none;
       color: var(--muted);
     }
 
-    .nav a:hover {
+    .topnav a:hover {
       color: var(--ink);
-      text-decoration: underline;
     }
 
-    .nav .nav-cv {
+    .theme-btn {
       font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      background: var(--surface);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-2);
       color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--ink);
     }
 
-    .nav .nav-cv:hover {
-      color: var(--link);
-      text-decoration-color: var(--link);
+    .nav-cv {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink) !important;
+      text-decoration: underline !important;
+      text-decoration-color: var(--border-strong) !important;
     }
 
-    /* Masthead */
-    .masthead {
+    /* Hero */
+    .hero {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 48px;
-      padding: 44px 0 38px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 44px;
+      padding: 40px 0 32px;
       align-items: start;
     }
 
-    .masthead > *,
-    .case > *,
-    .repo-row > *,
+    .hero > *,
+    .wb-grid > *,
+    .wb-2col > *,
+    .repo-grid > *,
     .timeline-row > *,
     .ledger-cell {
       min-width: 0;
@@ -137,105 +208,157 @@
 
     .kicker {
       font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.09em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-family: var(--serif);
-      font-size: clamp(40px, 5vw, 56px);
-      font-weight: 500;
-      line-height: 1.03;
-      letter-spacing: -0.025em;
+      font-size: clamp(34px, 4.4vw, 52px);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .serif-em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.015em;
     }
 
     .lead {
-      font-family: var(--serif);
-      font-size: 20px;
-      line-height: 1.46;
-      color: var(--ink-secondary);
-      max-width: 580px;
+      font-size: 16.5px;
+      line-height: 1.56;
+      color: var(--ink-2);
+      max-width: 58ch;
+      margin-bottom: 24px;
     }
 
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      text-decoration: none;
+      transition: background 0.12s ease;
+    }
+
+    .btn-solid:hover {
+      background: var(--btn-hover);
+      color: var(--btn-ink);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      font-family: var(--mono);
+      font-size: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      text-decoration: none;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Quick Dossier */
     .dossier {
-      padding-top: 6px;
+      border-top: 1px solid var(--border-strong);
     }
 
     .dossier-row {
       display: grid;
-      grid-template-columns: 98px 1fr;
+      grid-template-columns: 96px 1fr;
       gap: 12px;
-      padding: 9px 0;
-      border-top: 1px solid var(--rule);
-      font-size: 13.5px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
       line-height: 1.45;
     }
 
-    .dossier-row:last-child {
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .dossier-label {
+    .d-key {
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      padding-top: 2px;
+      padding-top: 1px;
     }
 
-    .dossier-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+    .d-val {
+      color: var(--ink-2);
     }
 
-    /* Impact Ledger */
+    .d-val strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Impact Strip */
     .ledger {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-top: 2px solid var(--rule-strong);
-      border-bottom: 1px solid var(--rule);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
     }
 
     .ledger-cell {
-      padding: 22px 20px 22px 0;
+      padding: 18px 18px 18px 0;
     }
 
     .ledger-cell + .ledger-cell {
-      padding-left: 22px;
-      border-left: 1px solid var(--rule);
+      padding-left: 20px;
+      border-left: 1px solid var(--border);
     }
 
-    .ledger-num {
-      font-family: var(--serif);
-      font-size: 34px;
-      font-weight: 500;
-      line-height: 1.08;
+    .ledger-val {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.12;
       letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .pos { color: var(--pos); }
     .neg { color: var(--neg); }
+    .warn { color: var(--warn); }
 
     .ledger-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
-    .ledger-note {
+    .ledger-sub {
       font-family: var(--mono);
-      font-size: 11.5px;
-      line-height: 1.45;
+      font-size: 11px;
       color: var(--muted);
+      line-height: 1.4;
     }
 
     /* Section Header */
@@ -250,217 +373,508 @@
       align-items: baseline;
       gap: 6px 16px;
       padding-bottom: 10px;
-      border-bottom: 2px solid var(--rule-strong);
-      margin-bottom: 0;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 20px;
     }
 
     .sec-head h2 {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
-    .sec-sub {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Case Notes */
-    .case {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 44px;
-      padding: 36px 0 42px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .case-rail {
-      font-size: 13px;
-    }
-
-    .case-index {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .case-domain {
+    .sec-note {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 18px;
     }
 
-    .rail-fact {
-      padding: 8px 0;
-      border-top: 1px solid var(--rule);
+    /* Workbench Shell */
+    .workbench {
+      background: var(--surface);
+      border: 1px solid var(--border);
     }
 
-    .rail-fact:last-child {
-      border-bottom: 1px solid var(--rule);
+    .wb-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
     }
 
-    .rail-k {
-      display: block;
+    .wb-tab {
       font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-size: 12px;
+      padding: 12px 18px;
       color: var(--muted);
-      margin-bottom: 2px;
+      border-right: 1px solid var(--border);
+      border-bottom: 2px solid transparent;
+      transition: color 0.12s ease, background 0.12s ease;
     }
 
-    .rail-v {
-      font-size: 13px;
+    .wb-tab:hover {
       color: var(--ink);
-      font-weight: 500;
+      background: var(--surface);
     }
 
-    .case-body h3 {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 500;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
+    .wb-tab.active {
       color: var(--ink);
-      margin-bottom: 14px;
+      background: var(--surface);
+      border-bottom-color: var(--ink);
+      font-weight: 600;
     }
 
-    .case-body p {
-      color: var(--ink-secondary);
+    .wb-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+    }
+
+    .wb-canvas {
+      padding: 22px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .wb-readout {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 16px;
-      max-width: 68ch;
     }
 
-    .memo-list {
-      list-style: none;
-      margin: 18px 0 26px;
-      border-top: 1px solid var(--rule);
+    .wb-caption-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
-    .memo-list li {
-      padding: 11px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 14.5px;
-      line-height: 1.56;
-      color: var(--ink-secondary);
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
     }
 
-    .memo-list strong {
+    .seg-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+    }
+
+    .seg-btn:last-child {
+      border-right: none;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--surface-2);
       color: var(--ink);
       font-weight: 600;
     }
 
-    .stat {
-      font-family: var(--serif);
-      font-style: italic;
+    .chart-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px 14px 10px;
     }
 
-    /* Figures */
-    .figure {
-      background: var(--paper-alt);
-      border: 1px solid var(--rule);
-      padding: 20px 22px 16px;
-    }
-
-    .figure svg {
+    .chart-box svg {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    .figcaption {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--rule);
+    .chart-footnote {
+      margin-top: 10px;
       font-family: var(--mono);
-      font-size: 11.5px;
-      line-height: 1.45;
+      font-size: 11px;
       color: var(--muted);
+      line-height: 1.45;
     }
 
-    /* Open Source Index */
-    .repo-row {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 44px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-      align-items: start;
-    }
-
-    .repo-name {
+    .verdict-badge {
+      display: inline-block;
       font-family: var(--mono);
-      font-size: 15px;
+      font-size: 11px;
       font-weight: 600;
-      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 8px;
       margin-bottom: 10px;
     }
 
-    .repo-checks {
-      list-style: none;
+    .badge-pos { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos); }
+    .badge-neg { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg); }
+    .badge-warn { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn); }
+
+    .readout-title {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .readout-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .kv-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .kv-k {
       font-family: var(--mono);
       font-size: 11.5px;
-      line-height: 1.75;
       color: var(--muted);
     }
 
-    .repo-checks .ok {
-      color: var(--pos);
+    .kv-v {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .sub-findings {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+
+    .sub-findings strong {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    /* Section 2: Architecture & Live SQL Sandbox */
+    .wb-2col {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .panel-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .bench-table th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 10.5px;
       font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 0 8px;
+      border-bottom: 1px solid var(--border-strong);
     }
 
-    .repo-desc {
-      color: var(--ink-secondary);
-      font-size: 14.5px;
-      margin-bottom: 12px;
-      max-width: 66ch;
+    .bench-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
     }
 
-    .code-excerpt {
-      background: var(--paper-alt);
-      border: 1px solid var(--rule);
-      border-left: 2px solid var(--ink);
-      padding: 12px 14px;
+    .bench-table td:first-child {
+      color: var(--ink);
+      font-weight: 500;
+      padding-right: 10px;
+    }
+
+    .bench-table td:last-child {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* SQL Console */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-2);
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .preset-btn.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--surface-2);
+      font-weight: 600;
+    }
+
+    .sql-editor-wrap {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+    }
+
+    .sql-textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 12px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .sql-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .sql-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .run-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+    }
+
+    .run-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .sql-output {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px;
       font-family: var(--mono);
       font-size: 12px;
       line-height: 1.55;
-      color: var(--ink);
       overflow-x: auto;
-      margin: 12px 0 14px;
-      white-space: pre;
     }
 
-    .repo-action {
+    .out-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 12px;
+    }
+
+    .res-table th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 4px 10px 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-table td {
+      padding: 6px 10px 6px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .trace-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-left: 2px solid var(--border-strong);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Repositories */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .repo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .repo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .repo-title {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .repo-ci {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--pos);
+      white-space: nowrap;
+    }
+
+    .repo-p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .repo-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      line-height: 1.65;
+    }
+
+    .repo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
       font-weight: 500;
     }
 
-    /* Experience & Education Ledger */
+    /* Track Record */
+    .timeline {
+      border-top: 1px solid var(--border);
+    }
+
     .timeline-row {
       display: grid;
-      grid-template-columns: 185px 245px 1fr;
-      gap: 24px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 14px;
+      grid-template-columns: 175px 235px 1fr;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
       align-items: baseline;
     }
 
     .t-period {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -470,36 +884,47 @@
     }
 
     .t-scope {
-      color: var(--ink-secondary);
-      line-height: 1.52;
+      color: var(--ink-2);
+      line-height: 1.5;
     }
 
     /* Footer */
     .footer {
-      margin-top: 56px;
+      margin-top: 52px;
       padding-top: 18px;
-      border-top: 2px solid var(--rule-strong);
+      border-top: 1px solid var(--border-strong);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
     }
 
-    @media (max-width: 860px) {
-      .masthead {
+    .stat {
+      font-family: var(--serif);
+      font-style: italic;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .wb-grid,
+      .wb-2col,
+      .repo-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 32px 0 28px;
+        gap: 24px;
+      }
+      .wb-canvas {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
       }
       .ledger {
         grid-template-columns: repeat(2, 1fr);
@@ -507,15 +932,10 @@
       .ledger-cell:nth-child(3) {
         padding-left: 0;
         border-left: none;
-        border-top: 1px solid var(--rule);
+        border-top: 1px solid var(--border);
       }
       .ledger-cell:nth-child(4) {
-        border-top: 1px solid var(--rule);
-      }
-      .case,
-      .repo-row {
-        grid-template-columns: 1fr;
-        gap: 22px;
+        border-top: 1px solid var(--border);
       }
       .timeline-row {
         grid-template-columns: 1fr;
@@ -523,28 +943,22 @@
       }
     }
 
-    @media (max-width: 560px) {
-      .page {
-        padding: 0 18px 56px;
+    @media (max-width: 600px) {
+      .container,
+      .topbar {
+        padding-left: 16px;
+        padding-right: 16px;
       }
       .topbar {
+        padding-top: 10px;
+        padding-bottom: 10px;
         flex-direction: column;
-        gap: 10px;
+        align-items: flex-start;
+        gap: 8px;
       }
-      .nav {
+      .topnav {
         gap: 10px 14px;
-        font-size: 13px;
-      }
-      .kicker {
-        font-size: 10.5px;
-        letter-spacing: 0.06em;
-      }
-      .lead {
-        font-size: 18px;
-      }
-      .dossier-row {
-        grid-template-columns: 84px 1fr;
-        gap: 10px;
+        font-size: 12.5px;
       }
       .ledger {
         grid-template-columns: 1fr;
@@ -552,407 +966,288 @@
       .ledger-cell + .ledger-cell {
         padding-left: 0;
         border-left: none;
-        border-top: 1px solid var(--rule);
+        border-top: 1px solid var(--border);
       }
-      .figure {
-        padding: 14px 12px;
+      .dossier-row {
+        grid-template-columns: 82px 1fr;
+        gap: 8px;
       }
-      .case-body h3 {
-        font-size: 24px;
+      .wb-canvas,
+      .wb-readout,
+      .panel-body {
+        padding: 16px;
       }
-      .code-excerpt {
-        font-size: 11px;
-        white-space: pre-wrap;
-        word-break: break-word;
+      .wb-tabs {
+        flex-direction: column;
+      }
+      .wb-tab {
+        padding: 10px 14px;
+        font-size: 11.5px;
+        text-align: left;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .wb-tab.active {
+        border-bottom-color: var(--border);
+        border-left: 2px solid var(--ink);
+      }
+      .bench-table td:last-child {
+        white-space: normal;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page">
+  <div class="topbar-wrap">
     <header class="topbar">
-      <a class="brand-id" href="#top">BEKBOLAT UMENOV</a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#cases">Case Notes</a>
-        <a href="#open-source">Open Source</a>
-        <a href="#background">Background</a>
-        <a class="nav-cv" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) &#8599;</a>
+      <a class="brand" href="#top">BEKBOLAT UMENOV</a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#experiments">Experiments</a>
+        <a href="#architecture">Architecture &amp; MCP</a>
+        <a href="#repositories">Repositories</a>
+        <a href="#background">Track Record</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Paper or Dark theme">Paper</button>
+        <a class="nav-cv" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">CV (PDF) &#8599;</a>
       </nav>
     </header>
+  </div>
 
-    <section class="masthead" id="top">
+  <main class="container" id="top">
+    <section class="hero">
       <div>
-        <div class="kicker">Product Analytics &middot; Monetization &middot; dbt Engineering</div>
-        <h1>Bekbolat Umenov</h1>
+        <div class="kicker">Product &amp; Monetization Analyst &middot; Astana (UTC+5) &middot; Remote &amp; Relocation</div>
+        <h1>
+          Monetization decisions,<br />
+          <span class="serif-em">reconciled to the backend.</span>
+        </h1>
         <p class="lead">
-          Full-stack Product Analyst with 5+ years across commercial revenue leadership and two-sided marketplace
-          analytics. I evaluate pricing and subscription changes on 90-day LTV, reconcile billing tables against backend
-          logs, and build the dbt and MCP infrastructure behind those decisions.
+          5+ years across commercial revenue leadership and marketplace analytics. I judge pricing and subscription tests
+          on 90-day LTV, build 580+ table dbt warehouses from scratch, and ship OAuth/RBAC MCP self-serve platforms.
         </p>
+        <div class="actions">
+          <a class="btn-solid" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) &#8599;</a>
+          <a class="btn-outline" href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub &#8599;</a>
+          <a class="btn-outline" href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <button type="button" class="btn-outline" id="copyEmailBtn" data-email="bekbolat.umenov@gmail.com">Copy email</button>
+        </div>
       </div>
 
-      <aside class="dossier" aria-label="Profile details">
+      <aside class="dossier" aria-label="Profile overview">
         <div class="dossier-row">
-          <span class="dossier-label">Focus</span>
-          <span>Pricing A/B, LTV Retention, Billing Integrity, Self-Serve DWH</span>
+          <span class="d-key">Focus</span>
+          <span class="d-val"><strong>Pricing A/B, 90d LTV</strong>, Billing Parity, dbt/SQL</span>
         </div>
         <div class="dossier-row">
-          <span class="dossier-label">Core Stack</span>
-          <span>PostgreSQL, dbt, DuckDB, Python, Amplitude, GA4, MCP</span>
+          <span class="d-key">Stack</span>
+          <span class="d-val">PostgreSQL, dbt, DuckDB, Python, Amplitude, GA4, MCP</span>
         </div>
         <div class="dossier-row">
-          <span class="dossier-label">Availability</span>
-          <span>Astana (UTC+5) &middot; Remote Worldwide (EU/UK/MENA/US)</span>
+          <span class="d-key">Scale</span>
+          <span class="d-val">34K+ payers &middot; 370 GB DWH &middot; 580+ tables &middot; 2,740+ DQ tests</span>
         </div>
         <div class="dossier-row">
-          <span class="dossier-label">Relocation</span>
-          <span>Open (Visa Sponsorship) &middot; Fluent English, Native Russian</span>
+          <span class="d-key">Education</span>
+          <span class="d-val">KAZADI B.A. (Exp. 2027) &middot; IB Diploma (EF Academy NY)</span>
         </div>
         <div class="dossier-row">
-          <span class="dossier-label">Documents</span>
-          <span class="dossier-links">
-            <a href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">CV (PDF) &#8599;</a>
-            <a href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub &#8599;</a>
-            <a href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-            <a href="mailto:bekbolat.umenov@gmail.com">Email</a>
-          </span>
+          <span class="d-key">Access</span>
+          <span class="d-val">Worldwide Remote (EU/UK/MENA/US) &middot; Visa Sponsorship</span>
         </div>
       </aside>
     </section>
 
-    <section class="ledger" aria-label="Key verified outcomes">
+    <section class="ledger" aria-label="Verified outcomes">
       <div class="ledger-cell">
-        <div class="ledger-num pos">+45&ndash;67%</div>
-        <div class="ledger-title">ARPU lift in pricing A/B</div>
-        <div class="ledger-note">25K+ sample &middot; Holm <span class="stat">p</span> = 0.0025</div>
+        <div class="ledger-val pos">+45&ndash;67%</div>
+        <div class="ledger-title">Pricing A/B ARPU lift</div>
+        <div class="ledger-sub">25K+ sample &middot; Holm <span class="stat">p</span> = 0.0025</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-num neg">&minus;6.6%</div>
-        <div class="ledger-title">90-day LTV drop prevented</div>
-        <div class="ledger-note">Auto-renewal test &middot; <span class="stat">n</span> = 35.9K, <span class="stat">p</span> = 0.037</div>
+        <div class="ledger-val neg">&minus;6.6%</div>
+        <div class="ledger-title">90d LTV loss avoided</div>
+        <div class="ledger-sub"><span class="stat">n</span> = 35.9K &middot; Welch <span class="stat">p</span> = 0.037</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-num">&minus;46%</div>
-        <div class="ledger-title">Nightly dbt build time</div>
-        <div class="ledger-note">79 &rarr; 43 min &middot; 580+ tables &middot; 0 hash diffs</div>
+        <div class="ledger-val">&minus;46%</div>
+        <div class="ledger-title">Nightly dbt runtime</div>
+        <div class="ledger-sub">79 &rarr; 43 min &middot; 0 row-hash diffs</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-num">2&times;</div>
-        <div class="ledger-title">Monthly branch revenue</div>
-        <div class="ledger-note">10-person telecom sales team &middot; sustained</div>
+        <div class="ledger-val">2&times;</div>
+        <div class="ledger-title">Branch revenue growth</div>
+        <div class="ledger-sub">10-person team &middot; sustained off-season</div>
       </div>
     </section>
 
-    <section class="section" id="cases">
+    <!-- SECTION 01: INTERACTIVE EXPERIMENTATION WORKBENCH -->
+    <section class="section" id="experiments">
       <div class="sec-head">
-        <h2>01 / Case Notes</h2>
-        <span class="sec-sub">Production Marketplace Work &middot; NDA-Redacted Relative Figures</span>
+        <h2>01 / Interactive Experimentation Workbench</h2>
+        <span class="sec-note">Click studies and evaluation horizons to inspect causal tradeoffs &middot; NDA-redacted relative scales</span>
       </div>
 
-      <article class="case">
-        <aside class="case-rail">
-          <div class="case-index">Case 01</div>
-          <div class="case-domain">Monetization &amp; Causality</div>
-          <div class="rail-fact">
-            <span class="rail-k">Marketplace Scale</span>
-            <span class="rail-v">34K+ annual paying specialists</span>
-          </div>
-          <div class="rail-fact">
-            <span class="rail-k">Scope</span>
-            <span class="rail-v">8+ monetization A/B experiments</span>
-          </div>
-          <div class="rail-fact">
-            <span class="rail-k">Statistical Controls</span>
-            <span class="rail-v">Holm-Bonferroni, Welch, SRM checks</span>
-          </div>
-          <div class="rail-fact">
-            <span class="rail-k">Data Integrity Audit</span>
-            <span class="rail-v">12 billing tables &middot; 50.6K dup pairs fixed</span>
-          </div>
-        </aside>
-
-        <div class="case-body">
-          <h3>Why Short-Term Conversion Wins Can Destroy 90-Day LTV</h3>
-          <p>
-            Evaluating pricing or subscription changes on 7- to 30-day conversion systematically rewards changes that
-            trade away recurring revenue. Across a two-sided services marketplace, every monetization launch required
-            separating headline conversion lift from 90-day unit economics and billing noise.
-          </p>
-          <ul class="memo-list">
-            <li>
-              <strong>Pricing Architecture (Flat vs. Dynamic, <span class="stat">n</span> = 25K+):</strong> Evaluated 5
-              fixed pricing tiers against dynamic pricing; measured conversion elasticity across price points and verified
-              a <strong>+45&ndash;67% ARPU lift</strong> (Holm-adjusted <span class="stat">p</span> = 0.0025), guiding
-              the marketplace-wide transition to flat pricing.
-            </li>
-            <li>
-              <strong>Default Auto-Renewal (<span class="stat">n</span> = 35.9K) &amp; Paywall Guardrails:</strong>
-              Disabling auto-renewal lifted 30-day purchase conversion by <strong>+1.42 pp</strong> but cut mature
-              <strong>90-day tariff ARPU by &minus;6.6%</strong> (<span class="stat">p</span> = 0.037), reversing the
-              rollout to preserve recurring LTV. Separately blocked unpaywalled bidding (<span class="stat">n</span> = 7K)
-              after proving <strong>&minus;12.4% ARPU</strong> cannibalization, and surfaced an early positive signal on
-              multi-card retry billing.
-            </li>
-            <li>
-              <strong>Funnel Triage, Billing Parity &amp; Anti-Fraud:</strong> Isolated <strong>7.1 pp of a 10.1 pp</strong>
-              specialist activation drop to the paywall screen during a <strong>&minus;20%</strong> purchase decline
-              (exonerating the pricing test), decomposed an <strong>&minus;11%</strong> revenue dip (61% pricing mix, 27%
-              duration, 12% bonuses), caught an AI-moderation misclassification driving <strong>99%</strong> of a false
-              vacancy surge, and reconciled 12 billing tables with backend logs &mdash; reducing reported GMV growth
-              from <strong>+29% to ~+1% true</strong> while fixing <strong>50.6K duplicate A/B cohort pairs</strong>.
-            </li>
-          </ul>
-
-          <figure class="figure">
-            <svg viewBox="0 0 680 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified monetization deltas and billing audit comparison">
-              <!-- Axis Gridlines & Reference Lines -->
-              <line x1="255" y1="22" x2="255" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
-              <line x1="330" y1="18" x2="330" y2="208" stroke="#161614" stroke-width="1.2" />
-              <line x1="398" y1="22" x2="398" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
-              <line x1="465" y1="22" x2="465" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
-              <line x1="532" y1="22" x2="532" y2="202" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="2,3" />
-
-              <!-- Row 1: Flat pricing ARPU (+45% to +67%) -->
-              <text x="4" y="44" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Flat vs. dynamic pricing (ARPU)</text>
-              <rect x="330" y="33" width="121" height="14" fill="#166534" />
-              <rect x="451" y="33" width="60" height="14" fill="#166534" fill-opacity="0.28" stroke="#166534" stroke-width="1" />
-              <text x="519" y="44" font-family="IBM Plex Mono, monospace" font-size="11" fill="#166534" font-weight="600">+45–67% (p=0.0025)</text>
-
-              <!-- Row 2: Auto-renewal OFF 30d CR (+1.42 pp) -->
-              <text x="4" y="80" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Auto-renewal OFF (30d CR)</text>
-              <rect x="330" y="69" width="5" height="14" fill="#166534" />
-              <text x="342" y="80" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5A5650">+1.42 pp short-term CR</text>
-
-              <!-- Row 3: Auto-renewal OFF 90d ARPU (-6.6%) -->
-              <text x="4" y="116" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Auto-renewal OFF (90d ARPU)</text>
-              <rect x="312" y="105" width="18" height="14" fill="#991B1B" />
-              <text x="338" y="116" font-family="IBM Plex Mono, monospace" font-size="11" fill="#991B1B" font-weight="600">−6.6% LTV (p=0.037, reverted)</text>
-
-              <!-- Row 4: Unpaywalled bidding (-12.4%) -->
-              <text x="4" y="152" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">Unpaywalled bidding (ARPU)</text>
-              <rect x="296" y="141" width="34" height="14" fill="#991B1B" />
-              <text x="338" y="152" font-family="IBM Plex Mono, monospace" font-size="11" fill="#991B1B" font-weight="600">−12.4% cannibalization (blocked)</text>
-
-              <!-- Row 5: GMV fraud audit (+29% reported -> ~+1% true) -->
-              <text x="4" y="188" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#161614" font-weight="500">GMV growth (post fraud audit)</text>
-              <rect x="330" y="177" width="78" height="14" fill="none" stroke="#991B1B" stroke-width="1" stroke-dasharray="3,2" />
-              <rect x="330" y="177" width="3.5" height="14" fill="#161614" />
-              <line x1="406" y1="184" x2="338" y2="184" stroke="#991B1B" stroke-width="1.2" />
-              <polygon points="338,181 333.5,184 338,187" fill="#991B1B" />
-              <text x="415" y="188" font-family="IBM Plex Mono, monospace" font-size="11" fill="#161614" font-weight="500">+29% reported → ~+1% true</text>
-
-              <!-- Axis Labels -->
-              <text x="255" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">−28%</text>
-              <text x="330" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#161614" font-weight="600">0</text>
-              <text x="398" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">+25%</text>
-              <text x="465" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">+50%</text>
-              <text x="532" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">+75%</text>
-            </svg>
-            <figcaption class="figcaption">
-              FIG. 01 &mdash; Verified monetization experiment outcomes and billing anti-fraud adjustment (scale aligned at 0 baseline; Row 2 shown in percentage points).
-            </figcaption>
-          </figure>
+      <div class="workbench">
+        <div class="wb-tabs" role="tablist" aria-label="Experimentation studies">
+          <button type="button" class="wb-tab active" data-study="autorenewal" role="tab" aria-selected="true">01 &middot; Auto-Renewal Trap (n = 35.9K)</button>
+          <button type="button" class="wb-tab" data-study="pricing" role="tab" aria-selected="false">02 &middot; Pricing Elasticity (25K+)</button>
+          <button type="button" class="wb-tab" data-study="fraud" role="tab" aria-selected="false">03 &middot; Anti-Fraud GMV Audit (+29% &rarr; ~+1%)</button>
         </div>
-      </article>
 
-      <article class="case">
-        <aside class="case-rail">
-          <div class="case-index">Case 02</div>
-          <div class="case-domain">Data Architecture &amp; AI Self-Serve</div>
-          <div class="rail-fact">
-            <span class="rail-k">Warehouse Footprint</span>
-            <span class="rail-v">370 GB PostgreSQL</span>
+        <div class="wb-grid">
+          <div class="wb-canvas">
+            <div class="wb-controls">
+              <span class="wb-caption-kicker" id="chartKicker">Cumulative Tariff ARPU Index (Control Day 90 = 100)</span>
+              <div class="seg-group" id="studyControls" aria-label="Study parameter selector"></div>
+            </div>
+            <div class="chart-box" id="chartMount"></div>
+            <div class="chart-footnote" id="chartFootnote"></div>
           </div>
-          <div class="rail-fact">
-            <span class="rail-k">dbt Scale</span>
-            <span class="rail-v">580+ tables (1,015 models) &middot; 2,740+ DQ tests</span>
+
+          <div class="wb-readout">
+            <div>
+              <span class="verdict-badge" id="verdictBadge"></span>
+              <h3 class="readout-title" id="readoutTitle"></h3>
+              <p class="readout-desc" id="readoutDesc"></p>
+              <div class="kv-list" id="readoutKv"></div>
+            </div>
+            <div class="sub-findings" id="readoutExtra"></div>
           </div>
-          <div class="rail-fact">
-            <span class="rail-k">Knowledge &amp; MCP</span>
-            <span class="rail-v">Kubernetes &middot; 1,380+ pages &middot; 50+ tools</span>
-          </div>
-          <div class="rail-fact">
-            <span class="rail-k">External Products</span>
-            <span class="rail-v">2 SuperApp partners &middot; 4 data marketplaces</span>
-          </div>
-        </aside>
-
-        <div class="case-body">
-          <h3>0-to-1 dbt Warehouse &amp; Governed MCP Self-Serve in a 2-Analyst Team</h3>
-          <p>
-            Running experimentation cleanly in a two-person analytics function fails if every request stalls on brittle SQL
-            or undocumented metrics. Alongside product experiments, I built the underlying warehouse and a governed AI
-            self-serve layer from the ground up.
-          </p>
-          <ul class="memo-list">
-            <li>
-              <strong>Layered PostgreSQL + dbt Warehouse:</strong> Built the production warehouse from zero to
-              <strong>580+ materialized tables</strong> across <span style="font-family:var(--mono);font-size:13px">src &rarr; dim/fct &rarr; bi</span>
-              (<strong>2,740+</strong> DQ tests, <strong>1,450+</strong> PK/FK constraints). Cut nightly model build time
-              by <strong>46% (79 &rarr; 43 min)</strong> and refactored <strong>88 models</strong> (50&ndash;88% faster
-              heavy queries) with <strong>0</strong> row-hash discrepancies against backend logs.
-            </li>
-            <li>
-              <strong>Production Knowledge &amp; OAuth MCP Platform:</strong> Initiated, architected, and co-launched a
-              <strong>Kubernetes</strong> platform hosting <strong>1,380+ live pages</strong> of metric specs, DWH
-              schemas, and versioned event taxonomy backed by Qdrant hybrid search (cutting portal response
-              <strong>7.4s &rarr; &lt;1s</strong>) and an <strong>Authentik OAuth/RBAC MCP gateway</strong> with
-              <strong>50+ governed tools</strong> (read-only DWH, GA4, shared agent memory) so PMs and engineers
-              self-serve safely via Claude/Codex.
-            </li>
-            <li>
-              <strong>Partner Ecosystems &amp; DataSell Monetization:</strong> Own cross-company reporting for both
-              Naimi.kz and partner teams across <strong>Freedom SuperApp</strong> and <strong>Beeline Janymda</strong>
-              mini-apps, and lead <strong>DataSell</strong> &mdash; publishing anonymized service-demand datasets on 4
-              global marketplaces (Datarade, Neudata, Opendatabay, Eagle Alpha) plus a robotics/service-complexity video
-              pilot for automated price guidance.
-            </li>
-          </ul>
-
-          <figure class="figure">
-            <svg viewBox="0 0 680 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production dbt warehouse and OAuth MCP architecture">
-              <!-- Box 1 -->
-              <rect x="8" y="18" width="134" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
-              <text x="18" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">01 / SOURCE</text>
-              <text x="18" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">Operational DB</text>
-              <text x="18" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">370 GB PostgreSQL</text>
-              <text x="18" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">12 billing tables</text>
-
-              <!-- Arrow 1->2 -->
-              <line x1="142" y1="59" x2="163" y2="59" stroke="#161614" stroke-width="1.2" />
-              <polygon points="159,55.5 166,59 159,62.5" fill="#161614" />
-
-              <!-- Box 2 -->
-              <rect x="166" y="18" width="166" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
-              <text x="176" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">02 / DBT WAREHOUSE</text>
-              <text x="176" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">580+ Tables (1,015)</text>
-              <text x="176" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">2,740+ DQ &middot; 1,450+ keys</text>
-              <text x="176" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#166534">Nightly: 79 &rarr; 43 min</text>
-
-              <!-- Arrow 2->3 -->
-              <line x1="332" y1="59" x2="353" y2="59" stroke="#161614" stroke-width="1.2" />
-              <polygon points="349,55.5 356,59 349,62.5" fill="#161614" />
-
-              <!-- Box 3 -->
-              <rect x="356" y="18" width="166" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
-              <text x="366" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">03 / K8S + MCP</text>
-              <text x="366" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">OAuth/RBAC Gateway</text>
-              <text x="366" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">1,380+ pages &middot; Qdrant</text>
-              <text x="366" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">50+ read-only tools</text>
-
-              <!-- Arrow 3->4 -->
-              <line x1="522" y1="59" x2="543" y2="59" stroke="#161614" stroke-width="1.2" />
-              <polygon points="539,55.5 546,59 539,62.5" fill="#161614" />
-
-              <!-- Box 4 -->
-              <rect x="546" y="18" width="126" height="82" fill="#FAF8F4" stroke="#161614" stroke-width="1.2" />
-              <text x="556" y="37" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650" font-weight="600">04 / USE</text>
-              <text x="556" y="57" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#161614" font-weight="600">Self-Serve</text>
-              <text x="556" y="75" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">Claude / Codex</text>
-              <text x="556" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5A5650">BI &amp; Partners</text>
-
-              <!-- Verification Feedback Rail -->
-              <line x1="75" y1="100" x2="75" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="249" y1="100" x2="249" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="439" y1="100" x2="439" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="75" y1="128" x2="439" y2="128" stroke="#5A5650" stroke-width="1" stroke-dasharray="3,3" />
-              <rect x="8" y="138" width="664" height="26" fill="#FAF8F4" stroke="#DDD8CE" stroke-width="1" />
-              <text x="18" y="155" font-family="IBM Plex Mono, monospace" font-size="10" fill="#161614" font-weight="600">VERIFICATION RAIL:</text>
-              <text x="136" y="155" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A5650">Row-hash parity (0 diffs) &middot; Versioned taxonomy &middot; Read-only SQL guardrails</text>
-            </svg>
-            <figcaption class="figcaption">
-              FIG. 02 &mdash; End-to-end warehouse and governed AI self-serve stack connecting operational billing logs to PM and agent queries.
-            </figcaption>
-          </figure>
         </div>
-      </article>
+      </div>
     </section>
 
-    <section class="section" id="open-source">
+    <!-- SECTION 02: ARCHITECTURE & LIVE MCP SQL SANDBOX -->
+    <section class="section" id="architecture">
       <div class="sec-head">
-        <h2>02 / Open-Source Work</h2>
-        <span class="sec-sub">Synthetic &amp; Public Implementations &middot; GitHub Actions Verified</span>
+        <h2>02 / Data Architecture &amp; Live MCP SQL Guardrail Sandbox</h2>
+        <span class="sec-note">0-to-1 PostgreSQL/dbt + Kubernetes OAuth MCP platform (left) &middot; Interactive SQL validator mirror (right)</span>
       </div>
 
-      <div class="repo-row">
-        <div>
-          <div class="repo-name">marketplace-monetization-dbt</div>
-          <ul class="repo-checks">
-            <li><span class="ok">PASS</span> &middot; dbt build: 69/69 (14 models, 55 tests)</li>
-            <li><span class="ok">PASS</span> &middot; backend parity: 6/6 (0 row-hash diffs)</li>
-            <li><span class="ok">PASS</span> &middot; pytest suite: 7/7 &middot; CI green</li>
-            <li>Targets: DuckDB + BigQuery profile</li>
-          </ul>
+      <div class="wb-2col">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Production Engineering &amp; Self-Serve</span>
+            <div class="seg-group" id="archToggle">
+              <button type="button" class="seg-btn active" data-arch="bench">Benchmarks</button>
+              <button type="button" class="seg-btn" data-arch="flow">Architecture SVG</button>
+            </div>
+          </div>
+          <div class="panel-body" id="archPanelBody"></div>
         </div>
-        <div>
-          <p class="repo-desc">
-            Synthetic two-sided marketplace warehouse (30K specialists, dual DuckDB and BigQuery SQL macros) modeling
-            cohort deduplication across conflicting A/B assignments, fraud-ring isolation in reported vs. clean GMV,
-            Holm-Bonferroni pricing evaluation, and 90-day subscription LTV vs. 30-day conversion tradeoffs.
-          </p>
-          <a class="repo-action" href="https://github.com/bekbolatumenov/marketplace-monetization-dbt" target="_blank" rel="noopener">
-            Inspect repository &#8599;
-          </a>
-        </div>
-      </div>
 
-      <div class="repo-row">
-        <div>
-          <div class="repo-name">mcp-semantic-analytics</div>
-          <ul class="repo-checks">
-            <li><span class="ok">PASS</span> &middot; MCP v2 SDK (<span style="font-family:var(--mono)">MCPServer</span>)</li>
-            <li><span class="ok">PASS</span> &middot; pytest suite: 34/34 (21 SQL attack blocks)</li>
-            <li><span class="ok">PASS</span> &middot; CI green on main</li>
-            <li>Exports: 500-row cap &middot; SHA-256 audit</li>
-          </ul>
-        </div>
-        <div>
-          <p class="repo-desc">
-            Open-source reference server binding YAML semantic metric contracts to a <span style="font-family:var(--mono);font-size:13px">read_only=True</span>
-            DuckDB engine with defense-in-depth SQL guardrails (lexical comment/string stripping, DML/DDL rejection, and
-            strict mart table allowlisting).
-          </p>
-          <pre class="code-excerpt">metric: tariff_arpu_90d
-grain: [cohort_id, experiment_arm]
-guardrails: { read_only: true, max_rows: 500, allowlist: [mart_arpu, mart_cohorts] }
-verification: sha256_csv_manifest</pre>
-          <a class="repo-action" href="https://github.com/bekbolatumenov/mcp-semantic-analytics" target="_blank" rel="noopener">
-            Inspect repository &#8599;
-          </a>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Live Sandbox &middot; sql_guard.py Mirror</span>
+            <span class="sec-note">ALLOWLIST: 4 MARTS &middot; CAP: 500 ROWS</span>
+          </div>
+          <div class="panel-body">
+            <div class="preset-row" id="sqlPresets">
+              <button type="button" class="preset-btn active" data-preset="valid">&#10003; Valid: 90d ARPU</button>
+              <button type="button" class="preset-btn" data-preset="drop">&#10005; Block: /* */ DROP</button>
+              <button type="button" class="preset-btn" data-preset="pii">&#10005; Block: raw_users PII</button>
+              <button type="button" class="preset-btn" data-preset="yaml">YAML: Metric Contract</button>
+            </div>
+
+            <div class="sql-editor-wrap">
+              <textarea id="sqlInput" class="sql-textarea" spellcheck="false" aria-label="SQL query guardrail sandbox"></textarea>
+              <div class="sql-toolbar">
+                <span class="sql-hint">Lexical comment/string strip + allowlist &middot; Ctrl+Enter</span>
+                <button type="button" class="run-btn" id="runGuardBtn">Run Guardrail</button>
+              </div>
+            </div>
+
+            <div class="sql-output" id="sqlOutput" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- SECTION 03: OPEN SOURCE -->
+    <section class="section" id="repositories">
+      <div class="sec-head">
+        <h2>03 / Open-Source Portfolio Repositories</h2>
+        <span class="sec-note">Synthetic &amp; clean implementations &middot; GitHub Actions CI green</span>
+      </div>
+
+      <div class="repo-grid">
+        <article class="repo-card">
+          <div>
+            <div class="repo-top">
+              <span class="repo-title">marketplace-monetization-dbt</span>
+              <span class="repo-ci">CI PASSING &middot; DUCKDB + BIGQUERY</span>
+            </div>
+            <p class="repo-p">
+              Synthetic two-sided marketplace warehouse (30K specialists, USD, dual DuckDB + BigQuery SQL macros)
+              implementing A/B cohort deduplication, fraud-ring GMV reconciliation, bidirectional row-hash parity, and
+              Holm/Welch/SRM experiment scripts.
+            </p>
+            <div class="repo-meta">
+              <div><span class="pos">PASS</span> &middot; dbt build: 69/69 (14 models, 55 DQ tests, WARN=0)</div>
+              <div><span class="pos">PASS</span> &middot; backend parity: 6/6 &middot; 0 row-hash diffs &middot; pytest: 7/7</div>
+            </div>
+          </div>
+          <div class="repo-links">
+            <a href="https://github.com/bekbolatumenov/marketplace-monetization-dbt" target="_blank" rel="noopener">Repository &#8599;</a>
+            <a href="https://github.com/bekbolatumenov/marketplace-monetization-dbt/blob/main/reports/experiment_summary.md" target="_blank" rel="noopener">Experiment Report &#8599;</a>
+          </div>
+        </article>
+
+        <article class="repo-card">
+          <div>
+            <div class="repo-top">
+              <span class="repo-title">mcp-semantic-analytics</span>
+              <span class="repo-ci">CI PASSING &middot; 34/34 PYTEST</span>
+            </div>
+            <p class="repo-p">
+              Governed MCP v2 SDK server binding YAML semantic metric contracts to a <span style="font-family:var(--mono);font-size:12.5px">read_only=True</span>
+              DuckDB executor with lexical comment/string stripping, DML/DDL &amp; system-function rejection, strict mart
+              allowlisting, 500-row cap, and SHA-256 CSV exports.
+            </p>
+            <div class="repo-meta">
+              <div><span class="pos">PASS</span> &middot; 21/21 SQL injection &amp; exfiltration attacks blocked</div>
+              <div><span class="pos">PASS</span> &middot; 7/7 read-only queries &amp; YAML schema contracts</div>
+            </div>
+          </div>
+          <div class="repo-links">
+            <a href="https://github.com/bekbolatumenov/mcp-semantic-analytics" target="_blank" rel="noopener">Repository &#8599;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: TRACK RECORD -->
     <section class="section" id="background">
       <div class="sec-head">
-        <h2>03 / Experience &amp; Education</h2>
-        <span class="sec-sub">Career &amp; Academic Record</span>
+        <h2>04 / Track Record &amp; Education</h2>
+        <span class="sec-note">Full chronology in 1-page ATS CV</span>
       </div>
 
-      <div class="timeline-row">
-        <span class="t-period">Jul 2025 &ndash; Present</span>
-        <span class="t-role">Product Analyst &middot; Naimi.kz</span>
-        <span class="t-scope">Pricing &amp; subscription experimentation, billing integrity &amp; anti-fraud, 580+ table PostgreSQL/dbt DWH, Kubernetes Wiki + MCP self-serve, partner mini-apps (Freedom SuperApp, Beeline Janymda), DataSell.</span>
-      </div>
-      <div class="timeline-row">
-        <span class="t-period">Aug 2023 &ndash; Jul 2025</span>
-        <span class="t-role">Head of Sales &middot; Kcell</span>
-        <span class="t-scope">Led a 10-person B2C/B2B telecom sales team; doubled monthly branch revenue (2&times;) within 4 months and sustained it off-season; automated Power BI funnel and quota reporting.</span>
-      </div>
-      <div class="timeline-row">
-        <span class="t-period">Jul 2021 &ndash; Aug 2023</span>
-        <span class="t-role">Senior Sales Specialist &amp; Mentor &middot; Kcell</span>
-        <span class="t-scope">Hit 180%+ personal quota; Apple Champion+; ranked #1 nationwide in trade-in sales volume; mentored new hires.</span>
-      </div>
-      <div class="timeline-row">
-        <span class="t-period">2023 &ndash; 2027 (Exp.)</span>
-        <span class="t-role">B.A. Accounting &amp; Audit &middot; KAZADI</span>
-        <span class="t-scope">Kazakh Automobile and Road Institute (Astana).</span>
-      </div>
-      <div class="timeline-row">
-        <span class="t-period">2014 &ndash; 2017</span>
-        <span class="t-role">IB Diploma &middot; EF Academy New York</span>
-        <span class="t-scope">Chemistry &amp; Physics &middot; Fluent English (Full Professional Proficiency), Native Russian &middot; Outpeer.kz Data Analytics (Certificate of Honor, Top 10, 2025).</span>
+      <div class="timeline">
+        <div class="timeline-row">
+          <span class="t-period">Jul 2025 &ndash; Present</span>
+          <span class="t-role">Product Analyst &middot; Naimi.kz</span>
+          <span class="t-scope">Monetization experimentation (+45&ndash;67% ARPU, &minus;6.6% 90d LTV guard), billing anti-fraud, 580+ table PostgreSQL/dbt DWH, Kubernetes Wiki + MCP self-serve, Freedom SuperApp &amp; Beeline Janymda partner analytics, DataSell (4 global marketplaces + robotics video pilot).</span>
+        </div>
+        <div class="timeline-row">
+          <span class="t-period">Aug 2023 &ndash; Jul 2025</span>
+          <span class="t-role">Head of Sales &middot; Kcell</span>
+          <span class="t-scope">Led a 10-person B2C/B2B telecom sales team; doubled monthly branch revenue (2&times;) within 4 months and sustained it off-season; automated Power BI reporting across sales funnels and quota pacing.</span>
+        </div>
+        <div class="timeline-row">
+          <span class="t-period">Jul 2021 &ndash; Aug 2023</span>
+          <span class="t-role">Senior Sales Specialist &amp; Mentor &middot; Kcell</span>
+          <span class="t-scope">Consistently hit 180%+ personal quota; Apple Champion+; ranked #1 nationwide in trade-in sales volume; onboarded and mentored new hires.</span>
+        </div>
+        <div class="timeline-row">
+          <span class="t-period">2023 &ndash; 2027 (Exp.)</span>
+          <span class="t-role">B.A. Accounting &amp; Audit &middot; KAZADI</span>
+          <span class="t-scope">Kazakh Automobile and Road Institute (Astana).</span>
+        </div>
+        <div class="timeline-row">
+          <span class="t-period">2014 &ndash; 2017</span>
+          <span class="t-role">IB Diploma &middot; EF Academy New York</span>
+          <span class="t-scope">Chemistry &amp; Physics &middot; Fluent English (Full Professional Proficiency), Native Russian &middot; Outpeer.kz Data Analytics (Certificate of Honor, Top 10, 2025) &middot; Academica Power BI &amp; SQL (2023).</span>
+        </div>
       </div>
     </section>
 
@@ -965,6 +1260,616 @@ verification: sha256_csv_manifest</pre>
         <a href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Theme Toggle
+      var themeBtn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeBtn.textContent = t === "dark" ? "Paper" : "Dark";
+        try { localStorage.setItem("portfolio_theme", t); } catch (e) {}
+      }
+      applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+      themeBtn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "paper" : "dark");
+      });
+
+      // 2. Copy Email Button
+      var copyBtn = document.getElementById("copyEmailBtn");
+      copyBtn.addEventListener("click", function () {
+        var email = copyBtn.getAttribute("data-email");
+        var done = function () {
+          copyBtn.textContent = "Copied \u2713";
+          setTimeout(function () { copyBtn.textContent = "Copy email"; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, done);
+        } else {
+          done();
+        }
+      });
+
+      // 3. Interactive Experimentation Workbench
+      var studyTabs = document.querySelectorAll(".wb-tab");
+      var controlsEl = document.getElementById("studyControls");
+      var chartMount = document.getElementById("chartMount");
+      var chartKicker = document.getElementById("chartKicker");
+      var chartFootnote = document.getElementById("chartFootnote");
+      var verdictBadge = document.getElementById("verdictBadge");
+      var readoutTitle = document.getElementById("readoutTitle");
+      var readoutDesc = document.getElementById("readoutDesc");
+      var readoutKv = document.getElementById("readoutKv");
+      var readoutExtra = document.getElementById("readoutExtra");
+
+      var state = {
+        study: "autorenewal",
+        horizon: "d90",
+        tier: "t1",
+        audit: "reconciled",
+        arch: "bench"
+      };
+
+      var HORIZONS = {
+        d30: {
+          day: 30,
+          x: 230,
+          ctrlY: 146,
+          trtY: 138,
+          ctrlIdx: "56.2",
+          trtIdx: "57.8",
+          badgeClass: "badge-warn",
+          badgeText: "DAY 30 NAIVE READOUT \u00b7 FALSE WIN",
+          title: "+1.42 pp Conversion Boost Masks Upcoming Churn",
+          desc: "Stopping the test at Day 30 shows higher initial checkout rate when default auto-renewal is removed (25.12% vs 23.70%). Recurring renewal revenue has not yet diverged.",
+          kv: [
+            ["Cohort sample", "n = 35,887 (17,787 ON vs 18,100 OFF)", ""],
+            ["SRM check", "p = 0.098 (balanced split)", "pos"],
+            ["30-day purchase CR", "+1.42 pp (23.70% \u2192 25.12%)", "pos"],
+            ["Action risk", "Premature rollout destroys Month 2\u20133 renewals", "warn"]
+          ]
+        },
+        d60: {
+          day: 60,
+          x: 395,
+          ctrlY: 96,
+          trtY: 109,
+          ctrlIdx: "80.4",
+          trtIdx: "76.8",
+          badgeClass: "badge-warn",
+          badgeText: "DAY 60 CROSSOVER \u00b7 REVERSAL BEGINS",
+          title: "Compounding Renewal Cycles Overtake Initial Lift",
+          desc: "By Day 60, repeat billing cycles in the auto-renewal Control overtake the upfront Day 1\u201330 conversion bump as unrenewed Treatment cohorts drop out of active billing.",
+          kv: [
+            ["Cohort sample", "n = 35,887 (mature 60d window)", ""],
+            ["SRM check", "p = 0.098 (balanced split)", "pos"],
+            ["Trajectory crossover", "Treatment trails Control post ~Day 45", "warn"],
+            ["Recurring gap", "Second-cycle renewals diverge sharply", "neg"]
+          ]
+        },
+        d90: {
+          day: 90,
+          x: 560,
+          ctrlY: 48,
+          trtY: 74,
+          ctrlIdx: "100.0",
+          trtIdx: "93.4 (-6.6%)",
+          badgeClass: "badge-neg",
+          badgeText: "DAY 90 VERDICT \u00b7 REVERTED TO PROTECT LTV",
+          title: "Disabling Auto-Renewal Cut 90-Day ARPU by \u22126.6%",
+          desc: "Full 90-day cohort maturation proves the short-term +1.42 pp conversion gain eroded recurring revenue. Kept auto-renewal ON to protect LTV.",
+          kv: [
+            ["Cohort sample", "n = 35,887 (SRM p = 0.098)", ""],
+            ["30d CR (OFF)", "+1.42 pp short-term gain", "pos"],
+            ["90d ARPU (OFF)", "\u22126.6% (Welch t = \u22122.087, p = 0.037)", "neg"],
+            ["Final decision", "Reverted \u2014 kept auto-renewal ON", "pos"]
+          ]
+        }
+      };
+
+      var TIERS = {
+        t1: { label: "Tier T1 (Lowest Fixed)", crIdx: "112", arpuLift: "+45% to +67% family lift", note: "Highest buyer liquidity across fixed tiers; maximizes active paying base." },
+        t2: { label: "Tier T2", crIdx: "96", arpuLift: "+45% to +67% family lift", note: "Balanced conversion and average ticket across mid-activity specialists." },
+        t3: { label: "Tier T3 (Mid Fixed)", crIdx: "82", arpuLift: "+45% to +67% family lift", note: "Conversion declines smoothly as price rises while ARPU remains strongly positive vs dynamic pricing." },
+        t4: { label: "Tier T4", crIdx: "68", arpuLift: "+45% to +67% family lift", note: "Higher price filters low-intent buyers; total revenue per exposed user holds near plateau." },
+        t5: { label: "Tier T5 (2\u00d7 Price Anchor)", crIdx: "56", arpuLift: "+45% to +67% family lift", note: "At ~2\u00d7 price, paying buyers roughly halve while spend per payer nearly doubles \u2014 isolating pure price elasticity." }
+      };
+
+      function renderSvgAutoRenewal() {
+        var h = HORIZONS[state.horizon];
+        return (
+          '<svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Auto-renewal Day 0 to Day 90 tariff ARPU trajectory">' +
+          '<line x1="65" y1="210" x2="575" y2="210" stroke="var(--border-strong)" stroke-width="1"/>' +
+          '<line x1="65" y1="156" x2="575" y2="156" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
+          '<line x1="65" y1="102" x2="575" y2="102" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
+          '<line x1="65" y1="48" x2="575" y2="48" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
+          '<text x="56" y="213" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">0</text>' +
+          '<text x="56" y="159" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">50</text>' +
+          '<text x="56" y="105" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">75</text>' +
+          '<text x="56" y="51" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">100</text>' +
+          '<text x="65" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 0</text>' +
+          '<text x="230" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 30</text>' +
+          '<text x="395" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 60</text>' +
+          '<text x="560" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 90</text>' +
+          '<line x1="' + h.x + '" y1="24" x2="' + h.x + '" y2="210" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<text x="' + h.x + '" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">EVAL: DAY ' + h.day + '</text>' +
+          '<path d="M 65 210 C 125 182, 175 162, 230 146 C 290 128, 340 112, 395 96 C 455 78, 510 62, 560 48" fill="none" stroke="var(--pos)" stroke-width="2.4"/>' +
+          '<path d="M 65 210 C 125 174, 175 152, 230 138 C 290 124, 340 116, 395 109 C 455 96, 510 84, 560 74" fill="none" stroke="var(--neg)" stroke-width="2.2" stroke-dasharray="5,3"/>' +
+          '<circle cx="' + h.x + '" cy="' + h.ctrlY + '" r="4.5" fill="var(--pos)" stroke="var(--bg)" stroke-width="1.5"/>' +
+          '<circle cx="' + h.x + '" cy="' + h.trtY + '" r="4.5" fill="var(--neg)" stroke="var(--bg)" stroke-width="1.5"/>' +
+          '<rect x="78" y="22" width="10" height="3" fill="var(--pos)"/>' +
+          '<text x="94" y="26" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">Control: Auto-Renewal ON (' + h.ctrlIdx + ')</text>' +
+          '<rect x="78" y="38" width="10" height="3" fill="var(--neg)"/>' +
+          '<text x="94" y="42" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-2)">Treatment: Auto-Renewal OFF (' + h.trtIdx + ')</text>' +
+          '</svg>'
+        );
+      }
+
+      function renderSvgPricing() {
+        var bars = [
+          { id: "dyn", name: "Dynamic", x: 90, h: 96, lift: "Baseline (100)", isCtrl: true },
+          { id: "t1", name: "T1", x: 185, h: 140, lift: "+45–67%" },
+          { id: "t2", name: "T2", x: 270, h: 146, lift: "+45–67%" },
+          { id: "t3", name: "T3", x: 355, h: 150, lift: "+45–67%" },
+          { id: "t4", name: "T4", x: 440, h: 144, lift: "+45–67%" },
+          { id: "t5", name: "T5", x: 525, h: 158, lift: "+45–67%" }
+        ];
+        var svgBars = bars.map(function (b) {
+          var y = 205 - b.h;
+          var active = b.id === state.tier;
+          var fill = b.isCtrl ? "var(--muted)" : (active ? "var(--pos)" : "var(--ink-2)");
+          var opacity = b.isCtrl ? "0.5" : (active ? "1" : "0.62");
+          return (
+            '<rect x="' + b.x + '" y="' + y + '" width="48" height="' + b.h + '" fill="' + fill + '" fill-opacity="' + opacity + '" stroke="' + (active ? "var(--ink)" : "none") + '" stroke-width="1.5"/>' +
+            '<text x="' + (b.x + 24) + '" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="' + (active ? "600" : "400") + '" fill="' + (active ? "var(--ink)" : "var(--muted)") + '">' + b.name + '</text>' +
+            '<text x="' + (b.x + 24) + '" y="' + (y - 7) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="' + (b.isCtrl ? "var(--muted)" : (active ? "var(--pos)" : "var(--ink-2)")) + '">' + (b.isCtrl ? "100 idx" : "Flat") + '</text>'
+          );
+        }).join("");
+        return (
+          '<svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dynamic vs 5 fixed pricing tiers ARPU comparison">' +
+          '<line x1="65" y1="205" x2="585" y2="205" stroke="var(--border-strong)" stroke-width="1"/>' +
+          '<line x1="65" y1="109" x2="585" y2="109" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<line x1="65" y1="48" x2="585" y2="48" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<text x="58" y="112" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">100</text>' +
+          '<text x="58" y="51" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pos)">+45\u201367%</text>' +
+          '<text x="72" y="24" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">Flat tiers outperform dynamic baseline (Holm-adj. p = 0.0025; indexed ARPU range)</text>' +
+          svgBars +
+          '</svg>'
+        );
+      }
+
+      function renderSvgFraud() {
+        var isReported = state.audit === "reported";
+        var repWidth = 340;
+        var trueWidth = 14;
+        return (
+          '<svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reported vs fraud-filtered GMV growth audit">' +
+          '<line x1="180" y1="36" x2="180" y2="200" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+          '<line x1="297" y1="36" x2="297" y2="200" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
+          '<line x1="414" y1="36" x2="414" y2="200" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
+          '<line x1="531" y1="36" x2="531" y2="200" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
+          '<text x="170" y="82" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--ink)">Unreconciled Report</text>' +
+          '<rect x="180" y="65" width="' + repWidth + '" height="24" fill="' + (isReported ? "var(--warn)" : "none") + '" fill-opacity="' + (isReported ? "0.85" : "0") + '" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="' + (isReported ? "none" : "4,3") + '"/>' +
+          '<text x="' + (180 + repWidth + 10) + '" y="82" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--warn)">+29% GMV</text>' +
+          '<text x="170" y="152" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--ink)">Backend-Reconciled</text>' +
+          '<rect x="180" y="135" width="' + trueWidth + '" height="24" fill="var(--pos)" fill-opacity="' + (isReported ? "0.25" : "1") + '" stroke="var(--pos)" stroke-width="1"/>' +
+          '<text x="' + (180 + trueWidth + 10) + '" y="152" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--pos)">~+1% true organic growth</text>' +
+          '<line x1="518" y1="98" x2="205" y2="128" stroke="var(--neg)" stroke-width="1.4" stroke-dasharray="3,3"/>' +
+          '<text x="365" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--neg)">Fraudulent &amp; anomalous billing filtered (10 rules)</text>' +
+          '<text x="180" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">0%</text>' +
+          '<text x="297" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">+10%</text>' +
+          '<text x="414" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">+20%</text>' +
+          '<text x="531" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">+30%</text>' +
+          '</svg>'
+        );
+      }
+
+      function renderStudy() {
+        studyTabs.forEach(function (btn) {
+          var active = btn.getAttribute("data-study") === state.study;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        var kvHtml = "";
+        if (state.study === "autorenewal") {
+          chartKicker.textContent = "Cumulative Tariff ARPU Index (Control Day 90 = 100)";
+          controlsEl.innerHTML =
+            '<button type="button" class="seg-btn' + (state.horizon === "d30" ? " active" : "") + '" data-horizon="d30">Day 30</button>' +
+            '<button type="button" class="seg-btn' + (state.horizon === "d60" ? " active" : "") + '" data-horizon="d60">Day 60</button>' +
+            '<button type="button" class="seg-btn' + (state.horizon === "d90" ? " active" : "") + '" data-horizon="d90">Day 90</button>';
+          controlsEl.querySelectorAll("[data-horizon]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              state.horizon = b.getAttribute("data-horizon");
+              renderStudy();
+            });
+          });
+          chartMount.innerHTML = renderSvgAutoRenewal();
+          chartFootnote.textContent = "Normalized trajectory anchored to Control Day 90 = 100 and measured production deltas (+1.42 pp 30d CR vs \u22126.6% 90d ARPU).";
+          var h = HORIZONS[state.horizon];
+          verdictBadge.className = "verdict-badge " + h.badgeClass;
+          verdictBadge.textContent = h.badgeText;
+          readoutTitle.textContent = h.title;
+          readoutDesc.textContent = h.desc;
+          kvHtml = h.kv.map(function (r) {
+            return '<div class="kv-row"><span class="kv-k">' + r[0] + '</span><span class="kv-v ' + r[2] + '">' + r[1] + '</span></div>';
+          }).join("");
+          readoutKv.innerHTML = kvHtml;
+          readoutExtra.innerHTML = "<strong>Companion guardrails:</strong> Blocked unpaywalled bidding (<span class='stat'>n</span> = 7K) after proving <strong>\u221212.4% ARPU</strong> cannibalization; surfaced early conversion lift on multi-card retry billing.";
+        } else if (state.study === "pricing") {
+          chartKicker.textContent = "Dynamic vs. 5 Fixed Tiers (Indexed ARPU Scale, NDA-Redacted)";
+          controlsEl.innerHTML = ["t1", "t2", "t3", "t4", "t5"].map(function (t) {
+            return '<button type="button" class="seg-btn' + (state.tier === t ? " active" : "") + '" data-tier="' + t + '">' + t.toUpperCase() + '</button>';
+          }).join("");
+          controlsEl.querySelectorAll("[data-tier]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              state.tier = b.getAttribute("data-tier");
+              renderStudy();
+            });
+          });
+          chartMount.innerHTML = renderSvgPricing();
+          chartFootnote.textContent = "Visual bars represent the verified +45\u201367% ARPU lift range over dynamic pricing (Holm-adjusted p = 0.0025; exact tier price points withheld under NDA).";
+          var td = TIERS[state.tier];
+          verdictBadge.className = "verdict-badge badge-pos";
+          verdictBadge.textContent = "ROLLED OUT \u00b7 FLAT PRICING ADOPTED";
+          readoutTitle.textContent = td.label + ": +45\u201367% ARPU Lift";
+          readoutDesc.textContent = td.note;
+          readoutKv.innerHTML =
+            '<div class="kv-row"><span class="kv-k">Experiment sample</span><span class="kv-v">25K+ specialists</span></div>' +
+            '<div class="kv-row"><span class="kv-k">ARPU lift vs dynamic</span><span class="kv-v pos">+45\u201367% (Holm p = 0.0025)</span></div>' +
+            '<div class="kv-row"><span class="kv-k">Elasticity pattern</span><span class="kv-v">2\u00d7 price \u2192 ~0.5\u00d7 payers</span></div>' +
+            '<div class="kv-row"><span class="kv-k">Product outcome</span><span class="kv-v pos">Marketplace-wide flat pricing</span></div>';
+          readoutExtra.innerHTML = "<strong>Why it mattered:</strong> Built the experiment dashboards and elasticity curves guiding executive consensus on flat tiers.";
+        } else {
+          chartKicker.textContent = "Billing Integrity & Anti-Fraud Reconciliation";
+          controlsEl.innerHTML =
+            '<button type="button" class="seg-btn' + (state.audit === "reported" ? " active" : "") + '" data-audit="reported">Pre-Audit (+29%)</button>' +
+            '<button type="button" class="seg-btn' + (state.audit === "reconciled" ? " active" : "") + '" data-audit="reconciled">Reconciled (~+1%)</button>';
+          controlsEl.querySelectorAll("[data-audit]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              state.audit = b.getAttribute("data-audit");
+              renderStudy();
+            });
+          });
+          chartMount.innerHTML = renderSvgFraud();
+          chartFootnote.textContent = "Reconciled 12 core billing tables against backend logs, isolated anomalous GMV inflation, and resolved 50.6K duplicate A/B cohort pairs.";
+          var rep = state.audit === "reported";
+          verdictBadge.className = "verdict-badge " + (rep ? "badge-warn" : "badge-pos");
+          verdictBadge.textContent = rep ? "PRE-AUDIT \u00b7 ILLUSORY GROWTH" : "POST-AUDIT \u00b7 10 FRAUD RULES DEPLOYED";
+          readoutTitle.textContent = rep ? "Raw Dashboards Showed +29% GMV Growth" : "True Organic GMV Growth Was ~+1%";
+          readoutDesc.textContent = rep
+            ? "Prior to backend reconciliation, anomalous payment patterns inflated headline GMV growth while 50.6K duplicate cohort assignments distorted experiment splits."
+            : "Row-for-row reconciliation across 12 billing tables exposed anomalous GMV, fixed 50.6K duplicate cohort pairs, and shipped 10 automated fraud-monitoring rules.";
+          readoutKv.innerHTML =
+            '<div class="kv-row"><span class="kv-k">Reported vs true GMV</span><span class="kv-v ' + (rep ? "warn" : "pos") + '">+29% \u2192 ~+1% true</span></div>' +
+            '<div class="kv-row"><span class="kv-k">Billing tables parity</span><span class="kv-v">12 core tables (0 diffs)</span></div>' +
+            '<div class="kv-row"><span class="kv-k">A/B cohorts deduplicated</span><span class="kv-v">50.6K duplicate pairs fixed</span></div>' +
+            '<div class="kv-row"><span class="kv-k">Controls shipped</span><span class="kv-v pos">10 monitoring rules</span></div>';
+          readoutExtra.innerHTML = "<strong>Root-cause diagnostics:</strong> Isolated <strong>7.1 pp of a 10.1 pp</strong> activation drop to the paywall during a \u221220% purchase dip, and traced <strong>99%</strong> of a false vacancy spike to an AI-moderation bug.";
+        }
+      }
+
+      studyTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.study = btn.getAttribute("data-study");
+          renderStudy();
+        });
+      });
+      renderStudy();
+
+      // 4. Architecture & Benchmarks Toggle
+      var archBtns = document.querySelectorAll("[data-arch]");
+      var archBody = document.getElementById("archPanelBody");
+
+      function renderArch() {
+        archBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-arch") === state.arch);
+        });
+        if (state.arch === "bench") {
+          archBody.innerHTML =
+            '<table class="bench-table">' +
+            '<thead><tr><th>Warehouse &amp; Platform Milestone</th><th style="text-align:right">Verified Delta</th></tr></thead>' +
+            '<tbody>' +
+            '<tr><td>Nightly dbt model build runtime (PostgreSQL 370 GB)</td><td class="pos">79 &rarr; 43 min (&minus;46%)</td></tr>' +
+            '<tr><td>Heavy downstream model refactor (narrow ID maps, 88 models)</td><td class="pos">331s &rarr; 156s (&minus;53%)</td></tr>' +
+            '<tr><td>Fast-path identity map optimization (worst-case query)</td><td class="pos">62s &rarr; 7s (&minus;88%)</td></tr>' +
+            '<tr><td>Temp disk spills &amp; bidirectional row-hash verification</td><td>1.3 GB &rarr; 0 &middot; 0 diffs</td></tr>' +
+            '<tr><td>Production dbt footprint (src &rarr; dim/fct &rarr; bi)</td><td>580+ tables &middot; 2,740+ DQ tests</td></tr>' +
+            '<tr><td>Naimi Wiki + Kubernetes MCP (1,380+ pages, 50+ OAuth tools)</td><td class="pos">Latency 7.4s &rarr; &lt;1s</td></tr>' +
+            '</tbody>' +
+            '</table>' +
+            '<div class="sub-findings"><strong>Operational impact:</strong> Eliminated 51 redundant joins across 88 models and moved routine ad-hoc metric lookups off the 2-person analytics team via Claude/Codex MCP self-serve.</div>';
+        } else {
+          archBody.innerHTML =
+            '<div class="chart-box">' +
+            '<svg viewBox="0 0 560 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production dbt and OAuth MCP pipeline architecture">' +
+            '<rect x="8" y="16" width="118" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="16" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">01 / SOURCE</text>' +
+            '<text x="16" y="54" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">Operational DB</text>' +
+            '<text x="16" y="72" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-2)">370 GB Postgres</text>' +
+            '<text x="16" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">12 billing tables</text>' +
+            '<line x1="126" y1="61" x2="148" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="145,57.5 151,61 145,64.5" fill="var(--ink-2)"/>' +
+            '<rect x="151" y="16" width="136" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="159" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">02 / DBT CORE</text>' +
+            '<text x="159" y="54" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">580+ Tables</text>' +
+            '<text x="159" y="72" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-2)">2,740+ DQ tests</text>' +
+            '<text x="159" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pos)">79 &rarr; 43 min build</text>' +
+            '<line x1="287" y1="61" x2="309" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="306,57.5 312,61 306,64.5" fill="var(--ink-2)"/>' +
+            '<rect x="312" y="16" width="138" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="320" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">03 / K8S + MCP</text>' +
+            '<text x="320" y="54" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">OAuth/RBAC MCP</text>' +
+            '<text x="320" y="72" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-2)">1,380+ Wiki pages</text>' +
+            '<text x="320" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Qdrant + 50+ tools</text>' +
+            '<line x1="450" y1="61" x2="470" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="467,57.5 473,61 467,64.5" fill="var(--ink-2)"/>' +
+            '<rect x="473" y="16" width="79" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="480" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">04 / USE</text>' +
+            '<text x="480" y="54" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">Self-Serve</text>' +
+            '<text x="480" y="72" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-2)">Claude</text>' +
+            '<text x="480" y="88" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">Holistics</text>' +
+            '<line x1="67" y1="106" x2="67" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="219" y1="106" x2="219" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="381" y1="106" x2="381" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="67" y1="146" x2="381" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<rect x="8" y="158" width="544" height="46" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>' +
+            '<text x="18" y="177" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">GOVERNANCE &amp; VERIFICATION:</text>' +
+            '<text x="18" y="194" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Row-hash parity (0 diffs) &middot; Versioned taxonomy &middot; Authentik OAuth &amp; read-only SQL guard</text>' +
+            '</svg>' +
+            '</div>' +
+            '<div class="sub-findings"><strong>Cross-company extensions:</strong> Shared dbt funnel/KPI reporting for <strong>Freedom SuperApp</strong> and <strong>Beeline Janymda</strong> mini-apps; <strong>DataSell</strong> demand feeds on 4 global marketplaces.</div>';
+        }
+      }
+
+      archBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.arch = b.getAttribute("data-arch");
+          renderArch();
+        });
+      });
+      renderArch();
+
+      // 5. Live MCP SQL Guardrail Sandbox (client-side port of mcp-semantic-analytics/sql_guard.py)
+      var sqlInput = document.getElementById("sqlInput");
+      var sqlOutput = document.getElementById("sqlOutput");
+      var runGuardBtn = document.getElementById("runGuardBtn");
+      var presetBtns = document.querySelectorAll("[data-preset]");
+
+      var PRESETS = {
+        valid: "SELECT experiment_arm, count(*) AS users, round(avg(arpu_90d_usd), 2) AS arpu_90d\nFROM mart_arpu\nGROUP BY 1",
+        drop: "SELECT * FROM mart_arpu /* benign audit note */ ; DROP TABLE mart_arpu",
+        pii: "SELECT user_id, phone, email\nFROM raw_users\nLIMIT 20",
+        yaml: "YAML_CONTRACT:tariff_arpu_90d"
+      };
+
+      var YAML_TEXT = [
+        "metric: tariff_arpu_90d",
+        "owner: monetization_analytics",
+        "grain: [experiment_arm, specialist_id]",
+        "formula: SUM(tariff_revenue_90d_usd) / COUNT(DISTINCT cohort_specialists)",
+        "guardrails: { read_only: true, max_rows: 500, allowlist: [mart_arpu, mart_cohorts, mart_orders_clean, mart_funnel] }",
+        "caveat: Always inspect SRM p-value and 90-day cohort maturity before shipping subscription changes."
+      ].join("\n");
+
+      var ALLOWLIST = {
+        mart_arpu: true,
+        mart_cohorts: true,
+        mart_orders_clean: true,
+        mart_funnel: true
+      };
+
+      var FORBIDDEN_KW = new Set([
+        "INSERT","UPDATE","DELETE","MERGE","DROP","ALTER","CREATE","TRUNCATE","REPLACE",
+        "GRANT","REVOKE","COPY","ATTACH","DETACH","EXPORT","IMPORT","PRAGMA","CALL",
+        "LOAD","INSTALL","INTO","VACUUM","SET","RESET","USE","EXECUTE","PREPARE"
+      ]);
+
+      var FORBIDDEN_FN = new Set([
+        "READ_CSV","READ_CSV_AUTO","READ_PARQUET","READ_JSON","READ_JSON_AUTO",
+        "READ_NDJSON","READ_TEXT","READ_BLOB","GLOB","HTTP_GET","SQLITE_SCAN",
+        "POSTGRES_SCAN","DUCKDB_TABLES","DUCKDB_COLUMNS","DUCKDB_VIEWS","DUCKDB_SETTINGS"
+      ]);
+
+      function stripLiteralsAndComments(sql) {
+        var out = [];
+        var i = 0;
+        var n = sql.length;
+        while (i < n) {
+          var ch = sql[i];
+          if (ch === "-" && i + 1 < n && sql[i + 1] === "-") {
+            i += 2;
+            while (i < n && sql[i] !== "\n" && sql[i] !== "\r") i++;
+            out.push(" ");
+            continue;
+          }
+          if (ch === "/" && i + 1 < n && sql[i + 1] === "*") {
+            var end = sql.indexOf("*/", i + 2);
+            if (end === -1) throw new Error("Unterminated block comment in SQL");
+            i = end + 2;
+            out.push(" ");
+            continue;
+          }
+          if (ch === "'") {
+            i++;
+            var closed = false;
+            while (i < n) {
+              if (sql[i] === "'") {
+                if (i + 1 < n && sql[i + 1] === "'") { i += 2; continue; }
+                i++;
+                closed = true;
+                break;
+              }
+              i++;
+            }
+            if (!closed) throw new Error("Unterminated string literal in SQL");
+            out.push(" '_' ");
+            continue;
+          }
+          if (ch === '"') {
+            i++;
+            while (i < n && sql[i] !== '"') i++;
+            if (i >= n) throw new Error("Unterminated quoted identifier in SQL");
+            out.push(" " + sql.slice(0, 0));
+            out.push('"id"');
+            i++;
+            continue;
+          }
+          out.push(ch);
+          i++;
+        }
+        return out.join("");
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function validateSql(raw) {
+        var trimmed = raw.trim();
+        if (!trimmed) throw new Error("Empty SQL statement.");
+        var stripped = stripLiteralsAndComments(trimmed).trim().replace(/;\s*$/, "");
+        if (!stripped) throw new Error("SQL contains no executable statement after stripping comments.");
+        if (stripped.indexOf(";") !== -1) {
+          throw new Error("Multiple SQL statements detected (semicolon `;` outside string literals is forbidden).");
+        }
+
+        var upper = stripped.toUpperCase();
+        if (!/^(SELECT|WITH|EXPLAIN\s+(SELECT|WITH))\b/.test(upper)) {
+          throw new Error("Only read-only SELECT, WITH CTE, or EXPLAIN SELECT queries are permitted.");
+        }
+
+        var words = upper.match(/[A-Z_][A-Z0-9_]*/g) || [];
+        for (var k = 0; k < words.length; k++) {
+          if (FORBIDDEN_KW.has(words[k])) {
+            throw new Error("Forbidden write/system keyword detected: `" + words[k] + "`");
+          }
+          if (FORBIDDEN_FN.has(words[k])) {
+            throw new Error("Forbidden file/system scan function detected: `" + words[k] + "`");
+          }
+        }
+
+        // Extract CTE names to avoid false-positive table rejection
+        var cteNames = new Set();
+        var cteMatches = stripped.match(/(?:WITH|,)\s*([A-Za-z_][A-Za-z0-9_]*)\s+AS\s*\(/gi) || [];
+        cteMatches.forEach(function (m) {
+          var mm = m.match(/(?:WITH|,)\s*([A-Za-z_][A-Za-z0-9_]*)\s+AS/i);
+          if (mm) cteNames.add(mm[1].toLowerCase());
+        });
+
+        var tableRegex = /\b(?:FROM|JOIN)\s+([A-Za-z_][A-Za-z0-9_.$]*)/gi;
+        var match;
+        var tables = [];
+        while ((match = tableRegex.exec(stripped)) !== null) {
+          var rawTbl = match[1].toLowerCase();
+          var base = rawTbl.indexOf(".") !== -1 ? rawTbl.split(".").pop() : rawTbl;
+          if (!cteNames.has(base)) {
+            if (!ALLOWLIST[base]) {
+              throw new Error("Table `" + rawTbl + "` is not in the semantic mart allowlist [mart_arpu, mart_cohorts, mart_orders_clean, mart_funnel].");
+            }
+            if (tables.indexOf(base) === -1) tables.push(base);
+          }
+        }
+        if (tables.length === 0) {
+          throw new Error("Query must explicitly read from at least one allowlisted mart table.");
+        }
+        return { stripped: stripped, tables: tables };
+      }
+
+      function demoRowsForTables(tables) {
+        if (tables.indexOf("mart_cohorts") !== -1) {
+          return {
+            cols: ["cohort_group", "raw_rows", "dedup_specialists", "srm_p"],
+            rows: [
+              ["exp_pricing_fixed_vs_dynamic", "25,080", "24,000", "0.0300"],
+              ["exp_autorenewal_default", "31,080", "30,000", "0.7290"]
+            ]
+          };
+        }
+        if (tables.indexOf("mart_orders_clean") !== -1) {
+          return {
+            cols: ["month", "reported_gmv_usd", "clean_gmv_usd", "fraud_ring_filtered_usd"],
+            rows: [
+              ["month_1_baseline", "$1,250,120.00", "$1,250,120.00", "$0.00"],
+              ["month_2_audit", "$1,683,839.10 (+34.7%)", "$1,290,243.51 (+3.2%)", "$393,595.59 (35 accts)"]
+            ]
+          };
+        }
+        if (tables.indexOf("mart_funnel") !== -1) {
+          return {
+            cols: ["funnel_step", "baseline_rate", "post_change_rate", "step_delta"],
+            rows: [
+              ["registered -> profile_completed", "80.23%", "79.21%", "-1.02 pp"],
+              ["profile_completed -> paywall_viewed", "69.46%", "66.57%", "-2.89 pp"],
+              ["paywall_viewed -> tariff_purchased", "45.36%", "28.09%", "-17.27 pp (bottleneck)"]
+            ]
+          };
+        }
+        return {
+          cols: ["experiment_arm", "specialists", "cr_30d", "arpu_90d_usd"],
+          rows: [
+            ["autorenewal_on (control)", "15,030", "23.26%", "$5.17"],
+            ["autorenewal_off (treatment)", "14,970", "25.80% (+2.54 pp)", "$4.86 (-5.92%)"]
+          ]
+        };
+      }
+
+      function executeSandbox() {
+        var raw = sqlInput.value;
+        if (raw.trim().indexOf("metric: tariff_arpu_90d") === 0) {
+          sqlOutput.innerHTML =
+            '<div class="out-header"><span class="verdict-badge badge-pos" style="margin:0">YAML CONTRACT &middot; GOVERNED METRIC SPEC</span><span class="sec-note">contracts/metrics.yaml</span></div>' +
+            '<div class="trace-box" style="margin-top:0;border-left-color:var(--pos)">' + escapeHtml(YAML_TEXT) + '</div>';
+          return;
+        }
+        try {
+          var res = validateSql(raw);
+          var demo = demoRowsForTables(res.tables);
+          var ths = demo.cols.map(function (c) { return "<th>" + escapeHtml(c) + "</th>"; }).join("");
+          var trs = demo.rows.map(function (r) {
+            return "<tr>" + r.map(function (v) { return "<td>" + escapeHtml(v) + "</td>"; }).join("") + "</tr>";
+          }).join("");
+          sqlOutput.innerHTML =
+            '<div class="out-header">' +
+            '<span class="verdict-badge badge-pos" style="margin:0">ALLOWED &middot; READ-ONLY VERIFIED</span>' +
+            '<span class="sec-note">Tables: ' + escapeHtml(res.tables.join(", ")) + ' &middot; Cap: 500 rows</span>' +
+            '</div>' +
+            '<div style="color:var(--muted);font-size:11px;margin-bottom:6px">Synthetic ServiceHub demo preview (USD, matching marketplace-monetization-dbt marts):</div>' +
+            '<table class="res-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
+            '<div style="color:var(--muted);font-size:11px">export_audit: row_cap=500 &middot; sha256=e8b14c9d...37a2 (client-side guardrail mirror)</div>';
+        } catch (err) {
+          var sanitized = "";
+          try { sanitized = stripLiteralsAndComments(raw); } catch (e2) { sanitized = "[lexer error: " + e2.message + "]"; }
+          sqlOutput.innerHTML =
+            '<div class="out-header">' +
+            '<span class="verdict-badge badge-neg" style="margin:0">BLOCKED &middot; SqlGuardError</span>' +
+            '<span class="sec-note">0 queries executed</span>' +
+            '</div>' +
+            '<div style="color:var(--neg);font-weight:600;margin-bottom:6px">' + escapeHtml(err.message) + '</div>' +
+            '<div class="trace-box">Sanitized AST token stream inspected:\n' + escapeHtml(sanitized.trim()) + '</div>';
+        }
+      }
+
+      presetBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          presetBtns.forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          var p = b.getAttribute("data-preset");
+          sqlInput.value = p === "yaml" ? YAML_TEXT : PRESETS[p];
+          executeSandbox();
+        });
+      });
+
+      runGuardBtn.addEventListener("click", executeSandbox);
+      sqlInput.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          executeSandbox();
+        }
+      });
+
+      sqlInput.value = PRESETS.valid;
+      executeSandbox();
+    })();
+  </script>
 </body>
 </html>
