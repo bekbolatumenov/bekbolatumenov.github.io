@@ -199,11 +199,8 @@
 
     /* Hero */
     .hero {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 44px;
-      padding: 40px 0 32px;
-      align-items: start;
+      padding: 46px 0 34px;
+      max-width: 820px;
     }
 
     .hero > *,
@@ -211,8 +208,19 @@
     .wb-2col > *,
     .repo-grid > *,
     .timeline-row > *,
-    .ledger-cell {
+    .ledger-cell,
+    .principle-cell,
+    .workbench,
+    .panel,
+    .chart-box,
+    .sql-output {
       min-width: 0;
+      max-width: 100%;
+    }
+
+    section[id],
+    .timeline-row[id] {
+      scroll-margin-top: 66px;
     }
 
     .kicker {
@@ -291,40 +299,17 @@
       text-decoration: none;
     }
 
-    /* Quick Dossier */
-    .dossier {
-      border-top: 1px solid var(--border-strong);
-    }
-
-    .dossier-row {
-      display: grid;
-      grid-template-columns: 98px 1fr;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-      line-height: 1.48;
-    }
-
-    .d-key {
+    .hero-meta {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 12px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       color: var(--muted);
-      padding-top: 1px;
+      line-height: 1.65;
     }
 
-    .d-val {
-      color: var(--ink-2);
-    }
-
-    .d-val strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* Impact Strip */
+    /* Impact Strip (Interactive Jump-Anchors) */
     .ledger {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -333,12 +318,42 @@
     }
 
     .ledger-cell {
-      padding: 18px 18px 18px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      padding: 18px 20px;
+      transition: background 0.12s ease;
+    }
+
+    .ledger-cell:hover,
+    .ledger-cell:focus-visible {
+      background: var(--surface);
+      outline: none;
+    }
+
+    .ledger-cell:focus-visible {
+      box-shadow: inset 0 0 0 1px var(--accent);
     }
 
     .ledger-cell + .ledger-cell {
-      padding-left: 20px;
       border-left: 1px solid var(--border);
+    }
+
+    .ledger-cue {
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      opacity: 0.78;
+      transition: opacity 0.12s ease, color 0.12s ease;
+    }
+
+    .ledger-cell:hover .ledger-cue {
+      opacity: 1;
+      color: var(--accent);
     }
 
     .ledger-val {
@@ -460,6 +475,33 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 16px;
+    }
+
+    .memo-banner {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--border-strong);
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .memo-banner.memo-pos { border-left-color: var(--pos); }
+    .memo-banner.memo-neg { border-left-color: var(--neg); }
+    .memo-banner.memo-warn { border-left-color: var(--warn); }
+
+    .memo-line + .memo-line {
+      margin-top: 3px;
+    }
+
+    .memo-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 6px;
     }
 
     .wb-caption-kicker {
@@ -820,9 +862,10 @@
 
     .repo-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
+      gap: 6px 10px;
       margin-bottom: 8px;
     }
 
@@ -878,6 +921,11 @@
       border-bottom: 1px solid var(--border);
       font-size: 14px;
       align-items: baseline;
+      transition: background 0.25s ease;
+    }
+
+    .timeline-row.row-highlight {
+      background: var(--surface);
     }
 
     .t-period {
@@ -894,6 +942,45 @@
     .t-scope {
       color: var(--ink-2);
       line-height: 1.54;
+    }
+
+    /* Operating Principles */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .principle-cell {
+      padding: 20px 20px 20px 0;
+    }
+
+    .principle-cell + .principle-cell {
+      padding-left: 22px;
+      border-left: 1px solid var(--border);
+    }
+
+    .principle-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .principle-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .principle-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
     }
 
     /* Footer */
@@ -923,12 +1010,23 @@
     }
 
     @media (max-width: 900px) {
-      .hero,
       .wb-grid,
       .wb-2col,
-      .repo-grid {
+      .repo-grid,
+      .principles-grid {
         grid-template-columns: 1fr;
         gap: 24px;
+      }
+      .principles-grid {
+        gap: 0;
+      }
+      .principle-cell {
+        padding: 18px 0;
+      }
+      .principle-cell + .principle-cell {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
       }
       .wb-canvas {
         border-right: none;
@@ -938,7 +1036,6 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .ledger-cell:nth-child(3) {
-        padding-left: 0;
         border-left: none;
         border-top: 1px solid var(--border);
       }
@@ -968,17 +1065,19 @@
         gap: 10px 14px;
         font-size: 12.5px;
       }
+      .hero {
+        padding: 32px 0 26px;
+      }
       .ledger {
         grid-template-columns: 1fr;
+      }
+      .ledger-cell {
+        padding: 16px 0;
       }
       .ledger-cell + .ledger-cell {
         padding-left: 0;
         border-left: none;
         border-top: 1px solid var(--border);
-      }
-      .dossier-row {
-        grid-template-columns: 82px 1fr;
-        gap: 8px;
       }
       .wb-canvas,
       .wb-readout,
@@ -1003,6 +1102,26 @@
         white-space: normal;
       }
     }
+
+    @media (max-width: 480px) {
+      .kv-row {
+        flex-wrap: wrap;
+        gap: 2px 10px;
+      }
+      .kv-v {
+        text-align: left;
+      }
+      .bench-table {
+        font-size: 12.5px;
+      }
+      .sql-toolbar {
+        flex-wrap: wrap;
+      }
+      .actions .btn-solid,
+      .actions .btn-outline {
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1022,69 +1141,59 @@
 
   <main class="container" id="top">
     <section class="hero">
-      <div>
-        <div class="kicker">Product &amp; Monetization Analyst &middot; Astana (UTC+5) &middot; Remote &amp; Relocation</div>
-        <h1>
-          Monetization decisions,<br />
-          <span class="hero-muted">reconciled to the backend.</span>
-        </h1>
-        <p class="lead">
-          5+ years across commercial revenue leadership and marketplace analytics. I judge pricing and subscription tests
-          on 90-day LTV, build 580+ table dbt warehouses from scratch, and ship OAuth/RBAC MCP self-serve platforms.
-        </p>
-        <div class="actions">
-          <a class="btn-solid" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) &#8599;</a>
-          <a class="btn-outline" href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub &#8599;</a>
-          <a class="btn-outline" href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-          <button type="button" class="btn-outline" id="copyEmailBtn" data-email="bekbolat.umenov@gmail.com">Copy email</button>
-        </div>
+      <div class="kicker">Product &amp; Monetization Analyst &middot; Astana (UTC+5) &middot; Remote Worldwide &amp; Visa Relocation</div>
+      <h1>
+        Monetization decisions,<br />
+        <span class="hero-muted">reconciled to the backend.</span>
+      </h1>
+      <p class="lead">
+        5+ years across commercial revenue leadership and marketplace analytics. I judge pricing and subscription tests
+        on 90-day LTV, build 580+ table dbt warehouses from scratch, and ship OAuth/RBAC MCP self-serve platforms.
+      </p>
+      <div class="actions">
+        <a class="btn-solid" href="assets/Bekbolat_Umenov_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) &#8599;</a>
+        <a class="btn-outline" href="https://github.com/bekbolatumenov" target="_blank" rel="noopener">GitHub &#8599;</a>
+        <a class="btn-outline" href="https://www.linkedin.com/in/bekbolat-umenov" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <button type="button" class="btn-outline" id="copyEmailBtn" data-email="bekbolat.umenov@gmail.com">Copy email</button>
       </div>
-
-      <aside class="dossier" aria-label="Profile overview">
-        <div class="dossier-row">
-          <span class="d-key">Focus</span>
-          <span class="d-val"><strong>Pricing A/B, 90d LTV</strong>, Billing Parity, dbt/SQL</span>
-        </div>
-        <div class="dossier-row">
-          <span class="d-key">Stack</span>
-          <span class="d-val">PostgreSQL, dbt, DuckDB, Python, Amplitude, GA4, MCP</span>
-        </div>
-        <div class="dossier-row">
-          <span class="d-key">Scale</span>
-          <span class="d-val">34K+ payers &middot; 370 GB DWH &middot; 580+ tables &middot; 2,740+ DQ tests</span>
-        </div>
-        <div class="dossier-row">
-          <span class="d-key">Education</span>
-          <span class="d-val">KAZADI B.A. (Exp. 2027) &middot; IB Diploma (EF Academy NY)</span>
-        </div>
-        <div class="dossier-row">
-          <span class="d-key">Access</span>
-          <span class="d-val">Worldwide Remote (EU/UK/MENA/US) &middot; Visa Sponsorship</span>
-        </div>
-      </aside>
+      <div class="hero-meta">
+        PostgreSQL &middot; dbt (580+ tables) &middot; DuckDB &middot; Python &middot; Amplitude &middot; GA4 &middot; MCP &middot; 34K+ payers &middot; KAZADI B.A. (2027) &middot; EF Academy NY (IB)
+      </div>
     </section>
 
     <section class="ledger" aria-label="Verified outcomes">
-      <div class="ledger-cell">
-        <div class="ledger-val pos">+45&ndash;67%</div>
-        <div class="ledger-title">Pricing A/B ARPU lift</div>
-        <div class="ledger-sub">25K+ sample &middot; Holm <span class="stat">p</span> = 0.0025</div>
-      </div>
-      <div class="ledger-cell">
-        <div class="ledger-val neg">&minus;6.6%</div>
-        <div class="ledger-title">90d LTV loss avoided</div>
-        <div class="ledger-sub"><span class="stat">n</span> = 35.9K &middot; Welch <span class="stat">p</span> = 0.037</div>
-      </div>
-      <div class="ledger-cell">
-        <div class="ledger-val">&minus;46%</div>
-        <div class="ledger-title">Nightly dbt runtime</div>
-        <div class="ledger-sub">79 &rarr; 43 min &middot; 0 row-hash diffs</div>
-      </div>
-      <div class="ledger-cell">
-        <div class="ledger-val">2&times;</div>
-        <div class="ledger-title">Branch revenue growth</div>
-        <div class="ledger-sub">10-person team &middot; sustained off-season</div>
-      </div>
+      <button type="button" class="ledger-cell" data-jump="pricing">
+        <div>
+          <div class="ledger-val pos">+45&ndash;67%</div>
+          <div class="ledger-title">Pricing A/B ARPU lift</div>
+          <div class="ledger-sub">25K+ sample &middot; Holm <span class="stat">p</span> = 0.0025</div>
+        </div>
+        <span class="ledger-cue">Inspect study &#8600;</span>
+      </button>
+      <button type="button" class="ledger-cell" data-jump="autorenewal">
+        <div>
+          <div class="ledger-val neg">&minus;6.6%</div>
+          <div class="ledger-title">90d LTV loss avoided</div>
+          <div class="ledger-sub"><span class="stat">n</span> = 35.9K &middot; Welch <span class="stat">p</span> = 0.037</div>
+        </div>
+        <span class="ledger-cue">Inspect curve &#8600;</span>
+      </button>
+      <button type="button" class="ledger-cell" data-jump="dbt">
+        <div>
+          <div class="ledger-val">&minus;46%</div>
+          <div class="ledger-title">Nightly dbt runtime</div>
+          <div class="ledger-sub">79 &rarr; 43 min &middot; 0 row-hash diffs</div>
+        </div>
+        <span class="ledger-cue">View benchmarks &#8600;</span>
+      </button>
+      <button type="button" class="ledger-cell" data-jump="kcell">
+        <div>
+          <div class="ledger-val">2&times;</div>
+          <div class="ledger-title">Branch revenue growth</div>
+          <div class="ledger-sub">10-person team &middot; sustained off-season</div>
+        </div>
+        <span class="ledger-cue">View track record &#8600;</span>
+      </button>
     </section>
 
     <!-- SECTION 01: INTERACTIVE EXPERIMENTATION WORKBENCH -->
@@ -1102,6 +1211,7 @@
 
         <div class="wb-grid">
           <div class="wb-canvas">
+            <div class="memo-banner" id="studyMemo"></div>
             <div class="wb-controls">
               <span class="wb-caption-kicker" id="chartKicker">Cumulative Tariff ARPU Index (Control Day 90 = 100)</span>
               <div class="seg-group" id="studyControls" aria-label="Study parameter selector"></div>
@@ -1232,7 +1342,7 @@
           <span class="t-role">Product Analyst &middot; Naimi.kz</span>
           <span class="t-scope">Monetization experimentation (+45&ndash;67% ARPU, &minus;6.6% 90d LTV guard), billing anti-fraud, 580+ table PostgreSQL/dbt DWH, Kubernetes Wiki + MCP self-serve, Freedom SuperApp &amp; Beeline Janymda partner analytics, DataSell (4 global marketplaces + robotics video pilot).</span>
         </div>
-        <div class="timeline-row">
+        <div class="timeline-row" id="row-kcell">
           <span class="t-period">Aug 2023 &ndash; Jul 2025</span>
           <span class="t-role">Head of Sales &middot; Kcell</span>
           <span class="t-scope">Led a 10-person B2C/B2B telecom sales team; doubled monthly branch revenue (2&times;) within 4 months and sustained it off-season; automated Power BI reporting across sales funnels and quota pacing.</span>
@@ -1251,6 +1361,31 @@
           <span class="t-period">2014 &ndash; 2017</span>
           <span class="t-role">IB Diploma &middot; EF Academy New York</span>
           <span class="t-scope">Chemistry &amp; Physics &middot; Fluent English (Full Professional Proficiency), Native Russian &middot; Outpeer.kz Data Analytics (Certificate of Honor, Top 10, 2025) &middot; Academica Power BI &amp; SQL (2023).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: OPERATING PRINCIPLES -->
+    <section class="section" id="principles">
+      <div class="sec-head">
+        <h2>05 / Operating Principles</h2>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle-cell">
+          <div class="principle-num">01 &middot; VERIFICATION</div>
+          <div class="principle-title">Reconcile before concluding</div>
+          <div class="principle-desc">Every headline revenue or experiment metric is verified row-for-row against backend logs before informing product decisions.</div>
+        </div>
+        <div class="principle-cell">
+          <div class="principle-num">02 &middot; HORIZON</div>
+          <div class="principle-title">Measure mature LTV, not vanity CR</div>
+          <div class="principle-desc">Short-term conversion wins often mask Month 2&ndash;3 churn or pricing cannibalization; rollout decisions wait for mature cohorts.</div>
+        </div>
+        <div class="principle-cell">
+          <div class="principle-num">03 &middot; LEVERAGE</div>
+          <div class="principle-title">Automate ad-hoc via governed self-serve</div>
+          <div class="principle-desc">Tested dbt models, versioned event schemas, and read-only MCP guardrails free analysts to focus on causal experimentation.</div>
         </div>
       </div>
     </section>
@@ -1298,6 +1433,7 @@
 
       // 3. Interactive Experimentation Workbench
       var studyTabs = document.querySelectorAll(".wb-tab");
+      var studyMemo = document.getElementById("studyMemo");
       var controlsEl = document.getElementById("studyControls");
       var chartMount = document.getElementById("chartMount");
       var chartKicker = document.getElementById("chartKicker");
@@ -1479,6 +1615,27 @@
 
         var kvHtml = "";
         if (state.study === "autorenewal") {
+          var arMemo = {
+            d30: {
+              cls: "memo-warn",
+              line1: ["Trap:", "Day-30 conversion rose +1.42 pp (23.70% \u2192 25.12%)."],
+              line2: ["Risk:", "Stopping before Month 2\u20133 renewals hides recurring LTV loss."]
+            },
+            d60: {
+              cls: "memo-warn",
+              line1: ["Shift:", "Control renewals overtake Treatment after ~Day 45."],
+              line2: ["Guidance:", "Hold decision until full 90-day cohort maturity."]
+            },
+            d90: {
+              cls: "memo-neg",
+              line1: ["Trap:", "Removing auto-renewal won Day-30 conversion (+1.42 pp)."],
+              line2: ["Decision:", "Blocked rollout after 90-day cohort data proved \u22126.6% tariff ARPU (p = 0.037)."]
+            }
+          }[state.horizon];
+          studyMemo.className = "memo-banner " + arMemo.cls;
+          studyMemo.innerHTML =
+            '<div class="memo-line"><span class="memo-tag">' + arMemo.line1[0] + '</span>' + arMemo.line1[1] + '</div>' +
+            '<div class="memo-line"><span class="memo-tag">' + arMemo.line2[0] + '</span>' + arMemo.line2[1] + '</div>';
           chartKicker.textContent = "Cumulative Tariff ARPU Index (Control Day 90 = 100)";
           controlsEl.innerHTML =
             '<button type="button" class="seg-btn' + (state.horizon === "d30" ? " active" : "") + '" data-horizon="d30">Day 30</button>' +
@@ -1503,6 +1660,10 @@
           readoutKv.innerHTML = kvHtml;
           readoutExtra.innerHTML = "<strong>Companion guardrails:</strong> Blocked unpaywalled bidding (<span class='stat'>n</span> = 7K) after proving <strong>\u221212.4% ARPU</strong> cannibalization; surfaced early conversion lift on multi-card retry billing.";
         } else if (state.study === "pricing") {
+          studyMemo.className = "memo-banner memo-pos";
+          studyMemo.innerHTML =
+            '<div class="memo-line"><span class="memo-tag">Question:</span>Dynamic pricing vs. 5 fixed price tiers (25K+ specialists).</div>' +
+            '<div class="memo-line"><span class="memo-tag">Decision:</span>Shifted marketplace to flat pricing after proving +45\u201367% ARPU lift (Holm p = 0.0025).</div>';
           chartKicker.textContent = "Dynamic vs. 5 Fixed Tiers (Indexed ARPU)";
           controlsEl.innerHTML = ["t1", "t2", "t3", "t4", "t5"].map(function (t) {
             return '<button type="button" class="seg-btn' + (state.tier === t ? " active" : "") + '" data-tier="' + t + '">' + t.toUpperCase() + '</button>';
@@ -1527,6 +1688,13 @@
             '<div class="kv-row"><span class="kv-k">Product outcome</span><span class="kv-v pos">Marketplace-wide flat pricing</span></div>';
           readoutExtra.innerHTML = "<strong>Why it mattered:</strong> Built the experiment dashboards and elasticity curves guiding executive consensus on flat tiers.";
         } else {
+          var frRep = state.audit === "reported";
+          studyMemo.className = "memo-banner " + (frRep ? "memo-warn" : "memo-pos");
+          studyMemo.innerHTML = frRep
+            ? '<div class="memo-line"><span class="memo-tag">Trap:</span>Raw dashboards reported +29% GMV growth prior to backend parity checks.</div>' +
+              '<div class="memo-line"><span class="memo-tag">Next:</span>Switch to Reconciled (~+1%) to inspect true organic growth after fraud filtering.</div>'
+            : '<div class="memo-line"><span class="memo-tag">Trap:</span>Unreconciled dashboards reported +29% GMV growth.</div>' +
+              '<div class="memo-line"><span class="memo-tag">Decision:</span>Reconciled 12 billing tables &rarr; ~+1% true organic growth; deployed 10 fraud rules and fixed 50.6K duplicate cohort pairs.</div>';
           chartKicker.textContent = "Billing Integrity & Anti-Fraud Reconciliation";
           controlsEl.innerHTML =
             '<button type="button" class="seg-btn' + (state.audit === "reported" ? " active" : "") + '" data-audit="reported">Pre-Audit (+29%)</button>' +
@@ -1632,6 +1800,38 @@
         });
       });
       renderArch();
+
+      // 4b. Clickable KPI Jump Anchors
+      function scrollToTarget(sel) {
+        var el = document.querySelector(sel);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      document.querySelectorAll(".ledger-cell[data-jump]").forEach(function (cell) {
+        cell.addEventListener("click", function () {
+          var target = cell.getAttribute("data-jump");
+          if (target === "pricing") {
+            state.study = "pricing";
+            renderStudy();
+            scrollToTarget("#experiments");
+          } else if (target === "autorenewal") {
+            state.study = "autorenewal";
+            state.horizon = "d90";
+            renderStudy();
+            scrollToTarget("#experiments");
+          } else if (target === "dbt") {
+            state.arch = "bench";
+            renderArch();
+            scrollToTarget("#architecture");
+          } else if (target === "kcell") {
+            scrollToTarget("#background");
+            var row = document.getElementById("row-kcell");
+            if (row) {
+              row.classList.add("row-highlight");
+              setTimeout(function () { row.classList.remove("row-highlight"); }, 2000);
+            }
+          }
+        });
+      });
 
       // 5. Live MCP SQL Guardrail Sandbox (client-side port of mcp-semantic-analytics/sql_guard.py)
       var sqlInput = document.getElementById("sqlInput");
