@@ -7,7 +7,7 @@
   <meta name="description" content="Interactive analytical workbench of Bekbolat Umenov: marketplace pricing and 90-day LTV experimentation, 0-to-1 dbt warehousing, and governed MCP SQL guardrails." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -21,50 +21,57 @@
   <style>
     :root,
     :root[data-theme="dark"] {
-      --bg: #090a0d;
-      --surface: #111318;
-      --surface-2: #171a21;
-      --border: #20242d;
-      --border-strong: #363d4c;
-      --ink: #f2f4f8;
-      --ink-2: #a6aebe;
-      --muted: #6c7587;
-      --pos: #34d399;
-      --pos-bg: rgba(52, 211, 153, 0.1);
+      --bg: #0b0d12;
+      --surface: #131720;
+      --surface-2: #1c2230;
+      --border: #2b3245;
+      --border-strong: #4a5570;
+      --ink: #f8fafc;
+      --ink-2: #d6dde8;
+      --muted: #9da9be;
+      --hero-muted: #cbd5e1;
+      --pos: #4ade80;
+      --pos-text: #86efac;
+      --pos-bg: rgba(74, 222, 128, 0.14);
       --neg: #f87171;
-      --neg-bg: rgba(248, 113, 113, 0.1);
+      --neg-text: #fca5a5;
+      --neg-bg: rgba(248, 113, 113, 0.15);
       --warn: #fbbf24;
-      --warn-bg: rgba(251, 191, 36, 0.1);
+      --warn-text: #fde68a;
+      --warn-bg: rgba(251, 191, 36, 0.15);
       --accent: #93c5fd;
-      --btn-bg: #f2f4f8;
-      --btn-ink: #090a0d;
-      --btn-hover: #dbe2ef;
-      --grid-line: #1c2029;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+      --btn-bg: #f8fafc;
+      --btn-ink: #0b0d12;
+      --btn-hover: #e2e8f0;
+      --grid-line: #232938;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
     }
 
     :root[data-theme="paper"] {
-      --bg: #faf8f4;
-      --surface: #f2efe8;
-      --surface-2: #eae5db;
-      --border: #ddd8ce;
-      --border-strong: #161614;
-      --ink: #161614;
-      --ink-2: #3c3a35;
-      --muted: #5a5650;
-      --pos: #166534;
-      --pos-bg: rgba(22, 101, 52, 0.09);
+      --bg: #faf9f6;
+      --surface: #f1efea;
+      --surface-2: #e6e3dc;
+      --border: #cfcbc1;
+      --border-strong: #18181b;
+      --ink: #111113;
+      --ink-2: #2e3138;
+      --muted: #4d535e;
+      --hero-muted: #475569;
+      --pos: #135e30;
+      --pos-text: #114c27;
+      --pos-bg: rgba(19, 94, 48, 0.1);
       --neg: #991b1b;
-      --neg-bg: rgba(153, 27, 27, 0.09);
-      --warn: #b45309;
-      --warn-bg: rgba(180, 83, 9, 0.09);
+      --neg-text: #7f1d1d;
+      --neg-bg: rgba(153, 27, 27, 0.1);
+      --warn: #8a3c0c;
+      --warn-text: #6f2f08;
+      --warn-bg: rgba(138, 60, 12, 0.1);
       --accent: #1d4ed8;
-      --btn-bg: #161614;
-      --btn-ink: #faf8f4;
-      --btn-hover: #2d2c28;
-      --grid-line: #e4dfd5;
+      --btn-bg: #111113;
+      --btn-ink: #faf9f6;
+      --btn-hover: #2e3138;
+      --grid-line: #dcd8ce;
     }
 
     * {
@@ -81,11 +88,12 @@
 
     body {
       font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.58;
+      font-size: 15.5px;
+      line-height: 1.62;
       background: var(--bg);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       font-variant-numeric: tabular-nums;
     }
 
@@ -152,12 +160,12 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 18px;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .topnav a {
       text-decoration: none;
-      color: var(--muted);
+      color: var(--ink-2);
     }
 
     .topnav a:hover {
@@ -166,10 +174,11 @@
 
     .theme-btn {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 500;
       padding: 4px 10px;
       border: 1px solid var(--border-strong);
-      color: var(--ink-2);
+      color: var(--ink);
       background: var(--surface);
       transition: background 0.12s ease, color 0.12s ease;
     }
@@ -208,27 +217,25 @@
 
     .kicker {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(34px, 4.4vw, 52px);
+      font-size: clamp(34px, 4.4vw, 50px);
       font-weight: 600;
-      line-height: 1.07;
-      letter-spacing: -0.03em;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       color: var(--ink);
       margin-bottom: 16px;
     }
 
-    .serif-em {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.015em;
+    .hero-muted {
+      color: var(--hero-muted);
+      font-weight: 500;
     }
 
     .lead {
@@ -291,18 +298,18 @@
 
     .dossier-row {
       display: grid;
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 98px 1fr;
       gap: 12px;
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 13.5px;
+      line-height: 1.48;
     }
 
     .d-key {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
       padding-top: 1px;
@@ -335,11 +342,12 @@
     }
 
     .ledger-val {
-      font-family: var(--mono);
-      font-size: 26px;
-      font-weight: 600;
+      font-family: var(--sans);
+      font-size: 30px;
+      font-weight: 700;
       line-height: 1.12;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
       margin-bottom: 5px;
     }
 
@@ -348,17 +356,17 @@
     .warn { color: var(--warn); }
 
     .ledger-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .ledger-sub {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* Section Header */
@@ -379,16 +387,16 @@
 
     .sec-head h2 {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
     .sec-note {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -407,7 +415,7 @@
 
     .wb-tab {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       padding: 12px 18px;
       color: var(--muted);
       border-right: 1px solid var(--border);
@@ -423,7 +431,7 @@
     .wb-tab.active {
       color: var(--ink);
       background: var(--surface);
-      border-bottom-color: var(--ink);
+      border-bottom-color: var(--accent);
       font-weight: 600;
     }
 
@@ -456,9 +464,9 @@
 
     .wb-caption-kicker {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
 
@@ -471,8 +479,8 @@
 
     .seg-btn {
       font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 10px;
+      font-size: 12px;
+      padding: 5px 11px;
       color: var(--muted);
       border-right: 1px solid var(--border);
     }
@@ -506,25 +514,25 @@
     .chart-footnote {
       margin-top: 10px;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .verdict-badge {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 4px 8px;
+      padding: 4px 9px;
       margin-bottom: 10px;
     }
 
-    .badge-pos { color: var(--pos); background: var(--pos-bg); border: 1px solid var(--pos); }
-    .badge-neg { color: var(--neg); background: var(--neg-bg); border: 1px solid var(--neg); }
-    .badge-warn { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn); }
+    .badge-pos { color: var(--pos-text); background: var(--pos-bg); border: 1px solid var(--pos); }
+    .badge-neg { color: var(--neg-text); background: var(--neg-bg); border: 1px solid var(--neg); }
+    .badge-warn { color: var(--warn-text); background: var(--warn-bg); border: 1px solid var(--warn); }
 
     .readout-title {
       font-size: 19px;
@@ -535,9 +543,9 @@
     }
 
     .readout-desc {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-2);
-      line-height: 1.55;
+      line-height: 1.58;
       margin-bottom: 16px;
     }
 
@@ -550,34 +558,34 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .kv-k {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
     .kv-v {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       text-align: right;
     }
 
     .sub-findings {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
       padding-top: 4px;
     }
 
     .sub-findings strong {
-      color: var(--ink-2);
+      color: var(--ink);
       font-weight: 600;
     }
 
@@ -609,7 +617,7 @@
 
     .panel-title {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -627,15 +635,15 @@
     .bench-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .bench-table th {
       text-align: left;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--muted);
       padding: 0 0 8px;
@@ -657,7 +665,7 @@
 
     .bench-table td:last-child {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       text-align: right;
       white-space: nowrap;
     }
@@ -671,8 +679,8 @@
 
     .preset-btn {
       font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 9px;
+      font-size: 12px;
+      padding: 5px 10px;
       border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--ink-2);
@@ -697,7 +705,7 @@
 
     .sql-textarea {
       width: 100%;
-      min-height: 88px;
+      min-height: 92px;
       padding: 12px;
       border: none;
       outline: none;
@@ -705,8 +713,8 @@
       background: transparent;
       color: var(--ink);
       font-family: var(--mono);
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.55;
     }
 
     .sql-toolbar {
@@ -721,13 +729,13 @@
 
     .sql-hint {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
     .run-btn {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       padding: 6px 13px;
       white-space: nowrap;
@@ -745,7 +753,7 @@
       background: var(--bg);
       padding: 14px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.55;
       overflow-x: auto;
     }
@@ -765,7 +773,7 @@
       width: 100%;
       border-collapse: collapse;
       margin: 8px 0 10px;
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .res-table th {
@@ -784,11 +792,11 @@
 
     .trace-box {
       margin-top: 8px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       background: var(--surface);
       border-left: 2px solid var(--border-strong);
       color: var(--ink-2);
-      font-size: 11.5px;
+      font-size: 12.5px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -827,21 +835,21 @@
 
     .repo-ci {
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--pos);
+      font-size: 12px;
+      color: var(--pos-text);
       white-space: nowrap;
     }
 
     .repo-p {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-2);
-      line-height: 1.55;
+      line-height: 1.58;
       margin-bottom: 12px;
     }
 
     .repo-meta {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
       border-top: 1px solid var(--border);
       padding-top: 10px;
@@ -853,7 +861,7 @@
       flex-wrap: wrap;
       gap: 16px;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
     }
 
@@ -868,13 +876,13 @@
       gap: 20px;
       padding: 13px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
+      font-size: 14px;
       align-items: baseline;
     }
 
     .t-period {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -885,7 +893,7 @@
 
     .t-scope {
       color: var(--ink-2);
-      line-height: 1.5;
+      line-height: 1.54;
     }
 
     /* Footer */
@@ -899,7 +907,7 @@
       align-items: baseline;
       gap: 12px;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -910,7 +918,7 @@
     }
 
     .stat {
-      font-family: var(--serif);
+      font-family: var(--sans);
       font-style: italic;
     }
 
@@ -1018,7 +1026,7 @@
         <div class="kicker">Product &amp; Monetization Analyst &middot; Astana (UTC+5) &middot; Remote &amp; Relocation</div>
         <h1>
           Monetization decisions,<br />
-          <span class="serif-em">reconciled to the backend.</span>
+          <span class="hero-muted">reconciled to the backend.</span>
         </h1>
         <p class="lead">
           5+ years across commercial revenue leadership and marketplace analytics. I judge pricing and subscription tests
@@ -1385,24 +1393,24 @@
           '<line x1="65" y1="156" x2="575" y2="156" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
           '<line x1="65" y1="102" x2="575" y2="102" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
           '<line x1="65" y1="48" x2="575" y2="48" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
-          '<text x="56" y="213" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">0</text>' +
-          '<text x="56" y="159" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">50</text>' +
-          '<text x="56" y="105" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">75</text>' +
-          '<text x="56" y="51" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">100</text>' +
-          '<text x="65" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 0</text>' +
-          '<text x="230" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 30</text>' +
-          '<text x="395" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 60</text>' +
-          '<text x="560" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Day 90</text>' +
+          '<text x="56" y="213" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">0</text>' +
+          '<text x="56" y="159" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">50</text>' +
+          '<text x="56" y="105" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">75</text>' +
+          '<text x="56" y="51" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">100</text>' +
+          '<text x="65" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">Day 0</text>' +
+          '<text x="230" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">Day 30</text>' +
+          '<text x="395" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">Day 60</text>' +
+          '<text x="560" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">Day 90</text>' +
           '<line x1="' + h.x + '" y1="24" x2="' + h.x + '" y2="210" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="3,3"/>' +
-          '<text x="' + h.x + '" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">EVAL: DAY ' + h.day + '</text>' +
+          '<text x="' + h.x + '" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">EVAL: DAY ' + h.day + '</text>' +
           '<path d="M 65 210 C 125 182, 175 162, 230 146 C 290 128, 340 112, 395 96 C 455 78, 510 62, 560 48" fill="none" stroke="var(--pos)" stroke-width="2.4"/>' +
           '<path d="M 65 210 C 125 174, 175 152, 230 138 C 290 124, 340 116, 395 109 C 455 96, 510 84, 560 74" fill="none" stroke="var(--neg)" stroke-width="2.2" stroke-dasharray="5,3"/>' +
           '<circle cx="' + h.x + '" cy="' + h.ctrlY + '" r="4.5" fill="var(--pos)" stroke="var(--bg)" stroke-width="1.5"/>' +
           '<circle cx="' + h.x + '" cy="' + h.trtY + '" r="4.5" fill="var(--neg)" stroke="var(--bg)" stroke-width="1.5"/>' +
           '<rect x="78" y="22" width="10" height="3" fill="var(--pos)"/>' +
-          '<text x="94" y="26" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">Control: Auto-Renewal ON (' + h.ctrlIdx + ')</text>' +
-          '<rect x="78" y="38" width="10" height="3" fill="var(--neg)"/>' +
-          '<text x="94" y="42" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-2)">Treatment: Auto-Renewal OFF (' + h.trtIdx + ')</text>' +
+          '<text x="94" y="26" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">Control: Auto-Renewal ON (' + h.ctrlIdx + ')</text>' +
+          '<rect x="78" y="39" width="10" height="3" fill="var(--neg)"/>' +
+          '<text x="94" y="43" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-2)">Treatment: Auto-Renewal OFF (' + h.trtIdx + ')</text>' +
           '</svg>'
         );
       }
@@ -1420,21 +1428,21 @@
           var y = 205 - b.h;
           var active = b.id === state.tier;
           var fill = b.isCtrl ? "var(--muted)" : (active ? "var(--pos)" : "var(--ink-2)");
-          var opacity = b.isCtrl ? "0.5" : (active ? "1" : "0.62");
+          var opacity = b.isCtrl ? "0.65" : (active ? "1" : "0.72");
           return (
             '<rect x="' + b.x + '" y="' + y + '" width="48" height="' + b.h + '" fill="' + fill + '" fill-opacity="' + opacity + '" stroke="' + (active ? "var(--ink)" : "none") + '" stroke-width="1.5"/>' +
-            '<text x="' + (b.x + 24) + '" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="' + (active ? "600" : "400") + '" fill="' + (active ? "var(--ink)" : "var(--muted)") + '">' + b.name + '</text>' +
-            '<text x="' + (b.x + 24) + '" y="' + (y - 7) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="' + (b.isCtrl ? "var(--muted)" : (active ? "var(--pos)" : "var(--ink-2)")) + '">' + (b.isCtrl ? "100 idx" : "Flat") + '</text>'
+            '<text x="' + (b.x + 24) + '" y="225" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="' + (active ? "600" : "500") + '" fill="' + (active ? "var(--ink)" : "var(--muted)") + '">' + b.name + '</text>' +
+            '<text x="' + (b.x + 24) + '" y="' + (y - 7) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="' + (b.isCtrl ? "var(--muted)" : (active ? "var(--pos-text)" : "var(--ink-2)")) + '">' + (b.isCtrl ? "100 idx" : "Flat") + '</text>'
           );
         }).join("");
         return (
           '<svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dynamic vs 5 fixed pricing tiers ARPU comparison">' +
-          '<line x1="65" y1="205" x2="585" y2="205" stroke="var(--border-strong)" stroke-width="1"/>' +
-          '<line x1="65" y1="109" x2="585" y2="109" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
-          '<line x1="65" y1="48" x2="585" y2="48" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
-          '<text x="58" y="112" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">100</text>' +
-          '<text x="58" y="51" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pos)">+45\u201367%</text>' +
-          '<text x="72" y="24" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink)">Flat tiers outperform dynamic baseline (Holm-adj. p = 0.0025; indexed ARPU range)</text>' +
+          '<line x1="72" y1="205" x2="588" y2="205" stroke="var(--border-strong)" stroke-width="1"/>' +
+          '<line x1="72" y1="109" x2="588" y2="109" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<line x1="72" y1="48" x2="588" y2="48" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<text x="66" y="113" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">100</text>' +
+          '<text x="66" y="52" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--pos-text)">+45\u201367%</text>' +
+          '<text x="72" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink)">Flat tiers outperform dynamic baseline (Holm p = 0.0025)</text>' +
           svgBars +
           '</svg>'
         );
@@ -1450,18 +1458,18 @@
           '<line x1="297" y1="36" x2="297" y2="200" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
           '<line x1="414" y1="36" x2="414" y2="200" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
           '<line x1="531" y1="36" x2="531" y2="200" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="2,3"/>' +
-          '<text x="170" y="82" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--ink)">Unreconciled Report</text>' +
+          '<text x="170" y="82" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="var(--ink)">Unreconciled Report</text>' +
           '<rect x="180" y="65" width="' + repWidth + '" height="24" fill="' + (isReported ? "var(--warn)" : "none") + '" fill-opacity="' + (isReported ? "0.85" : "0") + '" stroke="var(--warn)" stroke-width="1.2" stroke-dasharray="' + (isReported ? "none" : "4,3") + '"/>' +
-          '<text x="' + (180 + repWidth + 10) + '" y="82" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--warn)">+29% GMV</text>' +
-          '<text x="170" y="152" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--ink)">Backend-Reconciled</text>' +
-          '<rect x="180" y="135" width="' + trueWidth + '" height="24" fill="var(--pos)" fill-opacity="' + (isReported ? "0.25" : "1") + '" stroke="var(--pos)" stroke-width="1"/>' +
-          '<text x="' + (180 + trueWidth + 10) + '" y="152" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--pos)">~+1% true organic growth</text>' +
+          '<text x="' + (180 + repWidth + 10) + '" y="82" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="var(--warn-text)">+29% GMV</text>' +
+          '<text x="170" y="152" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="var(--ink)">Backend-Reconciled</text>' +
+          '<rect x="180" y="135" width="' + trueWidth + '" height="24" fill="var(--pos)" fill-opacity="' + (isReported ? "0.35" : "1") + '" stroke="var(--pos)" stroke-width="1"/>' +
+          '<text x="' + (180 + trueWidth + 10) + '" y="152" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="var(--pos-text)">~+1% true organic growth</text>' +
           '<line x1="518" y1="98" x2="205" y2="128" stroke="var(--neg)" stroke-width="1.4" stroke-dasharray="3,3"/>' +
-          '<text x="365" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--neg)">Fraudulent &amp; anomalous billing filtered (10 rules)</text>' +
-          '<text x="180" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">0%</text>' +
-          '<text x="297" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">+10%</text>' +
-          '<text x="414" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">+20%</text>' +
-          '<text x="531" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">+30%</text>' +
+          '<text x="365" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--neg-text)">Fraudulent &amp; anomalous billing filtered (10 rules)</text>' +
+          '<text x="180" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">0%</text>' +
+          '<text x="297" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">+10%</text>' +
+          '<text x="414" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">+20%</text>' +
+          '<text x="531" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">+30%</text>' +
           '</svg>'
         );
       }
@@ -1584,37 +1592,37 @@
         } else {
           archBody.innerHTML =
             '<div class="chart-box">' +
-            '<svg viewBox="0 0 560 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production dbt and OAuth MCP pipeline architecture">' +
-            '<rect x="8" y="16" width="118" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
-            '<text x="16" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">01 / SOURCE</text>' +
-            '<text x="16" y="54" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">Operational DB</text>' +
-            '<text x="16" y="72" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-2)">370 GB Postgres</text>' +
-            '<text x="16" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">12 billing tables</text>' +
-            '<line x1="126" y1="61" x2="148" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="145,57.5 151,61 145,64.5" fill="var(--ink-2)"/>' +
-            '<rect x="151" y="16" width="136" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
-            '<text x="159" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">02 / DBT CORE</text>' +
-            '<text x="159" y="54" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">580+ Tables</text>' +
-            '<text x="159" y="72" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-2)">2,740+ DQ tests</text>' +
-            '<text x="159" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pos)">79 &rarr; 43 min build</text>' +
-            '<line x1="287" y1="61" x2="309" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="306,57.5 312,61 306,64.5" fill="var(--ink-2)"/>' +
-            '<rect x="312" y="16" width="138" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
-            '<text x="320" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">03 / K8S + MCP</text>' +
-            '<text x="320" y="54" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--ink)">OAuth/RBAC MCP</text>' +
-            '<text x="320" y="72" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-2)">1,380+ Wiki pages</text>' +
-            '<text x="320" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Qdrant + 50+ tools</text>' +
-            '<line x1="450" y1="61" x2="470" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="467,57.5 473,61 467,64.5" fill="var(--ink-2)"/>' +
-            '<rect x="473" y="16" width="79" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
-            '<text x="480" y="34" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">04 / USE</text>' +
-            '<text x="480" y="54" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink)">Self-Serve</text>' +
-            '<text x="480" y="72" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-2)">Claude</text>' +
-            '<text x="480" y="88" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--muted)">Holistics</text>' +
-            '<line x1="67" y1="106" x2="67" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
-            '<line x1="219" y1="106" x2="219" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
-            '<line x1="381" y1="106" x2="381" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
-            '<line x1="67" y1="146" x2="381" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
-            '<rect x="8" y="158" width="544" height="46" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>' +
-            '<text x="18" y="177" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink)">GOVERNANCE &amp; VERIFICATION:</text>' +
-            '<text x="18" y="194" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Row-hash parity (0 diffs) &middot; Versioned taxonomy &middot; Authentik OAuth &amp; read-only SQL guard</text>' +
+            '<svg viewBox="0 0 620 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Production dbt and OAuth MCP pipeline architecture">' +
+            '<rect x="8" y="16" width="132" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="16" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">01 / SOURCE</text>' +
+            '<text x="16" y="54" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">Operational DB</text>' +
+            '<text x="16" y="73" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-2)">370 GB Postgres</text>' +
+            '<text x="16" y="89" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">12 billing tbls</text>' +
+            '<line x1="140" y1="61" x2="159" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="156,57.5 162,61 156,64.5" fill="var(--ink-2)"/>' +
+            '<rect x="162" y="16" width="144" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="170" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">02 / DBT CORE</text>' +
+            '<text x="170" y="54" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">580+ Tables</text>' +
+            '<text x="170" y="73" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-2)">2,740+ DQ tests</text>' +
+            '<text x="170" y="89" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--pos-text)">79 &rarr; 43 min</text>' +
+            '<line x1="306" y1="61" x2="325" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="322,57.5 328,61 322,64.5" fill="var(--ink-2)"/>' +
+            '<rect x="328" y="16" width="146" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="336" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">03 / K8S + MCP</text>' +
+            '<text x="336" y="54" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">OAuth/RBAC MCP</text>' +
+            '<text x="336" y="73" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-2)">1,380+ pages</text>' +
+            '<text x="336" y="89" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">Qdrant + 50+ tls</text>' +
+            '<line x1="474" y1="61" x2="493" y2="61" stroke="var(--ink-2)" stroke-width="1.2"/><polygon points="490,57.5 496,61 490,64.5" fill="var(--ink-2)"/>' +
+            '<rect x="496" y="16" width="116" height="90" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>' +
+            '<text x="504" y="34" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">04 / USE</text>' +
+            '<text x="504" y="54" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">Self-Serve</text>' +
+            '<text x="504" y="73" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-2)">Claude / Codex</text>' +
+            '<text x="504" y="89" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">Holistics BI</text>' +
+            '<line x1="74" y1="106" x2="74" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="234" y1="106" x2="234" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="401" y1="106" x2="401" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<line x1="74" y1="146" x2="401" y2="146" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3,3"/>' +
+            '<rect x="8" y="158" width="604" height="48" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>' +
+            '<text x="18" y="178" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--ink)">GOVERNANCE &amp; VERIFICATION:</text>' +
+            '<text x="18" y="195" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">Row-hash parity (0 diffs) &middot; Versioned taxonomy &middot; Authentik OAuth &amp; SQL guard</text>' +
             '</svg>' +
             '</div>' +
             '<div class="sub-findings"><strong>Cross-company extensions:</strong> Shared dbt funnel/KPI reporting for <strong>Freedom SuperApp</strong> and <strong>Beeline Janymda</strong> mini-apps; <strong>DataSell</strong> demand feeds on 4 global marketplaces.</div>';
@@ -1833,9 +1841,9 @@
             '<span class="verdict-badge badge-pos" style="margin:0">ALLOWED &middot; READ-ONLY VERIFIED</span>' +
             '<span class="sec-note">Tables: ' + escapeHtml(res.tables.join(", ")) + ' &middot; Cap: 500 rows</span>' +
             '</div>' +
-            '<div style="color:var(--muted);font-size:11px;margin-bottom:6px">Synthetic ServiceHub demo preview (USD, matching marketplace-monetization-dbt marts):</div>' +
+            '<div style="color:var(--muted);font-size:12px;margin-bottom:6px">Synthetic ServiceHub demo preview (USD, matching marketplace-monetization-dbt marts):</div>' +
             '<table class="res-table"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' +
-            '<div style="color:var(--muted);font-size:11px">export_audit: row_cap=500 &middot; sha256=e8b14c9d...37a2 (client-side guardrail mirror)</div>';
+            '<div style="color:var(--muted);font-size:12px">export_audit: row_cap=500 &middot; sha256=e8b14c9d...37a2 (client-side guardrail mirror)</div>';
         } catch (err) {
           var sanitized = "";
           try { sanitized = stripLiteralsAndComments(raw); } catch (e2) { sanitized = "[lexer error: " + e2.message + "]"; }
