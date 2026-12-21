@@ -196,7 +196,7 @@ const ariaPairs = all("[data-label-ru]").map(el=>[el,el.getAttribute("aria-label
 const englishTitle=document.title;
 function translate() {
   root.lang = choose("en","ru");
-  document.title=choose(englishTitle,"Бекболат Уменов — Аналитик данных | ИИ-решения и продукты на основе данных");
+  document.title=choose(englishTitle,"Бекболат Уменов — Продуктовый аналитик данных | ИИ-решения и продукты на основе данных");
   textPairs.forEach(([el,en,ru])=>{el.textContent=choose(en,ru);});
   ariaPairs.forEach(([el,en,ru])=>el.setAttribute("aria-label",choose(en,ru)));
   const langButton=byId("language");

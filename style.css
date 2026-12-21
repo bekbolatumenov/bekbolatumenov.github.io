@@ -54,6 +54,8 @@ h1{font-size:clamp(44px,6.05vw,82px);line-height:1.07;letter-spacing:-.043em}
 .role strong{font-weight:610}
 .role [aria-hidden]{color:var(--accent);padding:0 5px;font-weight:400}
 :lang(ru) .role{font-size:clamp(15px,1.28vw,18px)}
+:lang(ru) .role [aria-hidden]{display:none}
+:lang(ru) .role span:last-child{display:block}
 .intro-copy{color:var(--body);font-size:clamp(16px,1.23vw,17px);line-height:1.66;letter-spacing:-.013em;text-wrap:pretty}
 .links{gap:12px 24px;flex-wrap:wrap}
 .links a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;border-bottom:1px solid var(--rule)}
@@ -119,8 +121,8 @@ footer p{margin-top:18px;max-width:430px}
  .intro{grid-template-columns:53% 1fr;gap:4%}
  .deck{font-size:14px}
  .case>summary{grid-template-columns:4% 32% 1fr 26px}
- :lang(ru) .role [aria-hidden]{display:none}
- :lang(ru) .role span:last-child{display:block}
+ .role [aria-hidden]{display:none}
+ .role span:last-child{display:block}
  .spread{gap:32px;padding-left:0}
  .switch{margin-left:0}
  .timeline article{grid-template-columns:30% 1fr}
@@ -162,8 +164,6 @@ footer p{margin-top:18px;max-width:430px}
  .downloads a{font-size:14px}
  h1{font-size:min(11.2vw,68px)}
  .role{font-size:16px;line-height:1.45;margin-top:13px}
- .role [aria-hidden]{display:inline}
- .role span:last-child{display:inline}
  .intro-copy{max-width:100%;font-size:16px;margin:23px 0 0}
  .hero-links{gap:18px;margin-top:12px}
  .hero-links a{font-size:14px}
@@ -184,8 +184,6 @@ footer p{margin-top:18px;max-width:430px}
  .case>summary{grid-template-columns:20px 1fr 18px;gap:4px 11px}
  .num{font-size:15px}
  .plus{width:16px;height:16px}
- .role [aria-hidden]{display:none}
- .role span:last-child{display:block}
  .heading>span{font-size:12px}
  h2{font-size:29px}
  .timeline strong{font-size:15px}
@@ -201,6 +199,7 @@ footer p{margin-top:18px;max-width:430px}
  .cv{font-size:12px}
  h2{font-size:27px}
  .role{font-size:15px}
+ :lang(ru) .role span:last-child{font-size:clamp(13.5px,4.24vw,15px)}
  .downloads span{display:none}
  .downloads a{font-size:13px}
  .links{column-gap:15px}
