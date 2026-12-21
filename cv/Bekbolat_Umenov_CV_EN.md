@@ -9,21 +9,21 @@ I build data models and AI tools that help teams answer business questions on th
 ## EXPERIENCE
 
 ### Product Analyst — Naimi.kz | Jul 2025 – Present
-*One of two analysts at a services marketplace in Kazakhstan with 34,000+ paying service providers a year.*
+*One of two analysts at a services marketplace in Kazakhstan with 34,000+ paying providers a year.*
 
 - **Naimi Wiki.** Proposed and built an internal knowledge platform with AI coding tools. Designed its architecture, set the roadmap and prioritized features based on user feedback. Developed an API that lets QA automate checks for new and updated events before each release.
-- **Self-service analytics.** Connected AI assistants to 1,300+ wiki pages and the warehouse via MCP. The product team now answers most routine questions on its own. Based on usage logs and staff interviews, I recommended canceling a BI subscription. The company agreed, eliminating about $48,000 in annual fees.
+- **Self-service analytics.** Connected AI assistants to our warehouse and 1,300+ wiki pages via MCP. The product team now answers most routine questions through AI. Dashboard logs and staff interviews confirmed that the team could work without the BI tool. The company cancelled the subscription on my recommendation, saving about $48,000 a year.
 - **Data warehouse.** Introduced dbt and built a PostgreSQL warehouse with 580+ tables and 2,740+ automated tests. Checked refund calculations against individual transactions to prevent double counting. Cut nightly dbt model build time from 79 to 43 minutes by optimizing SQL and running models in parallel.
-- **Pricing.** Proposed five fixed prices and designed an A/B test against dynamic pricing. The lowest price raised 14-day conversion to weekly or monthly plans from 5.1% to 9.9% and ARPU from those plans by 64%. After reviewing repeat purchases, I recommended the lowest price to the CPO. The team approved the rollout.
-- **AI recommendations.** Designed and backtested ranking rules for a planned AI assistant. The top three included the customer’s chosen provider in 50.71% of cases vs. 44.55% for the first three replies.
-- **Subscriptions.** Analyzed a test with 35,887 providers. Opt-in renewal raised 30-day conversion by 1.42 percentage points but cut 90-day plan ARPU by 6.6%. We kept auto-renewal on by default.
+- **Pricing for service providers.** Proposed five fixed prices and designed an A/B test against dynamic pricing. At the lowest price, 14-day conversion to a weekly or monthly plan rose from 5.1% to 9.9%. ARPU from those plans was 64% higher than in the control group. After checking repeat purchases, I recommended the lowest price to the CPO. The team approved the rollout.
+- **AI recommendations.** Designed and backtested ranking rules for a planned AI assistant to help customers shortlist three providers who replied to a job. On historical data, the top three included the chosen provider in 50.71% of cases, versus 44.55% for the first three replies.
+- **Plan renewals.** Analyzed an A/B test with 35,887 providers. Making auto-renewal opt-in raised 30-day purchase conversion by 1.42 percentage points but cut 90-day plan ARPU by 6.6%. We kept auto-renewal on by default.
 
 ### Branch Sales Supervisor — Kcell | Aug 2023 – Jul 2025
-- Led a 10-person B2B and B2C sales team. Doubled monthly branch revenue in four months and maintained that level through the following year’s low season.
+- Led a 10-person B2B and B2C sales team. Doubled monthly branch revenue in four months. Revenue was still at that level the following summer, typically a slow season.
 - Automated weekly Power BI reports on sales conversion and individual quota attainment.
 
 ### Senior Sales Specialist & Mentor — Kcell | Jul 2021 – Aug 2023
-- Ranked first nationwide at Kcell for trade-in volume, achieved 180%+ of quota and trained new hires.
+- Achieved at least 180% of my sales quota for two years. Ranked first at Kcell nationwide for trade-in volume, earned the Apple Champion+ distinction and trained new hires.
 
 ## SKILLS
 
