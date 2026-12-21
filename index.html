@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bekbolat Umenov — Data Analyst | AI Solutions &amp; Data Products</title>
+  <meta name="description" content="Five case studies from Naimi.kz covering a company wiki, data modeling, pricing, AI recommendations and product experiments. Download my CV in English or Russian.">
+  <meta property="og:title" content="Bekbolat Umenov — Data Analyst | AI Solutions &amp; Data Products">
+  <meta property="og:description" content="Notes from my work on Naimi Wiki, data modeling and product experiments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bekbolatumenov.github.io/">
+  <meta property="og:image" content="https://bekbolatumenov.github.io/assets/portfolio.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bekbolat Umenov — Data Analyst. Selected work at Naimi.kz.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/inter-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>
+    try {
+      const theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("portfolio_theme");
+      if (theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script defer src="portfolio.js?v=2"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-ru="К содержанию">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Bekbolat Umenov" data-label-ru="Бекболат Уменов">BU<span>.</span></a>
+      <nav id="nav" aria-label="Portfolio" data-label-ru="Навигация">
+        <a href="#work" data-ru="Кейсы">Work</a>
+        <a href="#background" data-ru="Опыт">Experience</a>
+        <a href="#contact" data-ru="Контакты">Contact</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button" id="language" aria-label="Переключить на русский" lang="ru">RU</button>
+        <button class="icon-button" id="themeToggle" aria-label="Dark theme" aria-pressed="false" data-label-ru="Тёмная тема"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg> <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <a class="cv" href="cv/Bekbolat_Umenov_CV_EN.pdf" download hreflang="en"><span data-ru="Резюме">Download CV</span></a>
+        <button class="icon-button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label-ru="Меню"><svg class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> <svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="bio">
+        <h1 data-ru="Бекболат Уменов">Bekbolat Umenov</h1>
+        <p class="role"><strong data-ru="Аналитик данных">Data Analyst</strong><span aria-hidden="true"> | </span><span data-ru="ИИ-решения и продукты на основе данных">AI Solutions &amp; Data Products</span></p>
+        <div class="links downloads">
+          <a href="cv/Bekbolat_Umenov_CV_EN.pdf" download lang="en" hreflang="en">English CV <span>PDF</span></a>
+          <a href="cv/Bekbolat_Umenov_CV_RU.pdf" download lang="ru" hreflang="ru">Резюме на русском <span>PDF</span></a>
+        </div>
+      </div>
+      <div class="about">
+        <p class="intro-copy" data-ru="Я один из двух аналитиков в Naimi.kz, маркетплейсе услуг в Казахстане. Построил хранилище данных и создал Naimi Wiki. Теперь коллеги сами находят ответы на большинство вопросов о продукте с помощью ИИ.">I’m one of two analysts at Naimi.kz, a marketplace for local services in Kazakhstan. I built our data warehouse and Naimi Wiki. My teammates now use AI to answer most routine product questions on their own.</p>
+        <div class="links hero-links">
+          <a href="https://www.linkedin.com/in/bekbolat-umenov">LinkedIn</a>
+          <a href="https://github.com/bekbolatumenov">GitHub</a>
+          <a href="mailto:bekbolat.umenov@gmail.com" data-ru="Написать мне">Email me</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="work">
+      <div class="heading">
+        <h2 data-ru="Кейсы">Selected work</h2>
+        <span data-ru="Naimi.kz, 2025 — сейчас">Naimi.kz, 2025 – present</span>
+      </div>
+      <details class="case" id="wiki">
+        <summary>
+          <span class="num">01</span>
+          <span class="title">Naimi Wiki</span>
+          <span class="deck" data-ru="Зачем ИИ понадобилась база знаний, чтобы писать SQL">Why our AI assistants needed a company wiki to write better SQL</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="spread">
+          <div class="story">
+            <p data-ru="На один вопрос коллеги мог уйти целый день. Я открыл продуктовой команде доступ к базе через MCP. Теперь ИИ писал SQL, а мы вдвоём тратили время на проверку его ответов.">A single request from a teammate could take a whole day. I gave the product team database access through MCP. Soon the two of us were spending our time checking the SQL their assistants wrote.</p>
+            <p data-ru="Ассистент видел таблицы, но не знал, какие расчёты уже есть в dbt и как мы определяем метрики. Я предложил собрать эти знания в одном месте, спроектировал Naimi Wiki и создал её с помощью ИИ.">The assistant could see the tables. It had no way to know which calculations already existed in dbt or how we defined a purchase. I proposed a shared wiki, designed the architecture and built it with AI coding tools.</p>
+            <p data-ru="Через MCP я дал ИИ доступ к хранилищу и более чем 1 300 страницам вики. Среди них документация по моделям, ТЗ и каталог событий. Теперь коллеги сами отвечают на большинство повседневных вопросов. Сколько часов это экономит, мы не замеряли.">Through MCP, I gave assistants access to the warehouse and over 1,300 wiki pages covering product specs, analytics events and dbt models. The team now handles most routine questions independently. We never tracked hours saved.</p>
+            <p data-ru="Я посмотрел, как часто открывали дашборды, и спросил команду, когда они в последний раз понадобились. По моей рекомендации компания отказалась от подписки на BI-сервис.">I checked dashboard usage logs and asked the team when they’d last needed a dashboard. On my recommendation, the company cancelled the BI subscription.</p>
+          </div>
+          <aside>
+            <h3 data-ru="Что изменилось для QA">What changed for QA</h3>
+            <p data-ru="Раньше тестировщики вручную сверяли события с таблицей. Коллега развивал таксономию, а я реализовал API по требованиям аналитика, разработки и QA.">QA used to check events against a spreadsheet. My fellow analyst maintained the taxonomy. I built an API from requirements my colleague, engineers and testers defined.</p>
+            <p data-ru="Теперь тесты получают список новых и изменённых событий для конкретной версии приложения. Так команда находила ошибки ещё на тестовых сборках.">Tests can now request just the new and changed events for a specific app version. The team caught tracking issues in test builds before release.</p>
+          </aside>
+        </div>
+      </details>
+      <details class="case" id="warehouse">
+        <summary>
+          <span class="num">02</span>
+          <span class="title" data-ru="Хранилище данных">Data warehouse</span>
+          <span class="deck" data-ru="Как я сократил ночную сборку dbt с 79 до 43 минут">How I cut the nightly dbt build from 79 minutes to 43</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="spread">
+          <div class="story">
+            <p data-ru="В старых отчётах одни и те же расчёты повторялись в разных запросах. Документации почти не было. Я внедрил dbt, но первая версия хранилища занимала больше места, собиралась дольше, а логику по-прежнему приходилось искать в разных местах.">Several reports repeated the same calculations in different SQL queries. Documentation was scarce. I introduced dbt, but my first design used more storage, took longer to build and still left the rules scattered across models.</p>
+            <p data-ru="Изучая код приложения, я заметил, что почти всё начинается с клиента. Во второй версии я сделал клиента отправной точкой и вынес общие правила в модели, которые можно переиспользовать.">Reading the application code, I noticed that most operations started with a customer. I used that as the starting point for the second design and moved common rules into reusable models.</p>
+            <p data-ru="Например, один возврат мог появиться в нескольких типах транзакций. Я сверял расчёты с прежними отчётами и проверял спорные операции по отдельности, сверяясь с логикой бэкенда.">One refund, for instance, could show up under different transaction types. I compared model outputs with older reports, traced individual transactions and checked the backend logic to avoid counting the same refund twice.</p>
+          </div>
+          <aside>
+            <h3 data-ru="Ночная сборка моделей dbt">Nightly dbt model build</h3>
+            <div class="bars">
+              <div><span data-ru="До оптимизации">Before</span><b data-ru="79 мин">79 min</b><i style="--v:100%"></i></div>
+              <div><span data-ru="После">After</span><b data-ru="43 мин">43 min</b><i style="--v:54.43%"></i></div>
+            </div>
+            <p data-ru="В 88 моделях я заменил широкие промежуточные таблицы справочниками идентификаторов. Независимые модели запустил параллельно.">I replaced wide intermediate tables with narrow ID mappings in 88 models and ran independent models in parallel.</p>
+            <p data-ru="Сейчас в PostgreSQL больше 580 таблиц и 2 740 автоматических проверок.">The PostgreSQL warehouse now has 580+ tables and 2,740+ automated tests.</p>
+          </aside>
+        </div>
+      </details>
+      <details class="case" id="pricing">
+        <summary>
+          <span class="num">03</span>
+          <span class="title" data-ru="Тарифы и выручка">Pricing &amp; monetization</span>
+          <span class="deck" data-ru="Почему я дождался повторных оплат, прежде чем рекомендовать цену">Why I waited for a second payment before recommending a price</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <article class="spread" data-report="pricing">
+          <div class="story" aria-live="polite">
+            <h3 class="question"></h3>
+            <p class="method"></p>
+            <p class="decision"></p>
+          </div>
+          <aside>
+            <p class="sample"></p>
+            <div class="steps" role="group" aria-label="Compare metrics" data-label-ru="Сравнить показатели"></div>
+            <div aria-live="polite">
+              <h3 class="measure"></h3>
+              <div class="bars"></div>
+              <p class="comparison"></p>
+            </div>
+          </aside>
+        </article>
+      </details>
+      <details class="case" id="matching">
+        <summary>
+          <span class="num">04</span>
+          <span class="title" data-ru="ИИ-подбор специалистов">AI recommendations</span>
+          <span class="deck" data-ru="Как помочь клиенту выбрать трёх специалистов из 15 откликов">Could we narrow 15 replies down to the three most useful ones?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <article class="spread" data-report="matching">
+          <div class="story" aria-live="polite">
+            <h3 class="question"></h3>
+            <p class="method"></p>
+            <p class="decision"></p>
+          </div>
+          <aside>
+            <p class="sample"></p>
+            <div class="steps" role="group" aria-label="Compare metrics" data-label-ru="Сравнить показатели"></div>
+            <div aria-live="polite">
+              <h3 class="measure"></h3>
+              <div class="bars"></div>
+              <p class="comparison"></p>
+            </div>
+          </aside>
+        </article>
+      </details>
+      <details class="case" id="experiments">
+        <summary>
+          <span class="num">05</span>
+          <span class="title" data-ru="Эксперименты">Product experiments</span>
+          <span class="deck" data-ru="Тариф купило больше людей. Почему мы оставили прежние настройки?">More people bought a plan. Why did we keep the old settings?</span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="switch" role="group" aria-label="Analysis" data-label-ru="Исследование">
+          <button data-study="subscriptions" aria-controls="related" aria-pressed="true" data-ru="Автопродление">Auto-renewal</button>
+          <button data-study="payments" aria-controls="related" aria-pressed="false" data-ru="Сверка платежей">Payment review</button>
+        </div>
+        <article id="related" class="spread" data-report="subscriptions">
+          <div class="story" aria-live="polite">
+            <h3 class="question"></h3>
+            <p class="method"></p>
+            <p class="decision"></p>
+          </div>
+          <aside>
+            <p class="sample"></p>
+            <div class="steps" role="group" aria-label="Compare metrics" data-label-ru="Сравнить показатели"></div>
+            <div aria-live="polite">
+              <h3 class="measure"></h3>
+              <div class="bars"></div>
+              <p class="comparison"></p>
+            </div>
+          </aside>
+        </article>
+      </details>
+    </section>
+
+    <section class="section" id="background">
+      <div class="heading"><h2 data-ru="Опыт">Experience</h2><span data-ru="Астана · UTC+5">Astana · UTC+5</span></div>
+      <div class="timeline">
+        <article>
+          <div><small data-ru="Июль 2025 — сейчас">Jul 2025 – Present</small><h3>Naimi.kz</h3></div>
+          <div><strong data-ru="Продуктовый аналитик">Product Analyst</strong><p data-ru="Один из двух аналитиков маркетплейса услуг. Развиваю Naimi Wiki и хранилище данных, проектирую и анализирую A/B-тесты.">One of two analysts at a services marketplace. I develop Naimi Wiki and the warehouse, design experiments and analyze the results.</p></div>
+        </article>
+        <article id="row-kcell">
+          <div><small data-ru="Август 2023 — июль 2025">Aug 2023 – Jul 2025</small><h3>Kcell</h3></div>
+          <div><strong data-ru="Супервайзер по продажам в филиале">Branch Sales Supervisor</strong><p data-ru="Руководил командой из 10 человек. За четыре месяца удвоил месячную выручку филиала и автоматизировал отчётность по продажам в Power BI.">I led a team of 10, doubled monthly branch revenue in four months and automated weekly sales reports in Power BI.</p></div>
+        </article>
+        <article>
+          <div><small data-ru="Июль 2021 — август 2023">Jul 2021 – Aug 2023</small><h3>Kcell</h3></div>
+          <div><strong data-ru="Старший специалист по продажам и наставник">Senior Sales Specialist &amp; Mentor</strong><p data-ru="Стал первым в Kcell по объёму trade-in в Казахстане. Обучал новых сотрудников и выполнял план минимум на 180%.">I ranked first at Kcell nationwide in trade-in volume, trained new hires and reached 180% or more of my sales quota.</p></div>
+        </article>
+        <details>
+          <summary><span data-ru="Образование и сертификаты">Education &amp; certifications</span><svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul>
+            <li data-ru="Казахский автомобильно-дорожный институт · Бакалавриат, бухгалтерский учёт и аудит · Ожидаемый выпуск в 2027 году">Kazakh Automobile and Road Institute · B.A. in Accounting and Audit · Expected 2027</li>
+            <li data-ru="Outpeer.kz · Аналитика данных, в десятке лучших выпускников · 2025">Outpeer.kz · Data Analytics, top 10 in cohort · 2025</li>
+            <li data-ru="Academica · Power BI, Excel и SQL · 2023">Academica · Power BI, Excel and SQL · 2023</li>
+            <li data-ru="EF Academy New York · Диплом International Baccalaureate · 2017">EF Academy New York · International Baccalaureate Diploma · 2017</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <h2 data-ru="Связаться со мной">Get in touch</h2>
+        <p data-ru="Открыт к удалённой работе и переезду с визовой поддержкой.">Open to remote work worldwide and relocation with visa sponsorship.</p>
+      </div>
+      <div class="contact">
+        <div class="address"><a href="mailto:bekbolat.umenov@gmail.com">bekbolat.umenov@gmail.com</a><button class="icon-button" id="copyEmailBtn" aria-label="Copy email" data-label-ru="Скопировать почту"><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button></div>
+        <span class="copy-note" role="status"></span>
+        <div class="links downloads">
+          <a href="cv/Bekbolat_Umenov_CV_EN.pdf" download lang="en" hreflang="en">English CV <span>PDF</span></a>
+          <a href="cv/Bekbolat_Umenov_CV_RU.pdf" download lang="ru" hreflang="ru">Резюме на русском <span>PDF</span></a>
+        </div>
+      </div>
+      <div class="end"><a href="#top" class="back"><span data-ru="Бекболат Уменов">Bekbolat Umenov</span> ↑</a><div class="links"><a href="https://github.com/bekbolatumenov">GitHub <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/bekbolat-umenov">LinkedIn <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+    </div>
+  </footer>
+</body>
+</html>
